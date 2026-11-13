@@ -1,0 +1,97 @@
+"""Guardar y abrir proyectos en ficheros JSON.
+
+Antes de guardar y después de abrir, se comprueba que el contenido cumple el
+esquema 1.0 (datos/esquema_requisitos.json). Así la aplicación nunca escribe
+un fichero con una estructura incorrecta ni trabaja con uno que la tenga.
+
+Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
+Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
+"""
+
+import json
+import os
+import re
+import unicodedata
+from pathlib import Path
+
+from chplanner.esquema import validar_estructura
+from chplanner.modelo import Proyecto
+
+
+class ErrorFichero(Exception):
+    """El fichero no se puede leer o no tiene la estructura del esquema.
+
+    El atributo 'errores' contiene la lista de mensajes.
+    """
+
+    def __init__(self, errores):
+        super().__init__("\n".join(errores))
+        self.errores = errores
+
+
+def nombre_fichero(nombre):
+    """Convierte un nombre (del proyecto o escrito por el usuario) en un nombre de fichero seguro.
+
+    Ejemplos: "Ático 3ºB" -> "atico_3ob.json"; "mi casa.json" -> "mi_casa.json"
+    """
+    # Si el usuario ya ha escrito la extensión, se quita para no duplicarla
+    if nombre.lower().endswith(".json"):
+        nombre = nombre[: -len(".json")]
+    # Quita tildes y símbolos raros: "Á" -> "A", "º" -> "o"
+    texto = unicodedata.normalize("NFKD", nombre)
+    texto = texto.encode("ascii", "ignore").decode("ascii").lower()
+    # Todo lo que no sea letra o número se convierte en "_"
+    texto = re.sub(r"[^a-z0-9]+", "_", texto).strip("_")
+    if texto == "":
+        texto = "proyecto"
+    return texto + ".json"
+
+
+def guardar_proyecto(proyecto, ruta):
+    """Guarda el proyecto en un fichero JSON.
+
+    Primero se comprueba que los datos cumplen el esquema. Después se escribe
+    un fichero temporal y se renombra: así, si algo falla a mitad (por
+    ejemplo, el disco está lleno), el fichero anterior no se queda a medias.
+    """
+    datos = proyecto.a_diccionario()
+    errores = validar_estructura(datos)
+    if errores:
+        # No debería ocurrir nunca, porque el servicio solo admite datos válidos.
+        # Si ocurre, es un fallo del programa y es mejor no escribir el fichero.
+        raise ErrorFichero(["El proyecto no cumple el esquema 1.0 y no se ha guardado."] + errores)
+
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta_temporal = ruta.with_suffix(".tmp")
+    texto = json.dumps(datos, ensure_ascii=False, indent=2)
+    ruta_temporal.write_text(texto + "\n", encoding="utf-8")
+    os.replace(ruta_temporal, ruta)
+
+
+def abrir_proyecto(ruta):
+    """Lee un fichero JSON y devuelve el proyecto.
+
+    Se comprueba en dos pasos: que el fichero sea un JSON válido y que tenga
+    la estructura del esquema 1.0. Que el contenido tenga sentido (nombres
+    repetidos, ubicaciones que no existen...) lo comprueba después
+    validacion.validar_proyecto().
+    """
+    ruta = Path(ruta)
+    if not ruta.is_file():
+        raise ErrorFichero([f"No se encuentra el fichero {ruta}."])
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ErrorFichero([f"El fichero {ruta.name} no es un JSON válido ({error})."]) from error
+
+    errores = validar_estructura(datos)
+    if errores:
+        raise ErrorFichero([f"El fichero {ruta.name} no tiene la estructura de un proyecto de CHPlanner:"] + errores)
+
+    return Proyecto.desde_diccionario(datos)
+
+
+def listar_proyectos(carpeta):
+    """Lista de ficheros .json de una carpeta, ordenados por nombre."""
+    return sorted(Path(carpeta).glob("*.json"))

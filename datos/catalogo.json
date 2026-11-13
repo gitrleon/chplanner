@@ -1,0 +1,16 @@
+{
+  "version_catalogo": "1",
+  "nota": "Datos de Crestron que usa la aplicación. En cada incremento se añaden los equipos y límites que necesitan sus reglas.",
+  "sistema": {
+    "cables": [
+      {
+        "calibre": "18AWG",
+        "nota": "Cable Cresnet estándar"
+      },
+      {
+        "calibre": "12AWG",
+        "nota": "Cable Cresnet HP (alta potencia)"
+      }
+    ]
+  }
+}

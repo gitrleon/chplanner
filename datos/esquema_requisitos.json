@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Requisitos de la vivienda - esquema 1.0",
+  "description": "Estructura del fichero de requisitos de entrada de CHPlanner, la aplicación de dimensionamiento para Crestron Home.",
+  "type": "object",
+  "required": ["proyecto", "ubicaciones", "estancias"],
+  "properties": {
+    "proyecto": {
+      "type": "object",
+      "required": ["nombre", "version_esquema", "calibre_cable"],
+      "properties": {
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S" },
+        "version_esquema": { "const": "1.0" },
+        "calibre_cable": { "enum": ["18AWG", "12AWG"] }
+      },
+      "additionalProperties": false
+    },
+    "ubicaciones": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ubicacion" },
+      "contains": {
+        "type": "object",
+        "required": ["id"],
+        "properties": { "id": { "const": "U00" } }
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "estancias": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/estancia" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ubicacion": {
+      "type": "object",
+      "required": ["id", "nombre", "distancia_m"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^U[0-9]{2,}$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+        "distancia_m": { "type": "number", "maximum": 1000 }
+      },
+      "if": { "properties": { "id": { "const": "U00" } } },
+      "then": { "properties": { "distancia_m": { "const": 0 } } },
+      "else": { "properties": { "distancia_m": { "exclusiveMinimum": 0 } } },
+      "additionalProperties": false
+    },
+    "estancia": {
+      "type": "object",
+      "required": ["id", "nombre", "cargas"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^E[0-9]{2,}$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+        "cargas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/carga" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "carga": {
+      "type": "object",
+      "required": ["id", "nombre", "funcion", "ubicacion"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^C[0-9]{3,}$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S" },
+        "funcion": {
+          "enum": ["iluminacion_regulable", "iluminacion_no_regulable", "motor"]
+        },
+        "ubicacion": { "type": "string", "pattern": "^U[0-9]{2,}$" },
+        "tipo_luminaria": { "enum": ["led", "incandescente"] },
+        "potencia_w": { "type": "number", "exclusiveMinimum": 0 },
+        "tipo_motor": { "enum": ["persiana", "estor"] }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "funcion": {
+              "enum": ["iluminacion_regulable", "iluminacion_no_regulable"]
+            }
+          },
+          "required": ["tipo_luminaria", "potencia_w"],
+          "not": { "required": ["tipo_motor"] }
+        },
+        {
+          "properties": { "funcion": { "const": "motor" } },
+          "required": ["tipo_motor"],
+          "not": {
+            "anyOf": [
+              { "required": ["tipo_luminaria"] },
+              { "required": ["potencia_w"] }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

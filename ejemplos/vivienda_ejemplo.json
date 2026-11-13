@@ -1,0 +1,16 @@
+{
+  "proyecto": {
+    "nombre": "Vivienda ejemplo",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {"id": "U00", "nombre": "Cuadro principal de domótica", "distancia_m": 0},
+    {"id": "U01", "nombre": "Cuadro secundario garaje", "distancia_m": 35}
+  ],
+  "estancias": [
+    {"id": "E01", "nombre": "Salón", "cargas": []},
+    {"id": "E02", "nombre": "Garaje", "cargas": []},
+    {"id": "E03", "nombre": "Dormitorio principal", "cargas": []}
+  ]
+}

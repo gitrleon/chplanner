@@ -1,0 +1,19 @@
+[project]
+name = "chplanner"
+version = "0.1.0"
+description = "Generación automática de configuraciones y documentación técnica para Crestron Home (TFE, Grado en Ingeniería Informática, UNIR)"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+# Ruff revisa el estilo del código (PEP 8) y errores habituales.
+#   ruff check .     -> busca problemas
+#   ruff format .    -> ordena el formato automáticamente
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
