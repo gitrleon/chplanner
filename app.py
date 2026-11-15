@@ -14,7 +14,7 @@ from multiprocessing import freeze_support
 
 from nicegui import native, ui
 
-from chplanner.catalogo import cargar_catalogo
+from chplanner.dominio.catalogo import cargar_catalogo
 from chplanner.interfaz.ventana import TITULO, registrar_paginas
 from chplanner.rutas import carpeta_proyectos
 from chplanner.servicio_proyecto import ServicioProyecto

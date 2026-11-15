@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from chplanner.catalogo import cargar_catalogo
+from chplanner.dominio.catalogo import cargar_catalogo
 from chplanner.servicio_proyecto import ServicioProyecto
 
 CARPETA_EJEMPLOS = Path(__file__).resolve().parent.parent / "ejemplos"

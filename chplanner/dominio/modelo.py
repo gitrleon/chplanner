@@ -199,7 +199,7 @@ class Proyecto:
         """Crea un proyecto a partir del contenido de un fichero JSON.
 
         No comprueba si los datos son correctos: de eso se encarga el módulo
-        validacion.py, que se llama justo después al abrir un fichero.
+        validacion/datos_entrada.py, que se llama justo después al abrir un fichero.
         """
         cabecera = datos.get("proyecto", {})
         ubicaciones = []

@@ -8,14 +8,14 @@ La validación se hace en dos niveles:
 
 1. Estructura (este módulo): el fichero tiene la forma del esquema 1.0. Se
    comprueba con la biblioteca jsonschema al abrir y al guardar un fichero.
-2. Contenido (validacion.py): reglas que un esquema no puede expresar, como
+2. Contenido (datos_entrada.py): reglas que un esquema no puede expresar, como
    que no haya dos estancias con el mismo nombre o que una carga use una
    ubicación que existe.
 
 La biblioteca jsonschema escribe sus mensajes en inglés. No se traducen,
 porque estos errores solo aparecen al abrir un fichero que no ha creado la
 aplicación o que se ha editado a mano (flujo alternativo A2): el uso normal
-se valida antes en pantalla con validacion.py. A cada mensaje se le añade en
+se valida antes en pantalla con datos_entrada.py. A cada mensaje se le añade en
 español la posición del problema, por ejemplo:
     En «estancias[1].nombre»: '' should be non-empty
 

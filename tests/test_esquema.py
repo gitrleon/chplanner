@@ -10,9 +10,9 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from chplanner import persistencia
-from chplanner.esquema import cargar_esquema, validar_estructura
-from chplanner.modelo import Proyecto, Ubicacion
+from chplanner.dominio.modelo import Proyecto, Ubicacion
 from chplanner.persistencia import ErrorFichero
+from chplanner.validacion.esquema import cargar_esquema, validar_estructura
 
 
 def test_el_esquema_es_un_json_schema_correcto():

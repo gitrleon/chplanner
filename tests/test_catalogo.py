@@ -4,7 +4,7 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from chplanner.esquema import cargar_esquema
+from chplanner.validacion.esquema import cargar_esquema
 
 
 def test_calibres_de_cable(catalogo):

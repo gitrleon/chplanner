@@ -1,6 +1,6 @@
 """Pruebas de los casos de uso CU-01 y CU-02 a través del servicio del proyecto.
 
-Las reglas de validación se prueban en test_validacion.py. Aquí se comprueba
+Las reglas de validación se prueban en test_datos_entrada.py. Aquí se comprueba
 que cada operación funciona y que, si los datos no son válidos, el proyecto
 no cambia.
 

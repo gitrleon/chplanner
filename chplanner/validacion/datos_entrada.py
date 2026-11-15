@@ -16,7 +16,7 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from chplanner.modelo import ID_CUADRO_PRINCIPAL
+from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 MAX_LONGITUD_NOMBRE_PROYECTO = 80
 MAX_LONGITUD_NOMBRE = 60

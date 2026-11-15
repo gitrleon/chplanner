@@ -4,7 +4,7 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from chplanner.modelo import Proyecto
+from chplanner.dominio.modelo import Proyecto
 
 
 def test_proyecto_nuevo_tiene_el_cuadro_principal_a_0_m():

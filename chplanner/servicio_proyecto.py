@@ -18,8 +18,9 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 from pathlib import Path
 
-from chplanner import persistencia, validacion
-from chplanner.modelo import Estancia, Proyecto, Ubicacion
+from chplanner import persistencia
+from chplanner.dominio.modelo import Estancia, Proyecto, Ubicacion
+from chplanner.validacion import datos_entrada
 
 
 class ErrorValidacion(Exception):
@@ -76,7 +77,7 @@ class ServicioProyecto:
 
     def nuevo_proyecto(self, nombre, calibre_cable):
         """Crea un proyecto. El cuadro principal de domótica (U00) se añade solo, a 0 m."""
-        _comprobar(validacion.validar_datos_proyecto(nombre, calibre_cable, self.catalogo))
+        _comprobar(datos_entrada.validar_datos_proyecto(nombre, calibre_cable, self.catalogo))
         self.proyecto = Proyecto(nombre=_limpiar(nombre), calibre_cable=calibre_cable)
         self.ruta = None
         self.modificado = True
@@ -84,7 +85,7 @@ class ServicioProyecto:
     def modificar_datos_proyecto(self, nombre, calibre_cable):
         if self.proyecto.nombre == _limpiar(nombre) and self.proyecto.calibre_cable == calibre_cable:
             return  # no ha cambiado nada
-        _comprobar(validacion.validar_datos_proyecto(nombre, calibre_cable, self.catalogo))
+        _comprobar(datos_entrada.validar_datos_proyecto(nombre, calibre_cable, self.catalogo))
         self.proyecto.nombre = _limpiar(nombre)
         self.proyecto.calibre_cable = calibre_cable
         self._marcar_modificado()
@@ -99,7 +100,7 @@ class ServicioProyecto:
             proyecto = persistencia.abrir_proyecto(ruta)
         except persistencia.ErrorFichero as error:
             raise ErrorValidacion(error.errores) from error
-        _comprobar(validacion.validar_proyecto(proyecto, self.catalogo))
+        _comprobar(datos_entrada.validar_proyecto(proyecto, self.catalogo))
         self.proyecto = proyecto
         self.ruta = Path(ruta)
         self.modificado = False
@@ -144,7 +145,7 @@ class ServicioProyecto:
     # =========================================================================
 
     def anadir_estancia(self, nombre):
-        _comprobar(validacion.validar_estancia(nombre, self.proyecto))
+        _comprobar(datos_entrada.validar_estancia(nombre, self.proyecto))
         ids = [e.id for e in self.proyecto.estancias]
         estancia = Estancia(id=_siguiente_id("E", ids, 2), nombre=_limpiar(nombre))
         self.proyecto.estancias.append(estancia)
@@ -155,7 +156,7 @@ class ServicioProyecto:
         estancia = self.proyecto.buscar_estancia(id_estancia)
         if estancia.nombre == _limpiar(nombre):
             return  # no ha cambiado nada
-        _comprobar(validacion.validar_estancia(nombre, self.proyecto, id_estancia))
+        _comprobar(datos_entrada.validar_estancia(nombre, self.proyecto, id_estancia))
         estancia.nombre = _limpiar(nombre)
         self._marcar_modificado()
 
@@ -171,7 +172,7 @@ class ServicioProyecto:
 
     def anadir_ubicacion(self, nombre, distancia_m):
         """Añade un cuadro secundario con su distancia aproximada al cuadro principal."""
-        _comprobar(validacion.validar_ubicacion(nombre, distancia_m, self.proyecto))
+        _comprobar(datos_entrada.validar_ubicacion(nombre, distancia_m, self.proyecto))
         ids = [u.id for u in self.proyecto.ubicaciones]
         ubicacion = Ubicacion(id=_siguiente_id("U", ids, 2), nombre=_limpiar(nombre), distancia_m=distancia_m)
         self.proyecto.ubicaciones.append(ubicacion)
@@ -182,13 +183,13 @@ class ServicioProyecto:
         ubicacion = self.proyecto.buscar_ubicacion(id_ubicacion)
         if ubicacion.nombre == _limpiar(nombre) and ubicacion.distancia_m == distancia_m:
             return
-        _comprobar(validacion.validar_ubicacion(nombre, distancia_m, self.proyecto, id_ubicacion))
+        _comprobar(datos_entrada.validar_ubicacion(nombre, distancia_m, self.proyecto, id_ubicacion))
         ubicacion.nombre = _limpiar(nombre)
         ubicacion.distancia_m = distancia_m
         self._marcar_modificado()
 
     def eliminar_ubicacion(self, id_ubicacion):
-        _comprobar(validacion.validar_borrado_ubicacion(id_ubicacion, self.proyecto))
+        _comprobar(datos_entrada.validar_borrado_ubicacion(id_ubicacion, self.proyecto))
         ubicacion = self.proyecto.buscar_ubicacion(id_ubicacion)
         self.proyecto.ubicaciones.remove(ubicacion)
         self._marcar_modificado()

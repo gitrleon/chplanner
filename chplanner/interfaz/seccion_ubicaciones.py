@@ -20,7 +20,7 @@ from chplanner.interfaz.componentes import (
     mostrar_errores,
 )
 from chplanner.servicio_proyecto import ErrorValidacion
-from chplanner.validacion import MAX_DISTANCIA_M
+from chplanner.validacion.datos_entrada import MAX_DISTANCIA_M
 
 FOCO_NUEVA_UBICACION = "nueva_ubicacion"
 

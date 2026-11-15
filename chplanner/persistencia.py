@@ -14,8 +14,8 @@ import re
 import unicodedata
 from pathlib import Path
 
-from chplanner.esquema import validar_estructura
-from chplanner.modelo import Proyecto
+from chplanner.dominio.modelo import Proyecto
+from chplanner.validacion.esquema import validar_estructura
 
 
 class ErrorFichero(Exception):
@@ -75,7 +75,7 @@ def abrir_proyecto(ruta):
     Se comprueba en dos pasos: que el fichero sea un JSON válido y que tenga
     la estructura del esquema 1.0. Que el contenido tenga sentido (nombres
     repetidos, ubicaciones que no existen...) lo comprueba después
-    validacion.validar_proyecto().
+    datos_entrada.validar_proyecto().
     """
     ruta = Path(ruta)
     if not ruta.is_file():
