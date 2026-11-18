@@ -53,7 +53,7 @@ def test_estancia_repetida():
     assert datos_entrada.validar_estancia("Salón", proyecto, id_estancia="E01") == []  # renombrar con su mismo nombre
 
 
-@pytest.mark.parametrize("distancia", [None, 0, -1, 1001])
+@pytest.mark.parametrize("distancia", [None, 0, -1])
 def test_distancias_no_validas(distancia):
     assert datos_entrada.validar_ubicacion("Cuadro garaje", distancia, crear_proyecto())
 

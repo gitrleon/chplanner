@@ -20,7 +20,7 @@ from chplanner.interfaz.componentes import (
     mostrar_errores,
 )
 from chplanner.servicio_proyecto import ErrorValidacion
-from chplanner.validacion.datos_entrada import MAX_DISTANCIA_M
+#from chplanner.validacion.datos_entrada import MAX_DISTANCIA_M
 
 FOCO_NUEVA_UBICACION = "nueva_ubicacion"
 
@@ -29,14 +29,13 @@ def mostrar_ubicaciones(asistente):
     """Dibuja la línea para añadir arriba y, debajo, la lista de ubicaciones."""
     proyecto = asistente.servicio.proyecto
     ui.label(
-        "Cuadros donde se montan los módulos y su distancia aproximada al cuadro principal. "
-        "Se usan para comprobar la longitud de los ramales Cresnet."
+        "Cuadros donde se montan los módulos y su distancia aproximada al cuadro principal. "        
     ).classes("text-grey-7")
 
     # Línea para añadir: siempre arriba, para no tener que bajar al final de la lista
     with ui.row().classes("items-center gap-2 no-wrap"):
         campo_nombre = ui.input("Nuevo cuadro secundario").classes("w-56")
-        campo_distancia = ui.number("Distancia", min=0, max=MAX_DISTANCIA_M, suffix="m").classes("w-28")
+        campo_distancia = ui.number("Distancia", min=0,  suffix="m").classes("w-28")
         if asistente.campo_con_foco == FOCO_NUEVA_UBICACION:
             campo_nombre.props("autofocus")
         campo_distancia.on(
@@ -69,7 +68,7 @@ def mostrar_fila_ubicacion(asistente, ubicacion):
         ui.label(ubicacion.id).classes("text-grey-7 w-10")
         campo_nombre = ui.input(value=ubicacion.nombre).classes("w-56").props("dense")
         campo_distancia = (
-            ui.number(value=ubicacion.distancia_m, min=0, max=MAX_DISTANCIA_M, suffix="m")
+            ui.number(value=ubicacion.distancia_m, min=0, suffix="m")
             .classes("w-28")
             .props("dense")
         )

@@ -20,7 +20,7 @@ from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 MAX_LONGITUD_NOMBRE_PROYECTO = 80
 MAX_LONGITUD_NOMBRE = 60
-MAX_DISTANCIA_M = 1000
+#MAX_DISTANCIA_M = 1000
 
 
 def es_numero(valor):
@@ -98,9 +98,9 @@ def validar_ubicacion(nombre, distancia_m, proyecto, id_ubicacion=None):
             errores.append("Ubicación «Cuadro principal de domótica»: su distancia es siempre 0 m.")
     elif not es_numero(distancia_m):
         errores.append(f"Ubicación «{nombre}»: falta la distancia. Escribe la distancia aproximada en metros.")
-    elif distancia_m <= 0 or distancia_m > MAX_DISTANCIA_M:
+    elif distancia_m <= 0:
         errores.append(
-            f"Ubicación «{nombre}»: la distancia debe ser mayor que 0 y como máximo {MAX_DISTANCIA_M} m. "
+            f"Ubicación «{nombre}»: la distancia debe ser mayor que 0. "
             "Corrige la distancia."
         )
     return errores
