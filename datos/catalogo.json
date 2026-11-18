@@ -1,16 +1,151 @@
 {
-  "version_catalogo": "1",
-  "nota": "Datos de Crestron que usa la aplicación. En cada incremento se añaden los equipos y límites que necesitan sus reglas.",
+  "version_catalogo": "2",
   "sistema": {
     "cables": [
       {
         "calibre": "18AWG",
-        "nota": "Cable Cresnet estándar"
+        "descripcion": "Cable Cresnet estándar",
+        "resistencia_ohm": 6
       },
       {
         "calibre": "12AWG",
-        "nota": "Cable Cresnet HP (alta potencia)"
+        "descripcion": "Cable Cresnet HP (alta potencia)",
+        "resistencia_ohm": 1.6
       }
     ]
-  }
+  },
+  "cresnet": {
+    "nota": "Longitud máxima de un ramal: L (pies) < constante_longitud / (R x PF). Regla RC-05.",
+    "constante_longitud": 40000,
+    "metros_por_pie": 0.3048,
+    "longitud_maxima_subred_m": 457,
+    "umbral_aviso_longitud": 0.8
+  },
+  "funciones": {
+    "iluminacion_no_regulable": {
+      "nombre": "Iluminación no regulable",
+      "requiere_potencia": true,
+      "prefijo_nombre": "Luz on/off",
+      "tipos": {
+        "led": "LED",
+        "incandescente": "Incandescente"
+      },
+      "computo_en_procesador": "cargas_iluminacion"
+    },
+    "iluminacion_regulable": {
+      "nombre": "Iluminación regulable",
+      "requiere_potencia": true,
+      "prefijo_nombre": "Luz regulable",
+      "tipos": {
+        "led": "LED regulable",
+        "incandescente": "Incandescente"
+      },
+      "computo_en_procesador": "cargas_iluminacion"
+    },
+    "motor": {
+      "nombre": "Motores de 230 V",
+      "requiere_potencia": false,
+      "prefijo_nombre": "Motor",
+      "tipos": {
+        "persiana": "Persiana",
+        "estor": "Estor"
+      },
+      "computo_en_procesador": "persianas_cortinas"
+    }
+  },
+  "procesadores": {
+    "categorias": {
+      "estancias": "Estancias",
+      "cargas_iluminacion": "Cargas de iluminación",
+      "persianas_cortinas": "Persianas y cortinas",
+      "bridges": "Bridges cableados"
+    },
+    "modelos": [
+      {
+        "modelo": "MC4-R",
+        "descripcion": "Procesador Crestron Home 4-Series de pared",
+        "limites": {
+          "estancias": 100,
+          "cargas_iluminacion": 200,
+          "persianas_cortinas": 50,
+          "bridges": 14
+        }
+      },
+      {
+        "modelo": "DIN-AP4-R",
+        "descripcion": "Procesador Crestron Home 4-Series para carril DIN",
+        "limites": {
+          "estancias": 100,
+          "cargas_iluminacion": 300,
+          "persianas_cortinas": 50,
+          "bridges": 14
+        }
+      },
+      {
+        "modelo": "CP4-R",
+        "descripcion": "Procesador Crestron Home 4-Series para rack",
+        "limites": {
+          "estancias": 100,
+          "cargas_iluminacion": 500,
+          "persianas_cortinas": 100,
+          "bridges": 14
+        }
+      }
+    ]
+  },
+  "bridge": {
+    "modelo": "DIN-CENCN-2-POE",
+    "descripcion": "Bridge Ethernet-Cresnet con dos subredes aisladas",
+    "subredes": 2,
+    "dispositivos_por_subred": 20
+  },
+  "fuente": {
+    "modelo": "DIN-PWS60",
+    "descripcion": "Fuente de alimentación Cresnet para carril DIN",
+    "potencia_w": 60,
+    "margen_seguridad": 0.1
+  },
+  "modulos": [
+    {
+      "modelo": "DIN-8SW8-I",
+      "descripcion": "Módulo de 8 relés para iluminación no regulable",
+      "funcion": "iluminacion_no_regulable",
+      "canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "potencia_maxima_modulo_w": 18400,
+      "limites_canal": {
+        "incandescente": {
+          "potencia_maxima_w": 2300
+        },
+        "led": {
+          "potencia_maxima_w": 2300
+        }
+      }
+    },
+    {
+      "modelo": "DIN-1DIMU4",
+      "descripcion": "Módulo de 4 canales de regulación por corte de fase",
+      "funcion": "iluminacion_regulable",
+      "canales": 4,
+      "consumo_cresnet_w": 0.6,
+      "potencia_maxima_modulo_w": 2300,
+      "limites_canal": {
+        "incandescente": {
+          "potencia_minima_w": 15,
+          "potencia_maxima_w": 1150
+        },
+        "led": {
+          "potencia_minima_w": 50,
+          "potencia_maxima_w": 1150
+        }
+      }
+    },
+    {
+      "modelo": "DIN-2MC2",
+      "descripcion": "Módulo de 2 canales para motores de 230 V",
+      "funcion": "motor",
+      "canales": 2,
+      "consumo_cresnet_w": 3
+    }
+  ]
 }
