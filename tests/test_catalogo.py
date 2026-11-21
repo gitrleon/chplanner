@@ -42,3 +42,34 @@ def test_un_catalogo_que_no_es_json(tmp_path):
     with pytest.raises(ErrorCatalogo) as error:
         cargar_catalogo(ruta)
     assert "no es un JSON válido" in str(error.value)
+
+
+# --- Consultas -----------------------------------------------------------------
+def test_la_lista_de_funciones_sigue_el_orden_del_fichero(catalogo):
+    assert catalogo.funciones() == ["iluminacion_no_regulable", "iluminacion_regulable", "motor"]
+
+
+def test_cada_consulta_lee_su_campo_de_la_funcion(catalogo):
+    funcion = "iluminacion_no_regulable"
+    assert catalogo.nombre_funcion(funcion) == "Iluminación no regulable"
+    assert catalogo.tipos(funcion) == {"led": "LED", "incandescente": "Incandescente"}
+    assert catalogo.tipo_por_defecto(funcion) == "led"
+    assert catalogo.requiere_potencia(funcion) is True
+    assert catalogo.prefijo_nombre(funcion) == "Luz on/off"
+    assert catalogo.computo_en_procesador(funcion) == "cargas_iluminacion"
+
+
+def test_los_motores_no_requieren_potencia(catalogo):
+    assert catalogo.requiere_potencia("motor") is False
+
+
+@pytest.mark.parametrize(
+    "funcion, tipo, esperado",
+    [
+        pytest.param("iluminacion_no_regulable", "led", True, id="tipo-correcto"),
+        pytest.param("iluminacion_no_regulable", "persiana", False, id="tipo-de-otra-funcion"),
+        pytest.param("toldo", "led", False, id="funcion-que-no-existe"),
+    ],
+)
+def test_existe_tipo(catalogo, funcion, tipo, esperado):
+    assert catalogo.existe_tipo(funcion, tipo) is esperado

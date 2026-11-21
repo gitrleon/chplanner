@@ -39,6 +39,15 @@ def test_calibres_iguales_en_catalogo_y_esquema(catalogo):
     esquema = cargar_esquema()
     calibres_esquema = esquema["properties"]["proyecto"]["properties"]["calibre_cable"]["enum"]
     assert catalogo.calibres_cable() == calibres_esquema
+    
+
+def test_funciones_y_tipos_iguales_en_catalogo_y_esquema(catalogo):
+    """Las funciones y los tipos están en el catálogo y en el JSON Schema de requisitos: deben coincidir."""
+    carga = cargar_esquema()["$defs"]["carga"]["properties"]
+    assert sorted(catalogo.funciones()) == sorted(carga["funcion"]["enum"])
+    for funcion in ("iluminacion_no_regulable", "iluminacion_regulable"):
+        assert sorted(catalogo.tipos(funcion)) == sorted(carga["tipo_luminaria"]["enum"])
+    assert sorted(catalogo.tipos("motor")) == sorted(carga["tipo_motor"]["enum"])
 
 
 # ---- Pruebas de los ficheros del proyecto ------------------------------------
