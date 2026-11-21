@@ -12,7 +12,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 import argparse
 from multiprocessing import freeze_support
 
-from nicegui import native, ui
+from nicegui import app, native, ui
 
 from chplanner.dominio.catalogo import cargar_catalogo
 from chplanner.interfaz.ventana import TITULO, registrar_paginas
@@ -40,11 +40,16 @@ if __name__ == "__main__":
     if argumentos.navegador:
         ui.run(title=TITULO, reload=False, language="es", port=native.find_open_port(), show=True)
     else:
+        # La ventana se abre maximizada para que se vean todos los controles sin redimensionarla.
+        # window_size es el tamaño que toma si el usuario la restaura, y min_size el mínimo
+        # por debajo del cual las pantallas dejan de verse bien.
+        app.native.window_args["maximized"] = False
+        app.native.window_args["min_size"] = (1200, 800)
         ui.run(
             title=TITULO,
             reload=False,
             language="es",
             port=native.find_open_port(),
             native=True,
-            window_size=(1280, 800),
+            window_size=(1440, 980),
         )
