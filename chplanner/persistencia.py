@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 
 from chplanner.dominio.modelo import Proyecto
-from chplanner.validacion.esquema import validar_estructura
+from chplanner.validacion.esquema import validar_estructura_requisitos
 
 
 class ErrorFichero(Exception):
@@ -55,7 +55,7 @@ def guardar_proyecto(proyecto, ruta):
     ejemplo, el disco está lleno), el fichero anterior no se queda a medias.
     """
     datos = proyecto.a_diccionario()
-    errores = validar_estructura(datos)
+    errores = validar_estructura_requisitos(datos)
     if errores:
         # No debería ocurrir nunca, porque el servicio solo admite datos válidos.
         # Si ocurre, es un fallo del programa y es mejor no escribir el fichero.
@@ -85,7 +85,7 @@ def abrir_proyecto(ruta):
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
         raise ErrorFichero([f"El fichero {ruta.name} no es un JSON válido ({error})."]) from error
 
-    errores = validar_estructura(datos)
+    errores = validar_estructura_requisitos(datos)
     if errores:
         raise ErrorFichero([f"El fichero {ruta.name} no tiene la estructura de un proyecto de CHPlanner:"] + errores)
 

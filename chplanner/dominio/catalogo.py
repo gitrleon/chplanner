@@ -14,6 +14,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 import json
 
 from chplanner.rutas import ruta_recurso
+from chplanner.validacion.esquema import validar_estructura_catalogo
 
 
 class Catalogo:
@@ -30,14 +31,30 @@ class Catalogo:
         return calibres
 
 
-def cargar_catalogo(ruta=None):
-    """Lee el catálogo desde un fichero JSON.
+class ErrorCatalogo(Exception):
+    """El catálogo no se puede usar: no es JSON válido o no cumple su esquema."""
 
-    Si no se indica la ruta, se usa el catálogo incluido con la aplicación.
-    Las pruebas pueden pasar otra ruta para usar un catálogo de prueba.
+    def __init__(self, errores):
+        super().__init__("El catálogo no es válido:\n" + "\n".join(errores))
+        self.errores = errores
+
+
+def cargar_catalogo(ruta=None):
+    """Lee el catálogo desde un fichero JSON y comprueba su estructura con datos/esquema_catalogo.json
+     
+
+    Si hay errores, lanza ErrorCatalogo con todos ellos. Si no se indica la
+    ruta, se usa el catálogo incluido con la aplicación; las pruebas pueden
+    pasar otra ruta para usar un catálogo de prueba.
     """
     if ruta is None:
         ruta = ruta_recurso("datos/catalogo.json")
-    with open(ruta, encoding="utf-8") as fichero:
-        datos = json.load(fichero)
+    try:
+        with open(ruta, encoding="utf-8") as fichero:
+            datos = json.load(fichero)
+    except json.JSONDecodeError as error:
+        raise ErrorCatalogo([f"El fichero no es un JSON válido (línea {error.lineno}): {error.msg}"]) from error
+    errores = validar_estructura_catalogo(datos)
+    if errores:
+        raise ErrorCatalogo(errores)
     return Catalogo(datos)

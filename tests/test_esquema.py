@@ -12,20 +12,46 @@ from jsonschema import Draft202012Validator
 from chplanner import persistencia
 from chplanner.dominio.modelo import Proyecto, Ubicacion
 from chplanner.persistencia import ErrorFichero
-from chplanner.validacion.esquema import cargar_esquema, validar_estructura
+from chplanner.rutas import ruta_recurso
+from chplanner.validacion.esquema import (
+    ESQUEMA_REQUISITOS,
+    ESQUEMA_CATALOGO,
+    cargar_esquema,
+    validar_estructura_catalogo,
+    validar_estructura_requisitos,
+)
 
 
-def test_el_esquema_es_un_json_schema_correcto():
-    Draft202012Validator.check_schema(cargar_esquema())
+# ---- Pruebas esquemas ------------------------------------
+def test_el_esquema_de_requisitos_es_un_json_schema_correcto():
+    Draft202012Validator.check_schema(cargar_esquema(ruta_recurso(ESQUEMA_REQUISITOS)))
+
+def test_el_esquema_del_catalogo_es_un_json_schema_correcto():
+    Draft202012Validator.check_schema(cargar_esquema(ruta_recurso(ESQUEMA_CATALOGO)))
 
 
-def test_ficheros_correctos(ruta_ejemplo, datos_vivienda):
-    """El ejemplo, un fichero con las tres funciones y lo que genera la aplicación cumplen el esquema."""
+def test_el_catalogo_cumple_su_esquema(catalogo):
+    assert validar_estructura_catalogo(catalogo.datos) == []
+
+
+def test_calibres_iguales_en_catalogo_y_esquema(catalogo):
+    """Los calibres están en el catálogo y en el JSON Schema de requisitos: deben coincidir."""
+    esquema = cargar_esquema()
+    calibres_esquema = esquema["properties"]["proyecto"]["properties"]["calibre_cable"]["enum"]
+    assert catalogo.calibres_cable() == calibres_esquema
+
+
+# ---- Pruebas de los ficheros del proyecto ------------------------------------
+def test_los_proyectos_correctos_cumplen_su_esquema(ruta_ejemplo, datos_vivienda):
+    """Comprobar los 3 caminos por los que puede llegar el fichero:
+      - Ruta fichero ejemplo
+      - Fichero escrito a man
+      - Fichero que genera la aplicación al guardar"""
     proyecto = Proyecto(nombre="Casa")
     proyecto.ubicaciones.append(Ubicacion(id="U01", nombre="Cuadro garaje", distancia_m=35))
-    assert validar_estructura(json.loads(ruta_ejemplo.read_text(encoding="utf-8"))) == []
-    assert validar_estructura(datos_vivienda) == []
-    assert validar_estructura(proyecto.a_diccionario()) == []
+    assert validar_estructura_requisitos(json.loads(ruta_ejemplo.read_text(encoding="utf-8"))) == []
+    assert validar_estructura_requisitos(datos_vivienda) == []
+    assert validar_estructura_requisitos(proyecto.a_diccionario()) == []
 
 
 # Cada caso: (qué se estropea, posición que debe indicar el mensaje)
@@ -39,7 +65,7 @@ CASOS_NO_VALIDOS = [
 @pytest.mark.parametrize("cambio, posicion", CASOS_NO_VALIDOS)
 def test_cada_error_indica_donde_esta(datos_vivienda, cambio, posicion):
     cambio(datos_vivienda)  # se estropea la copia de esta prueba
-    errores = validar_estructura(datos_vivienda)
+    errores = validar_estructura_requisitos(datos_vivienda)
     assert len(errores) == 1
     assert errores[0].startswith(posicion)
 
