@@ -12,6 +12,9 @@ parte no se toca (RNF-02).
 Incremento 1: CU-01 Gestionar proyecto y CU-02 Gestionar estancias, con las
 ubicaciones de montaje (RF-16).
 
+Incremento 2: CU-03 a CU-05 Introducir cargas. Las operaciones sirven para las
+tres funciones, pero solo se pueden añadir las de FUNCIONES_HABILITADAS.
+
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
@@ -19,8 +22,14 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from pathlib import Path
 
 from chplanner import persistencia
-from chplanner.dominio.modelo import Estancia, Proyecto, Ubicacion
+from chplanner.dominio.modelo import Estancia, Proyecto, Ubicacion, Carga
 from chplanner.validacion import datos_entrada
+
+
+# Funciones de carga que se pueden añadir en este incremento. El catálogo ya
+# tiene las tres, pero la iluminación regulable (incremento 3) y los motores
+# (incremento 4) aún no tienen sus reglas en el motor, así que no se permiten.
+FUNCIONES_HABILITADAS = ["iluminacion_no_regulable"]
 
 
 class ErrorValidacion(Exception):
@@ -58,8 +67,9 @@ def _limpiar(texto):
 
 
 class ServicioProyecto:
-    def __init__(self, catalogo, carpeta_proyectos):
+    def __init__(self, catalogo, carpeta_proyectos, funciones_habilitadas=FUNCIONES_HABILITADAS):
         self.catalogo = catalogo
+        self.funciones_habilitadas = funciones_habilitadas
         self.carpeta_proyectos = Path(carpeta_proyectos)
         self.proyecto = None  # proyecto abierto (None si no hay ninguno)
         self.ruta = None  # fichero donde se guarda (None si aún no se ha guardado)
@@ -192,4 +202,109 @@ class ServicioProyecto:
         _comprobar(datos_entrada.validar_borrado_ubicacion(id_ubicacion, self.proyecto))
         ubicacion = self.proyecto.buscar_ubicacion(id_ubicacion)
         self.proyecto.ubicaciones.remove(ubicacion)
+        self._marcar_modificado()
+
+    # =========================================================================
+    # CU-03 a CU-05 Introducir cargas (RF-03 a RF-05) Añadir, modificar y eleminar
+    # =========================================================================
+
+    def funcion_habilitada(self, funcion):
+        """True si en este incremento se pueden añadir cargas de esa función."""
+        return funcion in self.funciones_habilitadas
+
+    def _comprobar_funcion_habilitada(self, funcion):
+        if self.funcion_habilitada(funcion):
+            return
+        if self.catalogo.existe_funcion(funcion):
+            nombre = self.catalogo.nombre_funcion(funcion)
+            _comprobar([f"{nombre}: todavía no se puede añadir en esta versión de CHPlanner."])
+        _comprobar([f"La función «{funcion}» no existe en el catálogo."])
+
+    def nombre_automatico(self, id_estancia, funcion):
+        """Siguiente nombre libre de la secuencia de una función en una estancia.
+
+        Si en el salón ya existen "Luz on/off 1" y "Luz on/off 2", devuelve
+        "Luz on/off 3". Cada estancia tiene su propia secuencia. Los motores
+        siguen una sola secuencia, sea cual sea el tipo ("Motor 1", "Motor 2"...),
+        porque el tipo se guarda aparte.
+        """
+        estancia = self.proyecto.buscar_estancia(id_estancia)
+        prefijo = self.catalogo.prefijo_nombre(funcion)
+        usados = []
+        for carga in estancia.cargas:
+            usados.append(carga.nombre.lower())
+        numero = 1
+        while f"{prefijo} {numero}".lower() in usados:
+            numero += 1
+        return f"{prefijo} {numero}"
+
+    def anadir_carga(self, id_estancia, nombre, funcion, tipo, potencia_w, ubicacion):
+        """Añade una carga a una estancia. Si el nombre está vacío, se le pone uno automático."""
+        self._comprobar_funcion_habilitada(funcion)
+        if nombre is None or nombre.strip() == "":
+            nombre = self.nombre_automatico(id_estancia, funcion)
+        estancia = self.proyecto.buscar_estancia(id_estancia)
+        _comprobar(
+            datos_entrada.validar_carga(
+                nombre, funcion, tipo, potencia_w, ubicacion, estancia, self.proyecto, self.catalogo
+            )
+        )
+        ids = [c.id for c in self.proyecto.todas_las_cargas()]
+        carga = Carga(
+            id=_siguiente_id("C", ids, 3),
+            nombre=_limpiar(nombre),
+            funcion=funcion,
+            tipo=tipo,
+            potencia_w=potencia_w,
+            ubicacion=ubicacion,
+        )
+        estancia.cargas.append(carga)
+        self._marcar_modificado()
+        return carga
+
+    def anadir_varias_cargas(self, id_estancia, cantidad, funcion, tipo, potencia_w, ubicacion):
+        """Añade varias cargas iguales con nombres automáticos: "Luz on/off 1", "Luz on/off 2"...
+
+        Antes de añadir ninguna se validan la cantidad y los datos comunes, así
+        que se añaden todas o ninguna.
+        """
+        self._comprobar_funcion_habilitada(funcion)
+        _comprobar(datos_entrada.validar_cantidad(cantidad))
+        estancia = self.proyecto.buscar_estancia(id_estancia)
+        primer_nombre = self.nombre_automatico(id_estancia, funcion)
+        _comprobar(
+            datos_entrada.validar_carga(
+                primer_nombre, funcion, tipo, potencia_w, ubicacion, estancia, self.proyecto, self.catalogo
+            )
+        )
+        nuevas = []
+        for _ in range(cantidad):
+            nuevas.append(self.anadir_carga(id_estancia, "", funcion, tipo, potencia_w, ubicacion))
+        return nuevas
+
+    def modificar_carga(self, id_carga, nombre, tipo, potencia_w, ubicacion):
+        """Cambia los datos de una carga. La función no se cambia: para eso se elimina y se añade otra."""
+        carga, estancia = self.proyecto.buscar_carga(id_carga)
+        sin_cambios = (
+            carga.nombre == _limpiar(nombre)
+            and carga.tipo == tipo
+            and carga.potencia_w == potencia_w
+            and carga.ubicacion == ubicacion
+        )
+        if sin_cambios:
+            return
+        _comprobar(
+            datos_entrada.validar_carga(
+                nombre, carga.funcion, tipo, potencia_w, ubicacion, estancia, self.proyecto, self.catalogo, id_carga
+            )
+        )
+        carga.nombre = _limpiar(nombre)
+        carga.tipo = tipo
+        carga.potencia_w = potencia_w
+        carga.ubicacion = ubicacion
+        self._marcar_modificado()
+
+    def eliminar_carga(self, id_carga):
+        carga, estancia = self.proyecto.buscar_carga(id_carga)
+        estancia.cargas.remove(carga)
         self._marcar_modificado()
