@@ -79,9 +79,52 @@ class Catalogo:
         """Lista de módulos del catálogo, cada uno con su modelo, función, canales y límites."""
         return self.datos["modulos"]
 
+    # --- Comprobación de referencias -----------------------------------------
+    def comprobar_referencias(self):
+        """Comprueba que las referencias entre las distintas secciones del catálogo son válidas.
+
+        El esquema comprueba la forma de cada sección por separado, pero no si
+        un nombre escrito en una sección existe en otra. Se comprueba que:
+        - la categoría en la que computa cada función está en procesadores.categorias.
+        - cada procesador tiene un límite para cada categoría, y ninguno más.
+        - la función de cada módulo existe en funciones;
+        - los tipos de los límites de canal de un módulo existen en su función.
+
+        Devuelve la lista de errores (vacía si todo es correcto). Se llama después
+        de validar la estructura, así que da por hecho que todos los campos existen.
+        """
+        errores = []
+        categorias = self.categorias_procesador()
+
+        for funcion in self.funciones():
+            categoria = self.computo_en_procesador(funcion)
+            if categoria not in categorias:
+                errores.append(
+                    f"La función «{funcion}» computa en «{categoria}», "
+                    "que no está en procesadores.categorias."
+                )
+
+        for procesador in self.datos["procesadores"]["modelos"]:
+            if set(procesador["limites"]) != set(categorias):
+                errores.append(
+                    f"Los límites del procesador {procesador['modelo']} "
+                    "no coinciden con procesadores.categorias."
+                )
+
+        for modulo in self.modulos():
+            funcion = modulo["funcion"]
+            if not self.existe_funcion(funcion):
+                errores.append(f"El módulo {modulo['modelo']} es para la función «{funcion}», que no existe.")
+                continue  # sin función no se pueden comprobar sus tipos
+            for tipo in modulo.get("limites_canal", {}):
+                if not self.existe_tipo(funcion, tipo):
+                    errores.append(f"El módulo {modulo['modelo']} tiene límites para el tipo «{tipo}», que no existe.")
+
+        return errores
+
     
 class ErrorCatalogo(Exception):
-    """El catálogo no se puede usar: no es JSON válido o no cumple su esquema."""
+    """El catálogo no se puede usar: no es JSON válido, no cumple su esquema o tiene referencias que no existen."""
 
     def __init__(self, errores):
         super().__init__("El catálogo no es válido:\n" + "\n".join(errores))
@@ -89,8 +132,13 @@ class ErrorCatalogo(Exception):
 
 
 def cargar_catalogo(ruta=None):
-    """Lee el catálogo desde un fichero JSON y comprueba su estructura con datos/esquema_catalogo.json
-     
+    """Lee el catálogo desde un fichero JSON y lo valida antes de usarlo.
+
+    La validación tiene dos niveles:
+    1. Estructura: el fichero cumple datos/esquema_catalogo.json.
+    2. Referencias: los nombres que unas secciones usan para referirse a otras
+       existen (Catalogo.comprobar_referencias). Solo se comprueban si la
+       estructura es correcta, porque dan por hecho que los campos existen.
 
     Si hay errores, lanza ErrorCatalogo con todos ellos. Si no se indica la
     ruta, se usa el catálogo incluido con la aplicación; las pruebas pueden
@@ -106,4 +154,8 @@ def cargar_catalogo(ruta=None):
     errores = validar_estructura_catalogo(datos)
     if errores:
         raise ErrorCatalogo(errores)
-    return Catalogo(datos)
+    catalogo = Catalogo(datos)
+    errores = catalogo.comprobar_referencias()
+    if errores:
+        raise ErrorCatalogo(errores)
+    return catalogo

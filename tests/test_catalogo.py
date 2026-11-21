@@ -73,3 +73,45 @@ def test_los_motores_no_requieren_potencia(catalogo):
 )
 def test_existe_tipo(catalogo, funcion, tipo, esperado):
     assert catalogo.existe_tipo(funcion, tipo) is esperado
+
+
+# ----- Pruebas de Referencias entre secciones ------------------------------------------------
+def test_las_referencias_del_catalogo_son_correctas(catalogo):
+    assert catalogo.comprobar_referencias() == []
+
+
+# Cada función cambia un nombre por otro que no existe en la sección a la que se refiere.
+
+def _categoria_mal_escrita(datos):
+    datos["funciones"]["motor"]["computo_en_procesador"] = "persiana_cortina"
+
+
+def _limite_de_una_categoria_que_no_existe(datos):
+    datos["procesadores"]["modelos"][0]["limites"]["toldos"] = 10
+
+
+def _modulo_de_una_funcion_que_no_existe(datos):
+    datos["modulos"][0]["funcion"] = "toldo"
+
+
+def _limite_de_un_tipo_que_no_existe(datos):
+    datos["modulos"][0]["limites_canal"]["halogena"] = {"potencia_maxima_w": 1}
+
+
+@pytest.mark.parametrize(
+    "estropear, causa",
+    [
+        pytest.param(_categoria_mal_escrita, "persiana_cortina", id="categoria-mal-escrita"),
+        pytest.param(_limite_de_una_categoria_que_no_existe, "MC4-R", id="limite-categoria-no-exsite"),
+        pytest.param(_modulo_de_una_funcion_que_no_existe, "toldo", id="funcion-que-no-existe"),
+        pytest.param(_limite_de_un_tipo_que_no_existe, "halogena", id="tipo-que-no-existe"),
+    ],
+)
+def test_una_referencia_mal_escrita_no_se_carga(catalogo, tmp_path, estropear, causa):
+    datos = copy.deepcopy(catalogo.datos)
+    estropear(datos)
+    ruta = tmp_path / "catalogo.json"
+    ruta.write_text(json.dumps(datos), encoding="utf-8")
+    with pytest.raises(ErrorCatalogo) as error:
+        cargar_catalogo(ruta)
+    assert causa in str(error.value)
