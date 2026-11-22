@@ -116,6 +116,15 @@ class Estancia:
     nombre: str
     cargas: list[Carga] = field(default_factory=list)
 
+    def cargas_de_funcion(self, funcion):
+        """Cargas de la estancia que son de una función, en el orden en que se añadieron."""
+        resultado = []
+        for carga in self.cargas:
+            if carga.funcion == funcion:
+                resultado.append(carga)
+        return resultado
+
+
     def a_diccionario(self):
         cargas = []
         for carga in self.cargas:
@@ -174,6 +183,7 @@ class Proyecto:
         for estancia in self.estancias:
             cargas.extend(estancia.cargas)
         return cargas
+
 
     # --- Conversión a JSON ---------------------------------------------------
 

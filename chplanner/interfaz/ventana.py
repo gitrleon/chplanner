@@ -14,7 +14,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner import VERSION
-from chplanner.interfaz import pagina_estancias, pagina_proyecto
+from chplanner.interfaz import pagina_estancias, pagina_proyecto, pagina_cargas
 from chplanner.interfaz.acciones_guardar import guardar_proyecto
 
 TITULO = "CHPlanner"
@@ -31,14 +31,15 @@ PASOS = [
 
 # Pasos que todavía no están hechos y en qué incremento se harán.
 PASOS_PENDIENTES = {
-    3: "La introducción de cargas y de ubicaciones de montaje se añadirá en los incrementos 2 a 4.",
     4: "El cálculo de la configuración se añadirá en los incrementos 2 a 4.",
     5: "La generación de documentos PDF se añadirá en los incrementos 5 y 6.",
 }
 
+# Incremento de la versión actual, para mostrarlo en el menú.
+INCREMENTO = 2
 
 class Asistente:
-    """Guarda el estado de la interfaz: qué paso se ve.
+    """Guarda el estado de la interfaz: qué paso se ve y qué estancia y pestaña están elegidas.
 
     Los datos de la vivienda NO están aquí, sino en el servicio del proyecto.
     """
@@ -49,6 +50,10 @@ class Asistente:
         # Campo que recibe el cursor al redibujar (p. ej. "nueva_estancia"),
         # para poder añadir varias cosas seguidas sin usar el ratón.
         self.campo_con_foco = None
+
+        # Paso 3: estancia elegida en el selector y pestaña (función) abierta.
+        self.id_estancia_seleccionada = None
+        self.funcion_seleccionada = None
 
     def ir_al_paso(self, numero):
         self.paso_actual = numero
@@ -72,6 +77,10 @@ class Asistente:
     def actualizar_cabecera(self):
         """Solo redibuja la cabecera (por ejemplo, para mostrar "sin guardar")."""
         mostrar_cabecera.refresh()
+
+    def actualizar_contenido(self):
+        """Solo redibuja la zona central del contenido."""
+        mostrar_contenido.refresh()
 
 
 @ui.refreshable
@@ -107,7 +116,7 @@ def mostrar_menu(asistente):
         if not asistente.paso_disponible(numero):
             boton.disable()
     ui.space()
-    ui.label(f"Versión {VERSION} · incremento 1").classes("text-caption text-grey-7")
+    ui.label(f"Versión {VERSION} · incremento {INCREMENTO}").classes("text-caption text-grey-7")
 
 
 def crear_accion_ir_al_paso(asistente, numero):
@@ -127,9 +136,11 @@ def mostrar_contenido(asistente):
             pagina_proyecto.mostrar(asistente)
         elif asistente.paso_actual == 2:
             pagina_estancias.mostrar(asistente)
+        elif asistente.paso_actual == 3:
+            pagina_cargas.mostrar(asistente)
         else:
             ui.label(PASOS_PENDIENTES[asistente.paso_actual])
-
+        
 
 def registrar_paginas(servicio):
     """Registra la página principal de la aplicación.
