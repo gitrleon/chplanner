@@ -4,19 +4,38 @@ Arriba hay un selector de estancia y, debajo, una pestaña por cada función del
 catálogo. Las pestañas, sus nombres y los tipos salen del catálogo, así que
 esta pantalla no cambia si se añade un tipo nuevo (RNF-03).
 
+Dentro de la pestaña de una función habilitada hay dos paneles:
+
+- a la izquierda, el formulario para añadir cargas o modificar la que se está
+  editando. Al añadir se puede indicar una cantidad para crear de una vez
+  varias cargas iguales, con nombres automáticos;
+- a la derecha, la lista de cargas de la estancia, con un botón para editar
+  cada una (sus datos pasan al formulario) y otro para eliminarla.
+
 Solo se pueden introducir cargas de las funciones habilitadas en el servicio
 (en el incremento 2, la iluminación no regulable). Las demás pestañas se ven
 en gris y, al abrirlas, indican en qué incremento estarán disponibles.
+
+Las ubicaciones de montaje se gestionan en el paso 2; aquí solo se elige una.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
 from nicegui import ui
+from chplanner.interfaz.componentes import leer_numero, mostrar_errores, formatear_numero
+from chplanner.servicio_proyecto import ErrorValidacion
 
 # Incremento en el que se habilita cada función (apartado 4.3 de la memoria).
 # Solo se usa para explicar al usuario por qué una pestaña aún no está disponible.
 INCREMENTO_FUNCION = {"iluminacion_no_regulable": 2, "iluminacion_regulable": 3, "motor": 4}
+
+FOCO_NUEVA_CARGA = "nueva_carga"
+
+# Potencia que se propone al elegir cada tipo. Son valores por defecto que el
+# usuario corrige con la potencia real del circuito: una bombilla incandescente
+# típica de 60 W y un circuito LED 20 W.
+POTENCIA_TIPICA_W = {"incandescente": 60, "led": 20}
 
 
 def mostrar(asistente):
@@ -91,6 +110,7 @@ def mostrar_selector_estancia(asistente, estancia):
 
 def cambiar_estancia(asistente, id_estancia):
     asistente.id_estancia_seleccionada = id_estancia
+    asistente.id_carga_en_edicion = None
     asistente.actualizar_contenido()
 
 
@@ -169,7 +189,293 @@ def mostrar_funcion_no_habilitada(catalogo, estancia, funcion):
 
 
 def mostrar_cargas_de_funcion(asistente, estancia, funcion):
-    """Contenido de una pestaña habilitada. El formulario y la lista se añaden en la etapa 5b."""
-    ui.label("Aquí irán el formulario para añadir cargas y la lista de cargas de la estancia.").classes(
-        "text-italic text-grey-7"
+    """Contenido de una pestaña habilitada: formulario a la izquierda y lista a la derecha."""
+    catalogo = asistente.servicio.catalogo
+    if not catalogo.requiere_potencia(funcion):
+        ui.label("En los motores no se pide la potencia: su consumo no se tiene en cuenta (regla RD-06).").classes(
+            "text-grey-7"
+        )
+    carga_en_edicion = None
+    for carga in estancia.cargas_de_funcion(funcion):
+        if carga.id == asistente.id_carga_en_edicion:
+            carga_en_edicion = carga
+
+    with ui.row().classes("w-full gap-4 items-start no-wrap"):
+        with ui.card().classes("w-80 shrink-0").props("flat bordered"):
+            if carga_en_edicion is None:
+                mostrar_formulario_nueva(asistente, estancia, funcion)
+            else:
+                mostrar_formulario_edicion(asistente, carga_en_edicion)
+        with ui.card().classes("flex-1 min-w-0").props("flat bordered"):
+            mostrar_lista_cargas(asistente, estancia, funcion)
+
+
+# =============================================================================
+# Panel izquierdo: formulario para añadir o modificar
+# =============================================================================
+
+
+def crear_campos(asistente, funcion, nombre, tipo, potencia, ubicacion):
+    """Crea los campos comunes de los dos formularios y los devuelve.
+
+    El campo de potencia solo se crea si la función la necesita; si no, es None.
+    """
+    catalogo = asistente.servicio.catalogo
+    opciones_ubicacion = {}
+    for una_ubicacion in asistente.servicio.proyecto.ubicaciones:
+        opciones_ubicacion[una_ubicacion.id] = f"{una_ubicacion.nombre} ({formatear_numero(una_ubicacion.distancia_m)} m)"
+
+    campo_nombre = ui.input("Nombre", value=nombre).classes("w-full")
+    campo_tipo = ui.select(options=catalogo.tipos(funcion), value=tipo, label="Tipo").classes("w-full")
+    campo_potencia = None
+    if catalogo.requiere_potencia(funcion):
+        campo_potencia = ui.number("Potencia", value=potencia, min=0, suffix="W").classes("w-full")
+    campo_ubicacion = ui.select(options=opciones_ubicacion, value=ubicacion, label="Ubicación de montaje")
+    campo_ubicacion.classes("w-full")
+    return campo_nombre, campo_tipo, campo_potencia, campo_ubicacion
+
+
+def leer_potencia(campo_potencia):
+    """Potencia escrita en el formulario, o None si la función no la pide o el campo está vacío."""
+    if campo_potencia is None:
+        return None
+    return leer_numero(campo_potencia.value)
+
+
+def mostrar_formulario_nueva(asistente, estancia, funcion):
+    """Formulario para añadir una o varias cargas.
+
+    El tipo y la ubicación recuerdan los de la última carga añadida, para poder
+    introducir seguidas varias cargas parecidas. El nombre se propone con la
+    siguiente numeración automática y la potencia, con la típica del tipo.
+    """
+    servicio = asistente.servicio
+    catalogo = servicio.catalogo
+    ui.label("Nueva carga").classes("text-lg font-bold")
+
+    tipo, ubicacion = asistente.ultimos_valores.get(funcion, (catalogo.tipo_por_defecto(funcion), None))
+    if servicio.proyecto.buscar_ubicacion(ubicacion) is None:
+        ubicacion = servicio.proyecto.ubicaciones[0].id  # el cuadro principal
+    nombre = servicio.nombre_automatico(estancia.id, funcion)
+    potencia = POTENCIA_TIPICA_W.get(tipo) if catalogo.requiere_potencia(funcion) else None
+
+    campo_nombre, campo_tipo, campo_potencia, campo_ubicacion = crear_campos(
+        asistente, funcion, nombre, tipo, potencia, ubicacion
     )
+    campo_cantidad = ui.number("Cantidad", value=1, min=1, precision=0).classes("w-full")
+    aviso_nombres = ui.label("").classes("text-caption text-grey-7")
+    boton = ui.button("Añadir carga", icon="add").classes("w-full mt-2")
+
+    if campo_potencia is not None:
+        tipo_anterior = tipo
+
+        def proponer_potencia():
+            """Al cambiar de tipo, propone su potencia típica, salvo que el usuario ya haya escrito otra."""
+            nonlocal tipo_anterior
+            if leer_potencia(campo_potencia) in (None, POTENCIA_TIPICA_W.get(tipo_anterior)):
+                campo_potencia.value = POTENCIA_TIPICA_W.get(campo_tipo.value)
+            tipo_anterior = campo_tipo.value
+
+        campo_tipo.on_value_change(proponer_potencia)
+
+    def actualizar_cantidad():
+        """Con más de una carga se usan nombres automáticos, así que el campo de nombre se desactiva."""
+        cantidad = leer_numero(campo_cantidad.value) or 1
+        if cantidad > 1:
+            campo_nombre.disable()
+            prefijo = catalogo.prefijo_nombre(funcion)
+            aviso_nombres.text = f"Se añadirán {cantidad} cargas iguales con nombres automáticos ({prefijo} N)."
+            boton.text = f"Añadir {cantidad} cargas"
+        else:
+            campo_nombre.enable()
+            aviso_nombres.text = ""
+            boton.text = "Añadir carga"
+
+    def anadir():
+        anadir_cargas(
+            asistente,
+            estancia.id,
+            funcion,
+            campo_nombre.value,
+            campo_tipo.value,
+            leer_potencia(campo_potencia),
+            campo_ubicacion.value,
+            leer_numero(campo_cantidad.value),
+        )
+
+    campo_cantidad.on_value_change(actualizar_cantidad)
+    boton.on_click(anadir)
+    ultimo_campo = campo_potencia or campo_nombre
+    ultimo_campo.on("keydown.enter", anadir)
+    if asistente.campo_con_foco == FOCO_NUEVA_CARGA:
+        ultimo_campo.props("autofocus")
+
+
+def mostrar_formulario_edicion(asistente, carga):
+    """Formulario con los datos de una carga para modificarla. La función no se puede cambiar."""
+    ui.label(f"Editar carga {carga.id}").classes("text-lg font-bold")
+    campo_nombre, campo_tipo, campo_potencia, campo_ubicacion = crear_campos(
+        asistente, carga.funcion, carga.nombre, carga.tipo, carga.potencia_w, carga.ubicacion
+    )
+
+    def guardar():
+        guardar_carga(
+            asistente,
+            carga.id,
+            campo_nombre.value,
+            campo_tipo.value,
+            leer_potencia(campo_potencia),
+            campo_ubicacion.value,
+        )
+
+    with ui.row().classes("w-full gap-2 mt-2"):
+        ui.button("Guardar cambios", icon="save", on_click=guardar)
+        ui.button("Cancelar", on_click=lambda: cancelar_edicion(asistente)).props("flat")
+    ultimo_campo = campo_potencia or campo_nombre
+    ultimo_campo.on("keydown.enter", guardar)
+
+
+# =============================================================================
+# Panel derecho: listado de cargas
+# =============================================================================
+
+def mostrar_lista_cargas(asistente, estancia, funcion):
+    """Lista de cargas de la estancia, construida con ui.list y ui.item.
+
+    Cada carga ocupa un elemento de la lista: el nombre arriba, sus datos
+    debajo en pequeño y los botones de editar y eliminar a la derecha.
+    """
+    catalogo = asistente.servicio.catalogo
+    con_potencia = catalogo.requiere_potencia(funcion)
+    cargas = estancia.cargas_de_funcion(funcion)
+
+    ui.label(f"Cargas de «{estancia.nombre}» ({len(cargas)})").classes("text-lg font-bold")
+    if not cargas:
+        ui.label("Todavía no hay cargas de este tipo en la estancia.").classes("text-italic text-grey-7")
+        return
+
+    # Caja con altura máxima: con muchas cargas aparece su propia barra de desplazamiento
+    with ui.element("div").classes("w-full overflow-y-auto").style("max-height: 26rem"):
+        with ui.list().props("bordered separator dense").classes("w-full rounded-borders"):
+            for carga in cargas:
+                mostrar_elemento_carga(asistente, carga, con_potencia)
+
+    # Tras redibujar, la caja vuelve arriba: se lleva hasta la carga con la que se estaba trabajando
+    if asistente.id_carga_visible is not None:
+        desplazar_hasta_carga(asistente.id_carga_visible)
+        asistente.id_carga_visible = None
+
+    if con_potencia:
+        total = 0
+        for carga in cargas:
+            total += carga.potencia_w or 0
+        ui.label(f"Potencia total: {formatear_numero(total, 0)} W").classes("text-grey-7")
+
+
+def mostrar_elemento_carga(asistente, carga, con_potencia):
+    """Dibuja una carga como elemento de la lista.
+
+    Va en su propia función para que las lambdas de los botones recuerden su
+    propia carga. La carga que se está editando se resalta con fondo azul.
+    """
+    catalogo = asistente.servicio.catalogo
+    ubicacion = asistente.servicio.proyecto.buscar_ubicacion(carga.ubicacion)
+    detalles = [carga.id, catalogo.tipos(carga.funcion).get(carga.tipo, carga.tipo)]
+    if con_potencia:
+        detalles.append(f"{formatear_numero(carga.potencia_w, 0)} W")
+    detalles.append(ubicacion.nombre if ubicacion else carga.ubicacion)
+
+    elemento = ui.item().props(f"data-carga={carga.id}")  # marca para encontrarla al desplazar la lista
+    if carga.id == asistente.id_carga_en_edicion:
+        elemento.classes("bg-blue-1")
+    with elemento:
+        with ui.item_section():
+            ui.item_label(carga.nombre)
+            ui.item_label(" · ".join(detalles)).props("caption")
+        with ui.item_section().props("side"):
+            with ui.row().classes("gap-0 no-wrap"):
+                ui.button(icon="edit", on_click=lambda: editar_carga(asistente, carga.id)).props(
+                    "flat round dense color=primary"
+                ).tooltip("Editar")
+                ui.button(icon="delete", on_click=lambda: eliminar_carga(asistente, carga.id)).props(
+                    "flat round dense color=negative"
+                ).tooltip("Eliminar")
+
+
+def desplazar_hasta_carga(id_carga):
+    """Desplaza la caja de la lista lo justo para que se vea la carga indicada.
+
+    Al redibujar, la caja de la lista se crea de nuevo y empieza desplazada
+    arriba del todo. Esta función la lleva de vuelta a la carga con la que se
+    estaba trabajando. Se espera un instante (ui.timer) para que el navegador
+    haya dibujado ya la lista nueva antes de buscar la carga en ella.
+    """
+    codigo = f"document.querySelector('[data-carga=\"{id_carga}\"]')?.scrollIntoView({{block: 'nearest'}})"
+    ui.timer(0.1, lambda: ui.run_javascript(codigo), once=True)
+
+
+# =============================================================================
+# Acciones
+# =============================================================================
+
+
+def anadir_cargas(asistente, id_estancia, funcion, nombre, tipo, potencia, ubicacion, cantidad):
+    """Añade una carga con el nombre escrito o, si la cantidad es mayor que 1, varias con nombre automático."""
+    servicio = asistente.servicio
+    try:
+        if cantidad == 1:
+            nuevas = [servicio.anadir_carga(id_estancia, nombre, funcion, tipo, potencia, ubicacion)]
+        else:
+            nuevas = servicio.anadir_varias_cargas(id_estancia, cantidad, funcion, tipo, potencia, ubicacion)
+    except ErrorValidacion as error:
+        mostrar_errores(error)  # el formulario conserva lo escrito para poder corregirlo
+        return
+    asistente.ultimos_valores[funcion] = (tipo, ubicacion)
+    asistente.campo_con_foco = FOCO_NUEVA_CARGA
+    asistente.id_carga_visible = nuevas[-1].id  # la última añadida
+    asistente.actualizar()
+
+
+def editar_carga(asistente, id_carga):
+    """Pasa los datos de la carga al formulario de la izquierda."""
+    asistente.id_carga_en_edicion = id_carga
+    asistente.campo_con_foco = None
+    asistente.id_carga_visible = id_carga
+    asistente.actualizar_contenido()
+
+
+def cancelar_edicion(asistente):
+    asistente.id_carga_en_edicion = None
+    asistente.actualizar_contenido()
+
+
+def guardar_carga(asistente, id_carga, nombre, tipo, potencia, ubicacion):
+    try:
+        asistente.servicio.modificar_carga(id_carga, nombre, tipo, potencia, ubicacion)
+    except ErrorValidacion as error:
+        mostrar_errores(error)  # se sigue editando para poder corregirlo
+        return
+    asistente.id_carga_en_edicion = None
+    asistente.id_carga_visible = id_carga
+    asistente.actualizar()
+
+
+def eliminar_carga(asistente, id_carga):
+    asistente.id_carga_visible = carga_vecina(asistente, id_carga)  # antes de eliminarla, para saber su sitio
+    asistente.servicio.eliminar_carga(id_carga)
+    if asistente.id_carga_en_edicion == id_carga:
+        asistente.id_carga_en_edicion = None
+    asistente.actualizar()
+
+
+def carga_vecina(asistente, id_carga):
+    """Id de la carga que queda en el sitio de la que se elimina: la siguiente o, si era la última, la anterior."""
+    carga, estancia = asistente.servicio.proyecto.buscar_carga(id_carga)
+    mismas = estancia.cargas_de_funcion(carga.funcion)
+    posicion = mismas.index(carga)
+    if posicion + 1 < len(mismas):
+        return mismas[posicion + 1].id
+    if posicion > 0:
+        return mismas[posicion - 1].id
+    return None
+    

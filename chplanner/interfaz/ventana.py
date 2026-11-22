@@ -54,6 +54,13 @@ class Asistente:
         # Paso 3: estancia elegida en el selector y pestaña (función) abierta.
         self.id_estancia_seleccionada = None
         self.funcion_seleccionada = None
+        
+        # carga cuyos datos están en el formulario (None = se está añadiendo una nueva)
+        # y último tipo y ubicación elegidos en cada función, para añadir seguidas cargas parecidas.
+        self.id_carga_en_edicion = None
+        self.ultimos_valores = {}
+        # Carga hasta la que hay que desplazar la lista al redibujarla (None = no desplazar)
+        self.id_carga_visible = None
 
     def ir_al_paso(self, numero):
         self.paso_actual = numero
