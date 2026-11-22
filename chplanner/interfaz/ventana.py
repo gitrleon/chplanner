@@ -61,7 +61,7 @@ class Asistente:
         self.ultimos_valores = {}
         # Carga hasta la que hay que desplazar la lista al redibujarla (None = no desplazar)
         self.id_carga_visible = None
-
+        
     def ir_al_paso(self, numero):
         self.paso_actual = numero
         self.campo_con_foco = None

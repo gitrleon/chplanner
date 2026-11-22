@@ -37,6 +37,10 @@ FOCO_NUEVA_CARGA = "nueva_carga"
 # típica de 60 W y un circuito LED 20 W.
 POTENCIA_TIPICA_W = {"incandescente": 60, "led": 20}
 
+# Elementos de la lista de cargas que se ve ahora, por id de carga. Se rellena
+# cada vez que se dibuja la lista y permite resaltar una carga sin redibujarla.
+elementos_lista = {}
+
 
 def mostrar(asistente):
     ui.label("Paso 3 · Cargas").classes("text-h5")
@@ -84,7 +88,7 @@ def mostrar_selector_estancia(asistente, estancia):
     anterior = estancias[posicion - 1] if posicion > 0 else None
     siguiente = estancias[posicion + 1] if posicion < len(estancias) - 1 else None
 
-    with ui.row().classes("w-full items-center gap-2 p-3 rounded bg-blue-1"):
+    with ui.row().classes("w-full items-center gap-2 p-3 rounded bg-blue-grey-2"):
         boton_anterior = ui.button(icon="chevron_left", on_click=lambda: cambiar_estancia(asistente, anterior.id))
         boton_anterior.props("flat round color=primary").tooltip("Estancia anterior")
         if anterior is None:
@@ -195,17 +199,10 @@ def mostrar_cargas_de_funcion(asistente, estancia, funcion):
         ui.label("En los motores no se pide la potencia: su consumo no se tiene en cuenta (regla RD-06).").classes(
             "text-grey-7"
         )
-    carga_en_edicion = None
-    for carga in estancia.cargas_de_funcion(funcion):
-        if carga.id == asistente.id_carga_en_edicion:
-            carga_en_edicion = carga
-
+    
     with ui.row().classes("w-full gap-4 items-start no-wrap"):
         with ui.card().classes("w-80 shrink-0").props("flat bordered"):
-            if carga_en_edicion is None:
-                mostrar_formulario_nueva(asistente, estancia, funcion)
-            else:
-                mostrar_formulario_edicion(asistente, carga_en_edicion)
+            mostrar_panel_formulario(asistente, estancia, funcion)
         with ui.card().classes("flex-1 min-w-0").props("flat bordered"):
             mostrar_lista_cargas(asistente, estancia, funcion)
 
@@ -213,6 +210,32 @@ def mostrar_cargas_de_funcion(asistente, estancia, funcion):
 # =============================================================================
 # Panel izquierdo: formulario para añadir o modificar
 # =============================================================================
+
+@ui.refreshable
+def mostrar_panel_formulario(asistente, estancia, funcion):
+    """Formulario para añadir o, si hay una carga en edición, para modificarla.
+
+    Es una zona refrescable propia: al pulsar editar o cancelar solo se redibuja
+    este panel, y la lista de la derecha no se mueve.
+    """
+    carga_en_edicion = None
+    for carga in estancia.cargas_de_funcion(funcion):
+        if carga.id == asistente.id_carga_en_edicion:
+            carga_en_edicion = carga
+    if carga_en_edicion is None:
+        mostrar_formulario_nueva(asistente, estancia, funcion)
+    else:
+        mostrar_formulario_edicion(asistente, carga_en_edicion)
+
+
+def actualizar_formulario():
+    """Solo redibuja el formulario (al editar o cancelar una carga): la lista no se mueve.
+
+    El formulario es una zona interna de esta página, dentro del contenido, por lo que
+    se refresca aquí y no a través del asistente, que solo conoce las zonas
+    comunes de la ventana (cabecera, menú y contenido).
+    """
+    mostrar_panel_formulario.refresh()
 
 
 def crear_campos(asistente, funcion, nombre, tipo, potencia, ubicacion):
@@ -348,6 +371,7 @@ def mostrar_lista_cargas(asistente, estancia, funcion):
     catalogo = asistente.servicio.catalogo
     con_potencia = catalogo.requiere_potencia(funcion)
     cargas = estancia.cargas_de_funcion(funcion)
+    elementos_lista.clear()
 
     ui.label(f"Cargas de «{estancia.nombre}» ({len(cargas)})").classes("text-lg font-bold")
     if not cargas:
@@ -386,6 +410,7 @@ def mostrar_elemento_carga(asistente, carga, con_potencia):
     detalles.append(ubicacion.nombre if ubicacion else carga.ubicacion)
 
     elemento = ui.item().props(f"data-carga={carga.id}")  # marca para encontrarla al desplazar la lista
+    elementos_lista[carga.id] = elemento  # para poder resaltarla sin redibujar la lista
     if carga.id == asistente.id_carga_en_edicion:
         elemento.classes("bg-blue-1")
     with elemento:
@@ -410,7 +435,7 @@ def desplazar_hasta_carga(id_carga):
     estaba trabajando. Se espera un instante (ui.timer) para que el navegador
     haya dibujado ya la lista nueva antes de buscar la carga en ella.
     """
-    codigo = f"document.querySelector('[data-carga=\"{id_carga}\"]')?.scrollIntoView({{block: 'nearest'}})"
+    codigo = f"document.querySelector('[data-carga=\"{id_carga}\"]')?.scrollIntoView({{block: 'center'}})"
     ui.timer(0.1, lambda: ui.run_javascript(codigo), once=True)
 
 
@@ -437,16 +462,29 @@ def anadir_cargas(asistente, id_estancia, funcion, nombre, tipo, potencia, ubica
 
 
 def editar_carga(asistente, id_carga):
-    """Pasa los datos de la carga al formulario de la izquierda."""
+    """Pasa los datos de la carga al formulario de la izquierda.
+    
+    No cambia el proyecto, así que no se redibuja la lista: solo el formulario
+    y el resaltado de la carga. Así la lista se queda donde estaba.
+    """
+    cambiar_resaltado(asistente.id_carga_en_edicion, id_carga) 
     asistente.id_carga_en_edicion = id_carga
     asistente.campo_con_foco = None
-    asistente.id_carga_visible = id_carga
-    asistente.actualizar_contenido()
+    actualizar_formulario()
 
 
 def cancelar_edicion(asistente):
+    cambiar_resaltado(asistente.id_carga_en_edicion, None)
     asistente.id_carga_en_edicion = None
-    asistente.actualizar_contenido()
+    actualizar_formulario()
+
+
+def cambiar_resaltado(id_anterior, id_nueva):
+    """Quita el fondo azul a la carga que se editaba y se lo pone a la nueva (None = ninguna)."""
+    if id_anterior in elementos_lista:
+        elementos_lista[id_anterior].classes(remove="bg-blue-grey-2")
+    if id_nueva in elementos_lista:
+        elementos_lista[id_nueva].classes(add="bg-blue-grey-2")
 
 
 def guardar_carga(asistente, id_carga, nombre, tipo, potencia, ubicacion):
