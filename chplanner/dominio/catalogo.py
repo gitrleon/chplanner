@@ -32,6 +32,22 @@ class Catalogo:
             calibres.append(cable["calibre"])
         return calibres
 
+    def resistencia_cable(self, calibre):
+        """Valor R (ohmios) de la fórmula de longitud de una subred para un calibre (regla RC-05)."""
+        for cable in self.datos["sistema"]["cables"]:
+            if cable["calibre"] == calibre:
+                return cable["resistencia_ohm"]
+        raise KeyError(f"El calibre {calibre} no está en el catálogo.")
+
+    def parametros_cresnet(self):
+        """Constantes de la red Cresnet: fórmula de longitud, longitud agregada máxima y umbral de aviso."""
+        return self.datos["cresnet"]
+
+    def fuente(self):
+        """Fuente de alimentación Cresnet: modelo, potencia y margen de seguridad."""
+        return self.datos["fuente"]
+    
+
     # ----- Funciones y tipos de carga  --------------------
     def funciones(self):
         """Identificadores de las funciones, en el orden del fichero."""

@@ -9,8 +9,11 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 import pytest
 
+import math
+
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
 from chplanner.motor_reglas.reglas_modulos import asignar_cargas
+from chplanner.motor_reglas.reglas_cresnet import longitud_maxima_m, potencia_util_w
 
 
 # ----- Funciones auxiliares para las pruebas ------------
@@ -91,3 +94,28 @@ def test_limites_del_modulo_regulable(catalogo):
     assert [i.regla for i in incidencias] == ["RD-05"]
     # 1000 + 1000 = 2000 W caben en un módulo de 2300 W; la tercera ya no, y va a otro módulo
     assert [[c.id_carga for c in m.canales] for m in modulos] == [["C002", "C003"], ["C004"]]
+
+
+# --- Red Cresnet (RC) ---------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "calibre, esperada_m",
+    [
+        pytest.param("18AWG", 70.56, id="18AWG"),
+        pytest.param("12AWG", 264.58, id="12AWG"),
+    ],
+)
+def test_longitud_maxima_de_una_subred(catalogo, calibre, esperada_m):
+    """RC-05: 12 dispositivos de 2,4 W (28,8 W). Con cable más grueso (menor R), la subred puede ser más larga."""
+    resistencia = catalogo.resistencia_cable(calibre)
+    longitud = longitud_maxima_m(28.8, resistencia, catalogo.parametros_cresnet())
+    assert longitud == pytest.approx(esperada_m, abs=0.01)
+
+
+def test_una_subred_sin_consumo_no_tiene_limite_de_longitud(catalogo):
+    assert longitud_maxima_m(0, 6, catalogo.parametros_cresnet()) == math.inf
+
+
+def test_potencia_util_de_la_fuente(catalogo):
+    """RC-03: la DIN-PWS60 de 60 W se usa como máximo hasta 54 W (margen del 10 %)."""
+    assert potencia_util_w(catalogo.fuente()) == 54
