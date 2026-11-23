@@ -28,3 +28,10 @@ def test_busquedas(datos_vivienda):
     assert carga.tipo == "persiana" and estancia.id == "E01"
     assert proyecto.buscar_carga("C999") == (None, None)
     assert len(proyecto.todas_las_cargas()) == 3
+
+
+def test_cargas_de_una_funcion(datos_vivienda):
+    proyecto = Proyecto.desde_diccionario(datos_vivienda)
+    salon = proyecto.buscar_estancia("E01")
+    assert [c.id for c in salon.cargas_de_funcion("motor")] == ["C002"]
+    assert salon.cargas_de_funcion("iluminacion_no_regulable") == []

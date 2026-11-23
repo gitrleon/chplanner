@@ -79,6 +79,14 @@ class Catalogo:
         """Lista de módulos del catálogo, cada uno con su modelo, función, canales y límites."""
         return self.datos["modulos"]
 
+    def modulos_para(self, funcion):
+        """Módulos del catálogo que pueden controlar una función."""
+        resultado = []
+        for modulo in self.modulos():
+            if modulo["funcion"] == funcion:
+                resultado.append(modulo)
+        return resultado
+
     # --- Comprobación de referencias -----------------------------------------
     def comprobar_referencias(self):
         """Comprueba que las referencias entre las distintas secciones del catálogo son válidas.

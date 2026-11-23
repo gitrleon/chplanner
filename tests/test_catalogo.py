@@ -75,6 +75,11 @@ def test_existe_tipo(catalogo, funcion, tipo, esperado):
     assert catalogo.existe_tipo(funcion, tipo) is esperado
 
 
+def test_modulos_para_una_funcion(catalogo):
+    assert [m["modelo"] for m in catalogo.modulos_para("iluminacion_no_regulable")] == ["DIN-8SW8-I"]
+    assert catalogo.modulos_para("toldo") == []
+
+
 # ----- Pruebas de Referencias entre secciones ------------------------------------------------
 def test_las_referencias_del_catalogo_son_correctas(catalogo):
     assert catalogo.comprobar_referencias() == []

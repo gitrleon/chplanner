@@ -184,6 +184,15 @@ class Proyecto:
             cargas.extend(estancia.cargas)
         return cargas
 
+    
+    def cargas_con_estancia(self):
+        """Lista de pares (carga, estancia), en el orden en que se introdujeron."""
+        pares = []
+        for estancia in self.estancias:
+            for carga in estancia.cargas:
+                pares.append((carga, estancia))
+        return pares
+
 
     # --- Conversión a JSON ---------------------------------------------------
 
