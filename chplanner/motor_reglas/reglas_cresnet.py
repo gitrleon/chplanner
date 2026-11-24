@@ -19,14 +19,26 @@ Reglas a nivel de red Cresnet:
 
 Las constantes (40.000, 457 m, 10 %...) están en el catálogo, no en el código.
 
-Se añaden los dos cálculos en los que se basan las demás reglas: 
-la longitud máxima de una subred y la potencia útil de una fuente.
+Algoritmo de distribución (voraz de primer ajuste como el de los módulos):
+
+1. Módulos del cuadro principal. Cada uno se coloca en la primera subred de
+   los bridges del cuadro principal donde se sigan cumpliendo RC-01, RC-03,
+   RC-04 y RC-05. Si no cabe, se abre la subred 2 del bridge o si ya está
+   ocupada se añade un bridge.
+2. Módulos de un cuadro secundario. Se prueba por este orden:
+   a) un bridge que ya exista en ese cuadro;
+   b) una subred de un bridge del cuadro principal (el cable llega desde el
+      cuadro principal, así que cuenta la distancia del cuadro)
+   c) un bridge nuevo en ese cuadro (RC-07) donde la distancia es 0.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
 import math
+
+from chplanner.dominio.configuracion import NIVEL_ERROR, BridgeAsignado, CuadroConectado, Incidencia, Subred
+from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 
 def longitud_maxima_m(consumo_w, resistencia_ohm, parametros):
@@ -50,3 +62,143 @@ def potencia_util_w(fuente):
     Con la DIN-PWS60: 60 W - 10 % = 54 W.
     """
     return round(fuente["potencia_w"] * (1 - fuente.get("margen_seguridad", 0)), 2)
+
+
+def distribuir_modulos(modulos, proyecto, catalogo):
+    """Distribuye los módulos en subredes y bridges.
+
+    Devuelve (bridges, incidencias) y rellena el bridge y la subred de cada
+    módulo. Los módulos llegan ordenados por ubicación, con los del cuadro
+    principal primero, que es el orden que necesita el algoritmo.
+    """
+    distribucion = _Distribucion(proyecto, catalogo)
+    incidencias = []
+    for modulo in modulos:
+        incidencia = distribucion.colocar(modulo)
+        if incidencia is not None:
+            incidencias.append(incidencia)
+    return distribucion.bridges, incidencias
+
+
+class _Distribucion:
+    """Datos y operaciones que comparten los pasos de la distribución.
+
+    Agrupa en un objeto los límites que se leen una vez del catálogo y la lista
+    de bridges que se va construyendo, para no pasarlos de función en función.
+    """
+
+    def __init__(self, proyecto, catalogo):
+        self.proyecto = proyecto
+        self.parametros = catalogo.parametros_cresnet()
+        self.resistencia = catalogo.resistencia_cable(proyecto.calibre_cable)
+        self.datos_bridge = catalogo.bridge()
+        self.max_dispositivos = self.datos_bridge["dispositivos_por_subred"]
+        self.max_consumo = potencia_util_w(catalogo.fuente())
+        self.max_longitud_agregada = self.parametros["longitud_maxima_subred_m"]
+        self.bridges = []
+
+    # --- Comprobaciones ------------------------------------------------------
+
+    def distancia(self, bridge, ubicacion):
+        """Longitud del cable desde el bridge hasta el cuadro: 0 si están en el mismo cuadro (RC-06)."""
+        if bridge.ubicacion == ubicacion.id:
+            return 0
+        return ubicacion.distancia_m
+
+    def incumplimiento(self, bridge, subred, modulo):
+        """Primera regla que se incumpliría al añadir el módulo a la subred, o None si cabe."""
+        ubicacion = self.proyecto.buscar_ubicacion(modulo.ubicacion)
+        if len(subred.modulos()) + 1 > self.max_dispositivos:
+            return "RC-01"
+        consumo = round(subred.consumo_w() + modulo.consumo_cresnet_w, 2)
+        if consumo > self.max_consumo:
+            return "RC-03"
+        distancia = self.distancia(bridge, ubicacion)
+        if subred.buscar_cuadro(ubicacion.id) is None:  # el cable a un cuadro nuevo se suma a la longitud agregada
+            if subred.longitud_agregada_m() + distancia > self.max_longitud_agregada:
+                return "RC-04"
+        # Al añadir consumo baja la longitud máxima de toda la subred, también para los cuadros que ya tenía
+        distancia_maxima = max(subred.distancia_maxima_m(), distancia)
+        if distancia_maxima > longitud_maxima_m(consumo, self.resistencia, self.parametros):
+            return "RC-05"
+        return None
+
+    # --- Búsqueda de sitio ---------------------------------------------------
+
+    def bridges_en(self, id_ubicacion):
+        resultado = []
+        for bridge in self.bridges:
+            if bridge.ubicacion == id_ubicacion:
+                resultado.append(bridge)
+        return resultado
+
+    def buscar_sitio(self, bridges, modulo):
+        """Primera subred de esos bridges donde cabe el módulo, abriendo la siguiente subred si está libre (RC-02).
+
+        Devuelve (bridge, subred) o None. La subred nueva solo se añade al
+        bridge si el módulo va a ir en ella.
+        """
+        for bridge in bridges:
+            for subred in bridge.subredes:
+                if self.incumplimiento(bridge, subred, modulo) is None:
+                    return bridge, subred
+            if len(bridge.subredes) < self.datos_bridge["subredes"]:
+                nueva = Subred(numero=len(bridge.subredes) + 1)
+                if self.incumplimiento(bridge, nueva, modulo) is None:
+                    bridge.subredes.append(nueva)
+                    return bridge, nueva
+        return None
+
+    def nuevo_bridge(self, id_ubicacion):
+        ubicacion = self.proyecto.buscar_ubicacion(id_ubicacion)
+        bridge = BridgeAsignado(
+            id=f"B{len(self.bridges) + 1:02d}",
+            modelo=self.datos_bridge["modelo"],
+            ubicacion=ubicacion.id,
+            nombre_ubicacion=ubicacion.nombre,
+            subredes=[Subred(numero=1)],
+        )
+        self.bridges.append(bridge)
+        return bridge
+
+    # --- Colocación ----------------------------------------------------------
+
+    def colocar(self, modulo):
+        """Coloca un módulo siguiendo los pasos 1 y 2 del algoritmo. Devuelve una incidencia si hay error."""
+        en_cuadro_principal = modulo.ubicacion == ID_CUADRO_PRINCIPAL
+        sitio = self.buscar_sitio(self.bridges_en(modulo.ubicacion), modulo)  # pasos 1 y 2a
+        if sitio is None and not en_cuadro_principal:
+            sitio = self.buscar_sitio(self.bridges_en(ID_CUADRO_PRINCIPAL), modulo)  # paso 2b
+        if sitio is None:
+            bridge = self.nuevo_bridge(modulo.ubicacion)  # paso 1 (bridge nuevo) o 2c (RC-07)
+            sitio = (bridge, bridge.subredes[0])
+            regla = self.incumplimiento(bridge, bridge.subredes[0], modulo)
+            if regla is not None:
+                # No cabe ni solo en un bridge propio: un módulo consume más de lo que da una fuente
+                self.anadir(sitio, modulo)
+                return Incidencia(
+                    NIVEL_ERROR,
+                    regla,
+                    f"El módulo {modulo.id} ({modulo.modelo}) no se puede conectar a la red Cresnet "
+                    f"cumpliendo la regla {regla}.",
+                )
+        self.anadir(sitio, modulo)
+        return None
+
+    def anadir(self, sitio, modulo):
+        """Conecta el módulo a la subred: lo añade a su cuadro (creándolo si hace falta) y actualiza los datos."""
+        bridge, subred = sitio
+        ubicacion = self.proyecto.buscar_ubicacion(modulo.ubicacion)
+        cuadro = subred.buscar_cuadro(ubicacion.id)
+        if cuadro is None:
+            cuadro = CuadroConectado(
+                ubicacion=ubicacion.id,
+                nombre_ubicacion=ubicacion.nombre,
+                distancia_m=self.distancia(bridge, ubicacion),
+            )
+            subred.cuadros.append(cuadro)
+        cuadro.modulos.append(modulo.id)
+        cuadro.consumo_w = round(cuadro.consumo_w + modulo.consumo_cresnet_w, 2)
+        subred.longitud_maxima_m = longitud_maxima_m(subred.consumo_w(), self.resistencia, self.parametros)
+        modulo.bridge = bridge.id
+        modulo.subred = subred.numero

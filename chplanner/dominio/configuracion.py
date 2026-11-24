@@ -53,6 +53,8 @@ class ModuloAsignado:
     numero_canales: int
     consumo_cresnet_w: float
     canales: list[CanalAsignado] = field(default_factory=list)
+    bridge: str | None = None
+    subred: int | None = None
 
     def potencia_total_w(self):
         """Suma de las potencias de las cargas conectadas (los motores cuentan 0)."""
@@ -63,3 +65,78 @@ class ModuloAsignado:
 
     def canales_libres(self):
         return self.numero_canales - len(self.canales)
+
+
+@dataclass
+class CuadroConectado:
+    """Cuadro al que llega una subred, con los módulos de esa subred montados en él (RC-06).
+
+    distancia_m es la longitud del cable desde el bridge: la distancia del
+    cuadro al cuadro principal, o 0 si el bridge está en el mismo cuadro.
+    """
+
+    ubicacion: str
+    nombre_ubicacion: str
+    distancia_m: float
+    consumo_w: float = 0
+    modulos: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Subred:
+    """Una de las subredes Cresnet de un bridge (reglas RC-01 a RC-05).
+
+    La fórmula de longitud (RC-05) se aplica a toda la subred: con el consumo
+    de todos sus módulos y la distancia del cuadro más lejano.
+    """
+
+    numero: int
+    cuadros: list[CuadroConectado] = field(default_factory=list)
+    longitud_maxima_m: float = 0
+
+    def modulos(self):
+        ids = []
+        for cuadro in self.cuadros:
+            ids.extend(cuadro.modulos)
+        return ids
+
+    def consumo_w(self):
+        total = 0
+        for cuadro in self.cuadros:
+            total += cuadro.consumo_w
+        return round(total, 2)
+
+    def distancia_maxima_m(self):
+        """Distancia del cuadro más lejano: es la que se compara con la longitud máxima (RC-05)."""
+        distancia = 0
+        for cuadro in self.cuadros:
+            distancia = max(distancia, cuadro.distancia_m)
+        return distancia
+
+    def longitud_agregada_m(self):
+        """Suma de los cables hasta cada cuadro (RC-04)."""
+        total = 0
+        for cuadro in self.cuadros:
+            total += cuadro.distancia_m
+        return total
+
+    def buscar_cuadro(self, id_ubicacion):
+        for cuadro in self.cuadros:
+            if cuadro.ubicacion == id_ubicacion:
+                return cuadro
+        return None
+
+
+@dataclass
+class BridgeAsignado:
+    """Bridge Ethernet-Cresnet en el cuadro principal o si hace falta, en un cuadro remoto (RC-07).
+
+    Los bridges se conectan al procesador por Ethernet así que la distancia
+    entre cuadros no limita dónde se pueden poner.
+    """
+
+    id: str
+    modelo: str
+    ubicacion: str
+    nombre_ubicacion: str
+    subredes: list[Subred] = field(default_factory=list)

@@ -46,6 +46,10 @@ class Catalogo:
     def fuente(self):
         """Fuente de alimentación Cresnet: modelo, potencia y margen de seguridad."""
         return self.datos["fuente"]
+
+    def bridge(self):
+        """Bridge Ethernet-Cresnet: modelo, número de subredes y dispositivos por subred."""
+        return self.datos["bridge"]
     
 
     # ----- Funciones y tipos de carga  --------------------

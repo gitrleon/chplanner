@@ -11,9 +11,10 @@ import pytest
 
 import math
 
+from chplanner.dominio.configuracion import ModuloAsignado
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
 from chplanner.motor_reglas.reglas_modulos import asignar_cargas
-from chplanner.motor_reglas.reglas_cresnet import longitud_maxima_m, potencia_util_w
+from chplanner.motor_reglas.reglas_cresnet import distribuir_modulos, longitud_maxima_m, potencia_util_w
 
 
 # ----- Funciones auxiliares para las pruebas ------------
@@ -98,6 +99,35 @@ def test_limites_del_modulo_regulable(catalogo):
 
 # --- Red Cresnet (RC) ---------------------------------------------------------------
 
+# ------- Funciones auxiliares para pruebas reparo modulos y subredes  -----------
+
+def proyecto_con_cuadros(*distancias):
+    """Proyecto con el cuadro principal y un cuadro secundario por cada distancia: U01, U02..."""
+    proyecto = Proyecto(nombre="Prueba")  # calibre 18AWG
+    for numero, distancia in enumerate(distancias, start=1):
+        proyecto.ubicaciones.append(Ubicacion(id=f"U{numero:02d}", nombre=f"Cuadro {numero}", distancia_m=distancia))
+    return proyecto
+
+
+def modulos(cantidad, ubicacion="U00", regulables=False, primer_numero=1):
+    """Módulos sin cargas, como los que devuelve asignar_cargas: DIN-8SW8-I (5,4 W) o DIN-1DIMU4 (0,6 W)."""
+    modelo, consumo = ("DIN-1DIMU4", 0.6) if regulables else ("DIN-8SW8-I", 5.4)
+    resultado = []
+    for numero in range(primer_numero, primer_numero + cantidad):
+        resultado.append(ModuloAsignado(f"M{numero:02d}", modelo, "", ubicacion, 4, consumo))
+    return resultado
+
+
+def reparto(bridges):
+    """Resumen de la distribución: (bridge, subred, número de módulos) de cada subred."""
+    resultado = []
+    for bridge in bridges:
+        for subred in bridge.subredes:
+            resultado.append((bridge.id, subred.numero, len(subred.modulos())))
+    return resultado
+
+# ---------------------------------
+
 @pytest.mark.parametrize(
     "calibre, esperada_m",
     [
@@ -119,3 +149,53 @@ def test_una_subred_sin_consumo_no_tiene_limite_de_longitud(catalogo):
 def test_potencia_util_de_la_fuente(catalogo):
     """RC-03: la DIN-PWS60 de 60 W se usa como máximo hasta 54 W (margen del 10 %)."""
     assert potencia_util_w(catalogo.fuente()) == 54
+
+
+def test_una_subred_admite_como_maximo_20_dispositivos(catalogo):
+    """RC-01: con módulos de poco consumo, el límite es el número de dispositivos."""
+    bridges, incidencias = distribuir_modulos(modulos(21, regulables=True), proyecto_con_cuadros(), catalogo)
+    assert incidencias == []
+    assert reparto(bridges) == [("B01", 1, 20), ("B01", 2, 1)]
+
+
+def test_cada_subred_consume_como_maximo_54_w_y_cada_bridge_tiene_dos_subredes(catalogo):
+    """RC-03 y RC-02: 10 módulos de 5,4 W son justo 54 W; la tercera subred necesita otro bridge."""
+    bridges, incidencias = distribuir_modulos(modulos(21), proyecto_con_cuadros(), catalogo)
+    assert incidencias == []
+    assert reparto(bridges) == [("B01", 1, 10), ("B01", 2, 10), ("B02", 1, 1)]
+
+
+@pytest.mark.parametrize(
+    "distancia, subred",
+    [
+        pytest.param(35, 1, id="cabe-en-la-subred-1"),
+        pytest.param(50, 2, id="pasa-a-la-subred-2"),
+    ],
+)
+def test_la_longitud_maxima_depende_del_consumo_de_toda_la_subred(catalogo, distancia, subred):
+    """RC-05 y RC-06: con 9 módulos en el cuadro principal, la subred 1 llegaría a 54 W y su máximo sería 37,6 m.
+
+    Un módulo en un cuadro a 35 m cabe en ella; a 50 m tiene que ir a la subred 2, donde está solo (máximo 376 m).
+    """
+    lista = modulos(9) + modulos(1, ubicacion="U01", primer_numero=10)
+    bridges, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(distancia), catalogo)
+    assert incidencias == []
+    assert (lista[-1].bridge, lista[-1].subred) == ("B01", subred)
+
+
+def test_la_suma_de_cables_de_una_subred_no_supera_457_m(catalogo):
+    """RC-04: dos cuadros a 300 m y 200 m no caben en la misma subred (500 m), aunque consuman poco."""
+    lista = modulos(1, regulables=True) + modulos(1, "U01", True, 2) + modulos(1, "U02", True, 3)
+    bridges, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(300, 200), catalogo)
+    assert incidencias == []
+    assert [(m.ubicacion, m.subred) for m in lista] == [("U00", 1), ("U01", 1), ("U02", 2)]
+
+
+def test_un_cuadro_demasiado_lejano_lleva_su_propio_bridge(catalogo):
+    """RC-07: a 400 m, ni solo en una subred (máximo 376 m con 5,4 W) llega el cable: el bridge va en su cuadro."""
+    lista = modulos(1) + modulos(1, ubicacion="U01", primer_numero=2)
+    bridges, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(400), catalogo)
+    assert incidencias == []
+    remoto = bridges[1]
+    assert (remoto.id, remoto.ubicacion) == ("B02", "U01")
+    assert remoto.subredes[0].cuadros[0].distancia_m == 0  # el bridge está en el mismo cuadro
