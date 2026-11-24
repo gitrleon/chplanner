@@ -14,7 +14,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner import VERSION
-from chplanner.interfaz import pagina_estancias, pagina_proyecto, pagina_cargas
+from chplanner.interfaz import pagina_cargas, pagina_estancias, pagina_proyecto
 from chplanner.interfaz.acciones_guardar import guardar_proyecto
 
 TITULO = "CHPlanner"
@@ -38,6 +38,7 @@ PASOS_PENDIENTES = {
 # Incremento de la versión actual, para mostrarlo en el menú.
 INCREMENTO = 2
 
+
 class Asistente:
     """Guarda el estado de la interfaz: qué paso se ve y qué estancia y pestaña están elegidas.
 
@@ -54,14 +55,14 @@ class Asistente:
         # Paso 3: estancia elegida en el selector y pestaña (función) abierta.
         self.id_estancia_seleccionada = None
         self.funcion_seleccionada = None
-        
+
         # carga cuyos datos están en el formulario (None = se está añadiendo una nueva)
         # y último tipo y ubicación elegidos en cada función, para añadir seguidas cargas parecidas.
         self.id_carga_en_edicion = None
         self.ultimos_valores = {}
         # Carga hasta la que hay que desplazar la lista al redibujarla (None = no desplazar)
         self.id_carga_visible = None
-        
+
     def ir_al_paso(self, numero):
         self.paso_actual = numero
         self.campo_con_foco = None
@@ -147,7 +148,7 @@ def mostrar_contenido(asistente):
             pagina_cargas.mostrar(asistente)
         else:
             ui.label(PASOS_PENDIENTES[asistente.paso_actual])
-        
+
 
 def registrar_paginas(servicio):
     """Registra la página principal de la aplicación.

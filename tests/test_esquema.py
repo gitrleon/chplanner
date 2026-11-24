@@ -14,8 +14,8 @@ from chplanner.dominio.modelo import Proyecto, Ubicacion
 from chplanner.persistencia import ErrorFichero
 from chplanner.rutas import ruta_recurso
 from chplanner.validacion.esquema import (
-    ESQUEMA_REQUISITOS,
     ESQUEMA_CATALOGO,
+    ESQUEMA_REQUISITOS,
     cargar_esquema,
     validar_estructura_catalogo,
     validar_estructura_requisitos,
@@ -25,6 +25,7 @@ from chplanner.validacion.esquema import (
 # ---- Pruebas esquemas ------------------------------------
 def test_el_esquema_de_requisitos_es_un_json_schema_correcto():
     Draft202012Validator.check_schema(cargar_esquema(ruta_recurso(ESQUEMA_REQUISITOS)))
+
 
 def test_el_esquema_del_catalogo_es_un_json_schema_correcto():
     Draft202012Validator.check_schema(cargar_esquema(ruta_recurso(ESQUEMA_CATALOGO)))
@@ -39,7 +40,7 @@ def test_calibres_iguales_en_catalogo_y_esquema(catalogo):
     esquema = cargar_esquema()
     calibres_esquema = esquema["properties"]["proyecto"]["properties"]["calibre_cable"]["enum"]
     assert catalogo.calibres_cable() == calibres_esquema
-    
+
 
 def test_funciones_y_tipos_iguales_en_catalogo_y_esquema(catalogo):
     """Las funciones y los tipos están en el catálogo y en el JSON Schema de requisitos: deben coincidir."""
@@ -53,9 +54,9 @@ def test_funciones_y_tipos_iguales_en_catalogo_y_esquema(catalogo):
 # ---- Pruebas de los ficheros del proyecto ------------------------------------
 def test_los_proyectos_correctos_cumplen_su_esquema(ruta_ejemplo, datos_vivienda):
     """Comprobar los 3 caminos por los que puede llegar el fichero:
-      - Ruta fichero ejemplo
-      - Fichero escrito a man
-      - Fichero que genera la aplicación al guardar"""
+    - Ruta fichero ejemplo
+    - Fichero escrito a man
+    - Fichero que genera la aplicación al guardar"""
     proyecto = Proyecto(nombre="Casa")
     proyecto.ubicaciones.append(Ubicacion(id="U01", nombre="Cuadro garaje", distancia_m=35))
     assert validar_estructura_requisitos(json.loads(ruta_ejemplo.read_text(encoding="utf-8"))) == []

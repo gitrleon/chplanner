@@ -4,7 +4,6 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-
 import copy
 import json
 
@@ -86,6 +85,7 @@ def test_las_referencias_del_catalogo_son_correctas(catalogo):
 
 
 # Cada función cambia un nombre por otro que no existe en la sección a la que se refiere.
+
 
 def _categoria_mal_escrita(datos):
     datos["funciones"]["motor"]["computo_en_procesador"] = "persiana_cortina"

@@ -80,6 +80,7 @@ def test_una_carga_no_valida_no_se_anade(servicio_con_proyecto):
 
 # --- Funciones habilitadas en el incremento 2 ----------------------------------------
 
+
 @pytest.mark.parametrize(
     "funcion, tipo, potencia",
     [
@@ -115,6 +116,7 @@ def test_los_motores_siguen_una_sola_secuencia_de_nombres(servicio_todas_las_fun
 
 
 # --- Modificar y eliminar cargas ----------------------------------------------------
+
 
 def test_modificar_una_carga(servicio_con_proyecto):
     servicio = servicio_con_proyecto
@@ -152,6 +154,7 @@ def test_no_se_elimina_una_ubicacion_en_uso(servicio_con_proyecto):
 
 
 # --- Guardar y abrir -----------------------------------------------------------------
+
 
 def test_las_cargas_se_guardan_y_se_abren(servicio_con_proyecto):
     servicio = servicio_con_proyecto

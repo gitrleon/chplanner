@@ -23,7 +23,8 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
 from nicegui import ui
-from chplanner.interfaz.componentes import leer_numero, mostrar_errores, formatear_numero
+
+from chplanner.interfaz.componentes import formatear_numero, leer_numero, mostrar_errores
 from chplanner.servicio_proyecto import ErrorValidacion
 
 # Incremento en el que se habilita cada función (apartado 4.3 de la memoria).
@@ -45,7 +46,7 @@ elementos_lista = {}
 def mostrar(asistente):
     ui.label("Paso 3 · Cargas").classes("text-h5")
     proyecto = asistente.servicio.proyecto
-    
+
     if not proyecto.estancias:
         ui.label("Primero añade al menos una estancia.")
         ui.button("Ir a estancias", icon="arrow_back", on_click=lambda: asistente.ir_al_paso(2))
@@ -144,7 +145,6 @@ def mostrar_pestanas(asistente, estancia):
             if not servicio.funcion_habilitada(funcion):
                 # No se usa "disable" para que se pueda abrir y leer por qué no está disponible
                 pestana.style("opacity: 0.6")
-                
 
     with ui.tab_panels(pestanas, value=asistente.funcion_seleccionada).classes("w-full"):
         for funcion in funciones:
@@ -199,7 +199,7 @@ def mostrar_cargas_de_funcion(asistente, estancia, funcion):
         ui.label("En los motores no se pide la potencia: su consumo no se tiene en cuenta (regla RD-06).").classes(
             "text-grey-7"
         )
-    
+
     with ui.row().classes("w-full gap-4 items-start no-wrap"):
         with ui.card().classes("w-80 shrink-0").props("flat bordered"):
             mostrar_panel_formulario(asistente, estancia, funcion)
@@ -210,6 +210,7 @@ def mostrar_cargas_de_funcion(asistente, estancia, funcion):
 # =============================================================================
 # Panel izquierdo: formulario para añadir o modificar
 # =============================================================================
+
 
 @ui.refreshable
 def mostrar_panel_formulario(asistente, estancia, funcion):
@@ -246,7 +247,9 @@ def crear_campos(asistente, funcion, nombre, tipo, potencia, ubicacion):
     catalogo = asistente.servicio.catalogo
     opciones_ubicacion = {}
     for una_ubicacion in asistente.servicio.proyecto.ubicaciones:
-        opciones_ubicacion[una_ubicacion.id] = f"{una_ubicacion.nombre} ({formatear_numero(una_ubicacion.distancia_m)} m)"
+        opciones_ubicacion[una_ubicacion.id] = (
+            f"{una_ubicacion.nombre} ({formatear_numero(una_ubicacion.distancia_m)} m)"
+        )
 
     campo_nombre = ui.input("Nombre", value=nombre).classes("w-full")
     campo_tipo = ui.select(options=catalogo.tipos(funcion), value=tipo, label="Tipo").classes("w-full")
@@ -362,6 +365,7 @@ def mostrar_formulario_edicion(asistente, carga):
 # Panel derecho: listado de cargas
 # =============================================================================
 
+
 def mostrar_lista_cargas(asistente, estancia, funcion):
     """Lista de cargas de la estancia, construida con ui.list y ui.item.
 
@@ -463,11 +467,11 @@ def anadir_cargas(asistente, id_estancia, funcion, nombre, tipo, potencia, ubica
 
 def editar_carga(asistente, id_carga):
     """Pasa los datos de la carga al formulario de la izquierda.
-    
+
     No cambia el proyecto, así que no se redibuja la lista: solo el formulario
     y el resaltado de la carga. Así la lista se queda donde estaba.
     """
-    cambiar_resaltado(asistente.id_carga_en_edicion, id_carga) 
+    cambiar_resaltado(asistente.id_carga_en_edicion, id_carga)
     asistente.id_carga_en_edicion = id_carga
     asistente.campo_con_foco = None
     actualizar_formulario()
@@ -516,4 +520,3 @@ def carga_vecina(asistente, id_carga):
     if posicion > 0:
         return mismas[posicion - 1].id
     return None
-    

@@ -102,6 +102,7 @@ def leer_numero(valor):
         return int(valor)
     return float(valor)
 
+
 def formatear_numero(valor, decimales=1):
     """Escribe un número como se lee en español: con coma decimal y sin decimales sobrantes.
 

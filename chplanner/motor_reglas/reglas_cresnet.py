@@ -30,6 +30,13 @@ Algoritmo de distribución (voraz de primer ajuste como el de los módulos):
    b) una subred de un bridge del cuadro principal (el cable llega desde el
       cuadro principal, así que cuenta la distancia del cuadro)
    c) un bridge nuevo en ese cuadro (RC-07) donde la distancia es 0.
+3. Fuentes (RC-03). Una sola fuente alimenta las dos subredes de un bridge si
+   su consumo total cabe en ella y con ese consumo total la longitud máxima
+   sigue cubriendo el cuadro más lejano de las dos subredes. Si no, se pone
+   una fuente en cada subred que ya cumple sus límites gracias al reparto.
+4. Avisos (flujo alternativo A4 de CU-06): si el cuadro más lejano de una
+   subred está a más del 80 % de su longitud máxima, se avisa para que se
+   compruebe la distancia real del cable.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -37,14 +44,22 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 import math
 
-from chplanner.dominio.configuracion import NIVEL_ERROR, BridgeAsignado, CuadroConectado, Incidencia, Subred
+from chplanner.dominio.configuracion import (
+    NIVEL_AVISO,
+    NIVEL_ERROR,
+    BridgeAsignado,
+    CuadroConectado,
+    FuenteAsignada,
+    Incidencia,
+    Subred,
+)
 from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 
 def longitud_maxima_m(consumo_w, resistencia_ohm, parametros):
     """Longitud máxima de una subred en metros, con la fórmula de Crestron (regla RC-05).
 
-    L (pies) = constante / (R x PF), y después se pasa a metros. Ejemplo: 
+    L (pies) = constante / (R x PF), y después se pasa a metros. Ejemplo:
     12 dispositivos de 2,4 W (PF = 28,8 W) con cable de 18 AWG (R = 6)
     dan 40.000 / (6 x 28,8) = 231,48 pies = 70,56 m.
 
@@ -65,11 +80,11 @@ def potencia_util_w(fuente):
 
 
 def distribuir_modulos(modulos, proyecto, catalogo):
-    """Distribuye los módulos en subredes y bridges.
+    """Distribuye los módulos en subredes y bridges y añade las fuentes (RF-09 a RF-11).
 
-    Devuelve (bridges, incidencias) y rellena el bridge y la subred de cada
-    módulo. Los módulos llegan ordenados por ubicación, con los del cuadro
-    principal primero, que es el orden que necesita el algoritmo.
+    Devuelve (bridges, fuentes, incidencias) y rellena el bridge y la subred
+    de cada módulo. Los módulos llegan ordenados por ubicación, con los del
+    cuadro principal primero, que es el orden que necesita el algoritmo.
     """
     distribucion = _Distribucion(proyecto, catalogo)
     incidencias = []
@@ -77,7 +92,10 @@ def distribuir_modulos(modulos, proyecto, catalogo):
         incidencia = distribucion.colocar(modulo)
         if incidencia is not None:
             incidencias.append(incidencia)
-    return distribucion.bridges, incidencias
+
+    fuentes = distribucion.anadir_fuentes()
+    incidencias += distribucion.avisos_de_longitud()
+    return distribucion.bridges, fuentes, incidencias
 
 
 class _Distribucion:
@@ -96,6 +114,10 @@ class _Distribucion:
         self.max_consumo = potencia_util_w(catalogo.fuente())
         self.max_longitud_agregada = self.parametros["longitud_maxima_subred_m"]
         self.bridges = []
+        self.datos_bridge = catalogo.bridge()
+        self.max_dispositivos = self.datos_bridge["dispositivos_por_subred"]
+        self.datos_fuente = catalogo.fuente()
+        self.max_consumo = potencia_util_w(self.datos_fuente)
 
     # --- Comprobaciones ------------------------------------------------------
 
@@ -202,3 +224,66 @@ class _Distribucion:
         subred.longitud_maxima_m = longitud_maxima_m(subred.consumo_w(), self.resistencia, self.parametros)
         modulo.bridge = bridge.id
         modulo.subred = subred.numero
+
+        # --- Fuentes y avisos (pasos 3 y 4) --------------------------------------
+
+    def anadir_fuentes(self):
+        """Pone las fuentes de alimentación: una por bridge si puede alimentar las dos subredes o una por subred.
+
+        Ejemplo: 9 módulos en el cuadro principal (48,6 W) en la subred 1 y uno a
+        50 m (5,4 W) en la subred 2, con 18 AWG. Juntas suman 54 W, que caben en
+        una fuente, pero con 54 W la longitud máxima es 37,6 m < 50 m: cada
+        subred lleva su fuente.
+        """
+        fuentes = []
+        for bridge in self.bridges:
+            consumo = bridge.consumo_w()
+            maxima_compartida = longitud_maxima_m(consumo, self.resistencia, self.parametros)
+            distancia = 0
+            for subred in bridge.subredes:
+                distancia = max(distancia, subred.distancia_maxima_m())
+            if consumo <= self.max_consumo and distancia <= maxima_compartida:
+                fuentes.append(self.nueva_fuente(len(fuentes) + 1, bridge, bridge.subredes))
+                for subred in bridge.subredes:
+                    subred.longitud_maxima_m = maxima_compartida  # la corriente de las dos sale de la misma fuente
+            else:
+                for subred in bridge.subredes:
+                    fuentes.append(self.nueva_fuente(len(fuentes) + 1, bridge, [subred]))
+        return fuentes
+
+    def nueva_fuente(self, numero, bridge, subredes):
+        """Crea una fuente para esas subredes del bridge y apunta en cada subred qué fuente la alimenta."""
+        consumo = 0
+        for subred in subredes:
+            consumo += subred.consumo_w()
+        fuente = FuenteAsignada(
+            id=f"F{numero:02d}",
+            modelo=self.datos_fuente["modelo"],
+            potencia_w=self.datos_fuente["potencia_w"],
+            bridge=bridge.id,
+            ubicacion=bridge.ubicacion,
+            subredes=[subred.numero for subred in subredes],
+            consumo_w=round(consumo, 2),
+        )
+        for subred in subredes:
+            subred.fuente = fuente.id
+        return fuente
+
+    def avisos_de_longitud(self):
+        """Avisa de las subredes cuyo cuadro más lejano pasa del 80 % de su longitud máxima (A4 de CU-06)."""
+        umbral = self.parametros["umbral_aviso_longitud"]
+        avisos = []
+        for bridge in self.bridges:
+            for subred in bridge.subredes:
+                distancia = subred.distancia_maxima_m()
+                if distancia > 0 and distancia >= umbral * subred.longitud_maxima_m:
+                    avisos.append(
+                        Incidencia(
+                            NIVEL_AVISO,
+                            "RC-05",
+                            f"La subred {subred.numero} de {bridge.id} llega a {distancia} m y, con un consumo de "
+                            f"{subred.consumo_w()} W, su máximo es {subred.longitud_maxima_m:.1f} m "
+                            f"({subred.porcentaje_usado():.0f} %). Comprueba la distancia real del cable.",
+                        )
+                    )
+        return avisos

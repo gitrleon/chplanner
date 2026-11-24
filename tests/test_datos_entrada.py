@@ -6,7 +6,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 import pytest
 
-from chplanner.dominio.modelo import Estancia, Proyecto, Carga
+from chplanner.dominio.modelo import Carga, Estancia, Proyecto
 from chplanner.validacion import datos_entrada
 
 
@@ -84,12 +84,21 @@ def crear_proyecto_con_carga():
     return proyecto
 
 
-def validar(proyecto, catalogo, nombre="Luz on/off 2", funcion="iluminacion_no_regulable", tipo="led",
-            potencia_w=60, ubicacion="U00", id_carga=None):
+def validar(
+    proyecto,
+    catalogo,
+    nombre="Luz on/off 2",
+    funcion="iluminacion_no_regulable",
+    tipo="led",
+    potencia_w=60,
+    ubicacion="U00",
+    id_carga=None,
+):
     """Valida una carga del Salón. Cada prueba cambia solo el dato que quiere comprobar."""
     estancia = proyecto.estancias[0]
-    return datos_entrada.validar_carga(nombre, funcion, tipo, potencia_w, ubicacion, estancia, proyecto, catalogo,
-                                       id_carga)
+    return datos_entrada.validar_carga(
+        nombre, funcion, tipo, potencia_w, ubicacion, estancia, proyecto, catalogo, id_carga
+    )
 
 
 def test_cargas_correctas(catalogo):
@@ -107,8 +116,9 @@ def test_cargas_correctas(catalogo):
         pytest.param({"tipo": "persiana"}, "no es válido", id="tipo-de-otra-funcion"),
         pytest.param({"potencia_w": None}, "falta la potencia", id="luz-sin-potencia"),
         pytest.param({"potencia_w": 0}, "mayor que 0 W", id="potencia-cero"),
-        pytest.param({"funcion": "motor", "tipo": "persiana", "potencia_w": 60}, "no llevan potencia",
-                     id="motor-con-potencia"),
+        pytest.param(
+            {"funcion": "motor", "tipo": "persiana", "potencia_w": 60}, "no llevan potencia", id="motor-con-potencia"
+        ),
         pytest.param({"ubicacion": "U07"}, "no existe", id="ubicacion-que-no-existe"),
     ],
 )
@@ -122,8 +132,9 @@ def test_el_nombre_de_una_carga_se_puede_repetir_en_otra_estancia(catalogo):
     proyecto = crear_proyecto_con_carga()
     proyecto.estancias.append(Estancia(id="E02", nombre="Cocina"))
     cocina = proyecto.estancias[1]
-    errores = datos_entrada.validar_carga("Luz on/off 1", "iluminacion_no_regulable", "led", 60, "U00",
-                                          cocina, proyecto, catalogo)
+    errores = datos_entrada.validar_carga(
+        "Luz on/off 1", "iluminacion_no_regulable", "led", 60, "U00", cocina, proyecto, catalogo
+    )
     assert errores == []
 
 
@@ -146,10 +157,12 @@ def test_cantidades_no_validas(cantidad):
 def test_un_proyecto_con_cargas_no_validas_muestra_sus_errores(catalogo):
     proyecto = crear_proyecto_con_carga()
     salon = proyecto.estancias[0]
-    salon.cargas.append(Carga(id="C001", nombre="Luz on/off 2", funcion="iluminacion_no_regulable", tipo="led",
-                              potencia_w=60))  # id repetido
-    salon.cargas.append(Carga(id="C003", nombre="Luz on/off 3", funcion="iluminacion_no_regulable", tipo="led",
-                              potencia_w=0))  # potencia 0
+    salon.cargas.append(
+        Carga(id="C001", nombre="Luz on/off 2", funcion="iluminacion_no_regulable", tipo="led", potencia_w=60)
+    )  # id repetido
+    salon.cargas.append(
+        Carga(id="C003", nombre="Luz on/off 3", funcion="iluminacion_no_regulable", tipo="led", potencia_w=0)
+    )  # potencia 0
     errores = datos_entrada.validar_proyecto(proyecto, catalogo)
     assert len(errores) == 2
     assert "«C001» está repetido" in errores[0]

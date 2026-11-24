@@ -22,9 +22,8 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from pathlib import Path
 
 from chplanner import persistencia
-from chplanner.dominio.modelo import Estancia, Proyecto, Ubicacion, Carga
+from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
 from chplanner.validacion import datos_entrada
-
 
 # Funciones de carga que se pueden añadir en este incremento. El catálogo ya
 # tiene las tres, pero la iluminación regulable (incremento 3) y los motores

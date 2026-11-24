@@ -80,7 +80,7 @@ def _posicion_en_el_fichero(error):
 def describir_ruta(ruta):
     """Convierte la posición de un error en texto: ["estancias", 0, "nombre"] -> "estancias[1].nombre".
 
-    Las posiciones de las listas se muestran contando desde 1, como las contaría una persona. """
+    Las posiciones de las listas se muestran contando desde 1, como las contaría una persona."""
     texto = ""
     for parte in ruta:
         if isinstance(parte, int):

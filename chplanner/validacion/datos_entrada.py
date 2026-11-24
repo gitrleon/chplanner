@@ -20,7 +20,7 @@ from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 MAX_LONGITUD_NOMBRE_PROYECTO = 80
 MAX_LONGITUD_NOMBRE = 60
-#MAX_DISTANCIA_M = 1000
+# MAX_DISTANCIA_M = 1000
 
 
 def es_numero(valor):
@@ -99,10 +99,7 @@ def validar_ubicacion(nombre, distancia_m, proyecto, id_ubicacion=None):
     elif not es_numero(distancia_m):
         errores.append(f"Ubicación «{nombre}»: falta la distancia. Escribe la distancia aproximada en metros.")
     elif distancia_m <= 0:
-        errores.append(
-            f"Ubicación «{nombre}»: la distancia debe ser mayor que 0. "
-            "Corrige la distancia."
-        )
+        errores.append(f"Ubicación «{nombre}»: la distancia debe ser mayor que 0. Corrige la distancia.")
     return errores
 
 
@@ -157,19 +154,19 @@ def validar_proyecto(proyecto, catalogo):
 
     for estancia in proyecto.estancias:
         errores += validar_estancia(estancia.nombre, proyecto, estancia.id)
-    
+
     for carga in estancia.cargas:
-            errores += validar_carga(
-                carga.nombre,
-                carga.funcion,
-                carga.tipo,
-                carga.potencia_w,
-                carga.ubicacion,
-                estancia,
-                proyecto,
-                catalogo,
-                carga.id,
-            )
+        errores += validar_carga(
+            carga.nombre,
+            carga.funcion,
+            carga.tipo,
+            carga.potencia_w,
+            carga.ubicacion,
+            estancia,
+            proyecto,
+            catalogo,
+            carga.id,
+        )
 
     # Un mismo problema puede aparecer dos veces (p. ej. dos estancias con el
     # mismo nombre generan el aviso en cada una). Se quitan los repetidos.
@@ -181,6 +178,7 @@ def validar_proyecto(proyecto, catalogo):
 
 
 # --- Cargas (RF-03 a RF-05) -----------------------------------------------------
+
 
 def validar_carga(nombre, funcion, tipo, potencia_w, ubicacion, estancia, proyecto, catalogo, id_carga=None):
     """Valida los datos de una carga antes de añadirla o modificarla.

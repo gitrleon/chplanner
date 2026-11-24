@@ -50,7 +50,6 @@ class Catalogo:
     def bridge(self):
         """Bridge Ethernet-Cresnet: modelo, número de subredes y dispositivos por subred."""
         return self.datos["bridge"]
-    
 
     # ----- Funciones y tipos de carga  --------------------
     def funciones(self):
@@ -128,15 +127,13 @@ class Catalogo:
             categoria = self.computo_en_procesador(funcion)
             if categoria not in categorias:
                 errores.append(
-                    f"La función «{funcion}» computa en «{categoria}», "
-                    "que no está en procesadores.categorias."
+                    f"La función «{funcion}» computa en «{categoria}», que no está en procesadores.categorias."
                 )
 
         for procesador in self.datos["procesadores"]["modelos"]:
             if set(procesador["limites"]) != set(categorias):
                 errores.append(
-                    f"Los límites del procesador {procesador['modelo']} "
-                    "no coinciden con procesadores.categorias."
+                    f"Los límites del procesador {procesador['modelo']} no coinciden con procesadores.categorias."
                 )
 
         for modulo in self.modulos():
@@ -150,7 +147,7 @@ class Catalogo:
 
         return errores
 
-    
+
 class ErrorCatalogo(Exception):
     """El catálogo no se puede usar: no es JSON válido, no cumple su esquema o tiene referencias que no existen."""
 

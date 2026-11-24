@@ -7,6 +7,8 @@ generadores de documentos (incrementos 5 y 6). Contendrá:
 - la red Cresnet: bridges, subredes y fuentes de alimentación (RF-09 a RF-11);
 - el procesador elegido (RF-12);
 - los errores y avisos detectados (RF-15).
+- los módulos y las incidencias (reglas RD) y las de la red Cresnet:
+    bridges, subredes, cuadros conectados y fuentes de alimentación (reglas RC).
 
 Igual que modelo.py, este módulo solo describe los datos: los calcula el
 paquete motor_reglas/ y los muestra la interfaz.
@@ -93,6 +95,7 @@ class Subred:
     numero: int
     cuadros: list[CuadroConectado] = field(default_factory=list)
     longitud_maxima_m: float = 0
+    fuente: str | None = None
 
     def modulos(self):
         ids = []
@@ -120,6 +123,12 @@ class Subred:
             total += cuadro.distancia_m
         return total
 
+    def porcentaje_usado(self):
+        """Qué parte de la longitud máxima ocupa el cuadro más lejano, en %."""
+        if self.longitud_maxima_m <= 0:
+            return 0
+        return 100 * self.distancia_maxima_m() / self.longitud_maxima_m
+
     def buscar_cuadro(self, id_ubicacion):
         for cuadro in self.cuadros:
             if cuadro.ubicacion == id_ubicacion:
@@ -140,3 +149,22 @@ class BridgeAsignado:
     ubicacion: str
     nombre_ubicacion: str
     subredes: list[Subred] = field(default_factory=list)
+
+    def consumo_w(self):
+        total = 0
+        for subred in self.subredes:
+            total += subred.consumo_w()
+        return round(total, 2)
+
+
+@dataclass
+class FuenteAsignada:
+    """Fuente de alimentación Cresnet conectada a una o a las dos subredes de un bridge (RC-03)."""
+
+    id: str
+    modelo: str
+    potencia_w: float
+    bridge: str
+    ubicacion: str
+    subredes: list[int]
+    consumo_w: float

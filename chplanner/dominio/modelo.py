@@ -124,7 +124,6 @@ class Estancia:
                 resultado.append(carga)
         return resultado
 
-
     def a_diccionario(self):
         cargas = []
         for carga in self.cargas:
@@ -184,7 +183,6 @@ class Proyecto:
             cargas.extend(estancia.cargas)
         return cargas
 
-    
     def cargas_con_estancia(self):
         """Lista de pares (carga, estancia), en el orden en que se introdujeron."""
         pares = []
@@ -192,7 +190,6 @@ class Proyecto:
             for carga in estancia.cargas:
                 pares.append((carga, estancia))
         return pares
-
 
     # --- Conversión a JSON ---------------------------------------------------
 
