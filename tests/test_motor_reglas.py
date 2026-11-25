@@ -15,6 +15,7 @@ from chplanner.dominio.configuracion import ModuloAsignado
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
 from chplanner.motor_reglas.reglas_cresnet import distribuir_modulos, longitud_maxima_m, potencia_util_w
 from chplanner.motor_reglas.reglas_modulos import asignar_cargas
+from chplanner.motor_reglas.reglas_procesador import contar_recursos_requeridos, seleccionar_procesador
 
 # ----- Funciones auxiliares para las pruebas ------------
 
@@ -239,3 +240,40 @@ def test_aviso_cuando_una_subred_pasa_del_80_por_ciento_de_su_longitud(catalogo,
     assert [i.regla for i in incidencias] == (["RC-05"] if avisa else [])
     if avisa:
         assert incidencias[0].nivel == "aviso"
+
+
+# --- Procesador (RS) ---------------------------------------------------------------
+
+
+def test_recursos_requeridos_cuenta_estancias_cargas_por_categoria_y_bridges(catalogo):
+    """RS-01: los motores cuentan en persianas y cortinas; las luces, regulables o no, en cargas de iluminación."""
+    cargas = luces_no_regulables(2)
+    cargas.append(Carga("C003", "Luz regulable 1", "iluminacion_regulable", "led", 100, "U00"))
+    cargas.append(Carga("C004", "Motor 1", "motor", "persiana", None, "U00"))
+    proyecto = crear_proyecto(cargas)
+    recursos_requeridos = contar_recursos_requeridos(proyecto, 1, catalogo)
+    assert recursos_requeridos == {"estancias": 1, "cargas_iluminacion": 3, "persianas_cortinas": 1, "bridges": 1}
+
+
+@pytest.mark.parametrize(
+    "luces, procesador",
+    [
+        pytest.param(200, "MC4-R", id="200-luces-caben-en-el-mas-pequeno"),
+        pytest.param(201, "DIN-AP4-R", id="201-luces-necesitan-el-siguiente"),
+        pytest.param(301, "CP4-R", id="301-luces-necesitan-el-mayor"),
+    ],
+)
+def test_se_elige_el_procesador_mas_pequeno_que_cumple_los_limites(catalogo, luces, procesador):
+    """RS-02: límites de cargas de iluminación de 200 (MC4-R), 300 (DIN-AP4-R) y 500 (CP4-R)."""
+    proyecto = crear_proyecto(luces_no_regulables(luces))
+    modelo, _, limites, incidencias = seleccionar_procesador(proyecto, 1, catalogo)
+    assert (modelo, incidencias) == (procesador, [])
+    assert limites["cargas_iluminacion"] >= luces
+
+
+def test_ningun_procesador_basta_con_15_bridges(catalogo):
+    """RS-03: todos los procesadores admiten como máximo 14 bridges."""
+    modelo, _, _, incidencias = seleccionar_procesador(crear_proyecto([]), 15, catalogo)
+    assert modelo is None
+    assert [i.regla for i in incidencias] == ["RS-03"]
+    assert "bridges cableados: 15 (máximo 14)" in incidencias[0].mensaje

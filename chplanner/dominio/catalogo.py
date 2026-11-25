@@ -90,9 +90,27 @@ class Catalogo:
 
     # --- Procesadores y módulos ----------------------------------------------
 
+    @staticmethod
+    def _capacidad_procesador(procesador):
+        """Suma de los límites de un procesador: sirve para ordenarlos de menor a mayor."""
+        return sum(procesador["limites"].values())
+
+    def procesadores(self):
+        """Procesadores ordenados de menor a mayor capacidad (regla RS-02).
+
+        La capacidad es la suma de sus límites. Se ordenan aquí, en lugar de
+        confiar en el orden del fichero, para que reordenar el catálogo no
+        cambie el procesador elegido.
+        """
+        return sorted(self.datos["procesadores"]["modelos"], key=self._capacidad_procesador)
+
     def categorias_procesador(self):
         """Categorías que limitan al procesador: {"estancias": "Estancias", ...}."""
         return self.datos["procesadores"]["categorias"]
+
+    def nombre_categoria(self, categoria):
+        """Nombre para mostrar de una categoría del procesador, p. ej. "Bridges cableados"."""
+        return self.categorias_procesador()[categoria]
 
     def modulos(self):
         """Lista de módulos del catálogo, cada uno con su modelo, función, canales y límites."""
