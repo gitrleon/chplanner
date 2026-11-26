@@ -13,6 +13,7 @@ import pytest
 
 from chplanner.dominio.configuracion import ModuloAsignado
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
+from chplanner.motor_reglas import calculo_configuracion
 from chplanner.motor_reglas.reglas_cresnet import distribuir_modulos, longitud_maxima_m, potencia_util_w
 from chplanner.motor_reglas.reglas_modulos import asignar_cargas
 from chplanner.motor_reglas.reglas_procesador import contar_recursos_requeridos, seleccionar_procesador
@@ -277,3 +278,31 @@ def test_ningun_procesador_basta_con_15_bridges(catalogo):
     assert modelo is None
     assert [i.regla for i in incidencias] == ["RS-03"]
     assert "bridges cableados: 15 (máximo 14)" in incidencias[0].mensaje
+
+
+# --- Cálculo completo ----------------------------------------------------------
+
+
+def test_calculo_completo_de_una_vivienda(catalogo):
+    """Las tres etapas en orden: 12 luces en el cuadro principal y 1 en el garaje (a 35 m)."""
+    cargas = luces_no_regulables(12) + luces_no_regulables(1, ubicacion="U01", primer_numero=13)
+    configuracion = calculo_configuracion.calcular(crear_proyecto(cargas), catalogo)
+    assert [(m.id, m.ubicacion, len(m.canales), m.bridge, m.subred) for m in configuracion.modulos] == [
+        ("M01", "U00", 8, "B01", 1),
+        ("M02", "U00", 4, "B01", 1),
+        ("M03", "U01", 1, "B01", 1),
+    ]
+    assert len(configuracion.bridges) == 1 and len(configuracion.fuentes) == 1
+    assert configuracion.procesador == "MC4-R"
+    assert configuracion.recursos_requeridos["cargas_iluminacion"] == 13
+    assert configuracion.es_valida()
+
+
+def test_un_error_no_detiene_el_calculo(catalogo):
+    """La luz de 2400 W no cabe en ningún canal (RD-04), pero el resto se calcula y se informa del error."""
+    cargas = luces_no_regulables(2)
+    cargas.append(Carga("C003", "Luz on/off 3", "iluminacion_no_regulable", "incandescente", 2400, "U00"))
+    configuracion = calculo_configuracion.calcular(crear_proyecto(cargas), catalogo)
+    assert len(configuracion.modulos) == 1 and configuracion.procesador == "MC4-R"
+    assert [i.regla for i in configuracion.errores()] == ["RD-04"]
+    assert not configuracion.es_valida()

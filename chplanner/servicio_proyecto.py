@@ -15,6 +15,8 @@ ubicaciones de montaje (RF-16).
 Incremento 2: CU-03 a CU-05 Introducir cargas. Las operaciones sirven para las
 tres funciones, pero solo se pueden añadir las de FUNCIONES_HABILITADAS.
 
+CU-06 Calcular configuración: valida el proyecto y ejecuta el motor de reglas.
+
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
@@ -23,6 +25,7 @@ from pathlib import Path
 
 from chplanner import persistencia
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
+from chplanner.motor_reglas import calculo_configuracion
 from chplanner.validacion import datos_entrada
 
 # Funciones de carga que se pueden añadir en este incremento. El catálogo ya
@@ -79,6 +82,7 @@ class ServicioProyecto:
 
     def _marcar_modificado(self):
         self.modificado = True
+        self.configuracion = None
 
     # =========================================================================
     # CU-01 Gestionar proyecto: crear, abrir, guardar y cerrar (RF-01)
@@ -90,6 +94,7 @@ class ServicioProyecto:
         self.proyecto = Proyecto(nombre=_limpiar(nombre), calibre_cable=calibre_cable)
         self.ruta = None
         self.modificado = True
+        self.configuracion = None
 
     def modificar_datos_proyecto(self, nombre, calibre_cable):
         if self.proyecto.nombre == _limpiar(nombre) and self.proyecto.calibre_cable == calibre_cable:
@@ -113,6 +118,7 @@ class ServicioProyecto:
         self.proyecto = proyecto
         self.ruta = Path(ruta)
         self.modificado = False
+        self.configuracion = None
 
     def nombre_fichero_propuesto(self):
         """Nombre de fichero que se propone al guardar por primera vez, a partir del nombre del proyecto."""
@@ -138,6 +144,7 @@ class ServicioProyecto:
             raise ErrorValidacion(error.errores) from error
         self.ruta = Path(ruta)
         self.modificado = False
+        self.configuracion = None
         return self.ruta
 
     def cerrar_proyecto(self):
@@ -307,3 +314,22 @@ class ServicioProyecto:
         carga, estancia = self.proyecto.buscar_carga(id_carga)
         estancia.cargas.remove(carga)
         self._marcar_modificado()
+
+    # =========================================================================
+    # CU-06 Calcular configuración (RF-06 a RF-12)
+    # =========================================================================
+
+    def calcular_configuracion(self):
+        """Valida el proyecto (CU-07) y, si es correcto, ejecuta el motor de reglas.
+
+        Si falta algún dato o no es válido, lanza ErrorValidacion y no se
+        calcula nada. Si los datos son correctos, la configuración se guarda
+        aunque tenga errores, para que la pantalla de resultados pueda explicar
+        qué regla no se cumple
+        """
+        errores = datos_entrada.validar_proyecto(self.proyecto, self.catalogo)
+        if not self.proyecto.todas_las_cargas():
+            errores.append("El proyecto no tiene cargas. Añade al menos una carga en el paso 3.")
+        _comprobar(errores)
+        self.configuracion = calculo_configuracion.calcular(self.proyecto, self.catalogo)
+        return self.configuracion

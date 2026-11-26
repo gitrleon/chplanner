@@ -168,3 +168,39 @@ class FuenteAsignada:
     ubicacion: str
     subredes: list[int]
     consumo_w: float
+
+
+@dataclass
+class Configuracion:
+    """Resultado completo del cálculo (CU-06): equipos, procesador e incidencias.
+
+    Se guarda aunque tenga errores, para que la pantalla de resultados pueda
+    explicar qué regla no se cumple.
+    """
+
+    proyecto: str
+    calibre_cable: str
+    modulos: list[ModuloAsignado] = field(default_factory=list)
+    bridges: list[BridgeAsignado] = field(default_factory=list)
+    fuentes: list[FuenteAsignada] = field(default_factory=list)
+    procesador: str | None = None
+    recursos_requeridos: dict = field(default_factory=dict)
+    limites_procesador: dict = field(default_factory=dict)
+    incidencias: list[Incidencia] = field(default_factory=list)
+
+    def _incicencias_por_nivel(self, nivel):
+        resultado = []
+        for incidencia in self.incidencias:
+            if incidencia.nivel == nivel:
+                resultado.append(incidencia)
+        return resultado
+
+    def errores(self):
+        return self._incicencias_por_nivel(NIVEL_ERROR)
+
+    def avisos(self):
+        return self._incicencias_por_nivel(NIVEL_AVISO)
+
+    def es_valida(self):
+        """Válida si no hay ningún error. Los avisos no la invalidan: solo piden revisar algo."""
+        return len(self.errores()) == 0

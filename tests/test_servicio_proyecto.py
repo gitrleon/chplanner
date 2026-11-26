@@ -123,3 +123,22 @@ def test_ubicacion_no_valida_no_cambia_nada(servicio_con_proyecto):
         servicio.eliminar_ubicacion("U00")  # el cuadro principal no se puede eliminar
     assert servicio.proyecto.buscar_ubicacion("U01").distancia_m == 35
     assert len(servicio.proyecto.ubicaciones) == 2
+
+
+# --- CU-06 Calcular configuración -------------------------------------------------
+
+
+def test_no_se_calcula_un_proyecto_sin_cargas(servicio_con_proyecto):
+    """Flujo alternativo A1: faltan datos, así que no se ejecuta el motor."""
+    with pytest.raises(ErrorValidacion, match="no tiene cargas"):
+        servicio_con_proyecto.calcular_configuracion()
+    assert servicio_con_proyecto.configuracion is None
+
+
+def test_cualquier_cambio_borra_la_configuracion_calculada(servicio_con_proyecto):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    configuracion = servicio.calcular_configuracion()
+    assert servicio.configuracion is configuracion and configuracion.procesador == "MC4-R"
+    servicio.anadir_estancia("Cocina")
+    assert servicio.configuracion is None
