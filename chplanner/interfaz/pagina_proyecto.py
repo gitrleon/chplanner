@@ -1,6 +1,5 @@
 """Paso 1 · Proyecto: crear, abrir, guardar y cerrar (CU-01, RF-01).
 
-Los comentarios A1 a A4 se refieren a los flujos alternativos de la Tabla A.1.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).

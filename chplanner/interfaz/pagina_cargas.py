@@ -27,7 +27,7 @@ from nicegui import ui
 from chplanner.interfaz.componentes import formatear_numero, leer_numero, mostrar_errores
 from chplanner.servicio_proyecto import ErrorValidacion
 
-# Incremento en el que se habilita cada función (apartado 4.3 de la memoria).
+# Incremento en el que se habilita cada función.
 # Solo se usa para explicar al usuario por qué una pestaña aún no está disponible.
 INCREMENTO_FUNCION = {"iluminacion_no_regulable": 2, "iluminacion_regulable": 3, "motor": 4}
 

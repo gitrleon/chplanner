@@ -1,4 +1,4 @@
-"""Modelo de datos de los requisitos de la vivienda (apartado 6.2.1 de la memoria).
+"""Modelo de datos de los requisitos de la vivienda.
 
 Este módulo solo describe los datos. No sabe nada de la interfaz ni de los
 ficheros: así se puede usar igual desde las pantallas, desde las pruebas o,
@@ -7,7 +7,7 @@ más adelante, desde el motor de reglas.
 Cada clase tiene dos métodos para pasar de objeto a diccionario y al revés.
 El diccionario tiene exactamente la forma del fichero JSON de requisitos.
 
-La estructura se diseñó completa desde el principio (apartado 4.3), aunque las
+La estructura se diseñó completa desde el principio, aunque las
 cargas y las ubicaciones secundarias no se introducen hasta los incrementos 2 a 4.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
