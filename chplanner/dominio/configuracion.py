@@ -17,7 +17,7 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 
 NIVEL_ERROR = "error"  # impide obtener una configuración válida
 NIVEL_AVISO = "aviso"  # la configuración es válida, pero conviene revisarlo
@@ -135,6 +135,17 @@ class Subred:
                 return cuadro
         return None
 
+    def a_diccionario(self):
+        """Convertir a diccionario los datos de la subred para el JSON,
+        con los valores calculados que necesitan los documentos."""
+        datos = asdict(self)
+        datos["longitud_maxima_m"] = round(self.longitud_maxima_m, 2)
+        datos["modulos"] = self.modulos()
+        datos["consumo_w"] = self.consumo_w()
+        datos["distancia_maxima_m"] = self.distancia_maxima_m()
+        datos["longitud_agregada_m"] = self.longitud_agregada_m()
+        return datos
+
 
 @dataclass
 class BridgeAsignado:
@@ -155,6 +166,12 @@ class BridgeAsignado:
         for subred in self.subredes:
             total += subred.consumo_w()
         return round(total, 2)
+
+    def a_diccionario(self):
+        """Conviert la clase en diccionario para el JSON y luego se llama a subred para que calcule sus campos"""
+        datos = asdict(self)
+        datos["subredes"] = [subred.a_diccionario() for subred in self.subredes]
+        return datos
 
 
 @dataclass
@@ -204,3 +221,31 @@ class Configuracion:
     def es_valida(self):
         """Válida si no hay ningún error. Los avisos no la invalidan: solo piden revisar algo."""
         return len(self.errores()) == 0
+
+    def cantidades(self):
+        """Unidades de cada modelo de equipo: {"MC4-R": 1, "DIN-CENCN-2-POE": 1, "DIN-8SW8-I": 3, ...}."""
+        cantidades = {}
+        if self.procesador is not None:
+            cantidades[self.procesador] = 1
+        for grupo in (self.bridges, self.fuentes, self.modulos):
+            for equipo in grupo:
+                cantidades[equipo.modelo] = cantidades.get(equipo.modelo, 0) + 1
+        return cantidades
+
+    def a_diccionario(self):
+        """Datos de la configuración con la forma del fichero JSON que leerán los generadores de documentos."""
+        return {
+            "proyecto": self.proyecto,
+            "calibre_cable": self.calibre_cable,
+            "valida": self.es_valida(),
+            "procesador": {
+                "modelo": self.procesador,
+                "recursos_requeridos": self.recursos_requeridos,
+                "limites": self.limites_procesador,
+            },
+            "modulos": [asdict(modulo) for modulo in self.modulos],
+            "bridges": [bridge.a_diccionario() for bridge in self.bridges],
+            "fuentes": [asdict(fuente) for fuente in self.fuentes],
+            "cantidades": self.cantidades(),
+            "incidencias": [asdict(incidencia) for incidencia in self.incidencias],
+        }

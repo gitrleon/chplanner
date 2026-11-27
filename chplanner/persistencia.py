@@ -4,6 +4,10 @@ Antes de guardar y después de abrir, se comprueba que el contenido cumple el
 esquema 1.0 (datos/esquema_requisitos.json). Así la aplicación nunca escribe
 un fichero con una estructura incorrecta ni trabaja con uno que la tenga.
 
+También guarda la configuración calculada por el motor de reglas, que será la
+entrada de los generadores del listado de materiales y del documento de
+conexionado.
+
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
@@ -61,12 +65,22 @@ def guardar_proyecto(proyecto, ruta):
         # Si ocurre, es un fallo del programa y es mejor no escribir el fichero.
         raise ErrorFichero(["El proyecto no cumple el esquema 1.0 y no se ha guardado."] + errores)
 
+    _escribir_json(datos, ruta)
+
+
+def guardar_configuracion(configuracion, ruta):
+    return _escribir_json(configuracion.a_diccionario(), ruta)
+
+
+def _escribir_json(datos, ruta):
+    """Escribe un fichero temporal y lo renombra: si algo falla a mitad, el fichero anterior no se queda a medias."""
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta_temporal = ruta.with_suffix(".tmp")
     texto = json.dumps(datos, ensure_ascii=False, indent=2)
     ruta_temporal.write_text(texto + "\n", encoding="utf-8")
     os.replace(ruta_temporal, ruta)
+    return ruta
 
 
 def abrir_proyecto(ruta):

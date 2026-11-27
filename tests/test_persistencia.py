@@ -4,6 +4,8 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
+import json
+
 import pytest
 
 from chplanner import persistencia
@@ -41,3 +43,16 @@ def test_ficheros_que_no_se_pueden_abrir(tmp_path, nombre, contenido):
         ruta.write_text(contenido, encoding="utf-8")
     with pytest.raises(ErrorFichero):
         persistencia.abrir_proyecto(ruta)
+
+
+def test_guardar_la_configuracion_calculada(servicio_con_proyecto, tmp_path):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 10, "iluminacion_no_regulable", "led", 20, "U00")
+    configuracion = servicio.calcular_configuracion()
+    ruta = persistencia.guardar_configuracion(configuracion, tmp_path / "configuracion.json")
+
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    assert datos["valida"] is True
+    assert datos["cantidades"] == {"MC4-R": 1, "DIN-CENCN-2-POE": 1, "DIN-PWS60": 1, "DIN-8SW8-I": 2}
+    assert datos["bridges"][0]["subredes"][0]["modulos"] == ["M01", "M02"]
+    assert datos["modulos"][1]["canales"][0]["nombre_carga"] == "Luz on/off 9"
