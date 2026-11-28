@@ -1,0 +1,662 @@
+{
+  "proyecto": {
+    "nombre": "10 Subred 1 llena por consumo (10 módulos)",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Luz on/off 3",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Luz on/off 4",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C005",
+          "nombre": "Luz on/off 5",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Luz on/off 6",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C007",
+          "nombre": "Luz on/off 7",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C008",
+          "nombre": "Luz on/off 8",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C009",
+          "nombre": "Luz on/off 9",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C010",
+          "nombre": "Luz on/off 10",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C011",
+          "nombre": "Luz on/off 11",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C012",
+          "nombre": "Luz on/off 12",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C013",
+          "nombre": "Luz on/off 13",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C014",
+          "nombre": "Luz on/off 14",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C015",
+          "nombre": "Luz on/off 15",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C016",
+          "nombre": "Luz on/off 16",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C017",
+          "nombre": "Luz on/off 17",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C018",
+          "nombre": "Luz on/off 18",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C019",
+          "nombre": "Luz on/off 19",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C020",
+          "nombre": "Luz on/off 20",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C021",
+          "nombre": "Luz on/off 21",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C022",
+          "nombre": "Luz on/off 22",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C023",
+          "nombre": "Luz on/off 23",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C024",
+          "nombre": "Luz on/off 24",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C025",
+          "nombre": "Luz on/off 25",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C026",
+          "nombre": "Luz on/off 26",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C027",
+          "nombre": "Luz on/off 27",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C028",
+          "nombre": "Luz on/off 28",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C029",
+          "nombre": "Luz on/off 29",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C030",
+          "nombre": "Luz on/off 30",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C031",
+          "nombre": "Luz on/off 31",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C032",
+          "nombre": "Luz on/off 32",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C033",
+          "nombre": "Luz on/off 33",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C034",
+          "nombre": "Luz on/off 34",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C035",
+          "nombre": "Luz on/off 35",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C036",
+          "nombre": "Luz on/off 36",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C037",
+          "nombre": "Luz on/off 37",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C038",
+          "nombre": "Luz on/off 38",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C039",
+          "nombre": "Luz on/off 39",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C040",
+          "nombre": "Luz on/off 40",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C041",
+          "nombre": "Luz on/off 41",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C042",
+          "nombre": "Luz on/off 42",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C043",
+          "nombre": "Luz on/off 43",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C044",
+          "nombre": "Luz on/off 44",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C045",
+          "nombre": "Luz on/off 45",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C046",
+          "nombre": "Luz on/off 46",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C047",
+          "nombre": "Luz on/off 47",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C048",
+          "nombre": "Luz on/off 48",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C049",
+          "nombre": "Luz on/off 49",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C050",
+          "nombre": "Luz on/off 50",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C051",
+          "nombre": "Luz on/off 51",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C052",
+          "nombre": "Luz on/off 52",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C053",
+          "nombre": "Luz on/off 53",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C054",
+          "nombre": "Luz on/off 54",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C055",
+          "nombre": "Luz on/off 55",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C056",
+          "nombre": "Luz on/off 56",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C057",
+          "nombre": "Luz on/off 57",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C058",
+          "nombre": "Luz on/off 58",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C059",
+          "nombre": "Luz on/off 59",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C060",
+          "nombre": "Luz on/off 60",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C061",
+          "nombre": "Luz on/off 61",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C062",
+          "nombre": "Luz on/off 62",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C063",
+          "nombre": "Luz on/off 63",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C064",
+          "nombre": "Luz on/off 64",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C065",
+          "nombre": "Luz on/off 65",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C066",
+          "nombre": "Luz on/off 66",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C067",
+          "nombre": "Luz on/off 67",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C068",
+          "nombre": "Luz on/off 68",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C069",
+          "nombre": "Luz on/off 69",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C070",
+          "nombre": "Luz on/off 70",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C071",
+          "nombre": "Luz on/off 71",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C072",
+          "nombre": "Luz on/off 72",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C073",
+          "nombre": "Luz on/off 73",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C074",
+          "nombre": "Luz on/off 74",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C075",
+          "nombre": "Luz on/off 75",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C076",
+          "nombre": "Luz on/off 76",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C077",
+          "nombre": "Luz on/off 77",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C078",
+          "nombre": "Luz on/off 78",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C079",
+          "nombre": "Luz on/off 79",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C080",
+          "nombre": "Luz on/off 80",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}

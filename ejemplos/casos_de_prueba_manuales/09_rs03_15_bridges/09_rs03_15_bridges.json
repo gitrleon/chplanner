@@ -1,0 +1,217 @@
+{
+  "proyecto": {
+    "nombre": "09 Ningún procesador basta (15 bridges)",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    },
+    {
+      "id": "U01",
+      "nombre": "Edificio 1",
+      "distancia_m": 400
+    },
+    {
+      "id": "U02",
+      "nombre": "Edificio 2",
+      "distancia_m": 400
+    },
+    {
+      "id": "U03",
+      "nombre": "Edificio 3",
+      "distancia_m": 400
+    },
+    {
+      "id": "U04",
+      "nombre": "Edificio 4",
+      "distancia_m": 400
+    },
+    {
+      "id": "U05",
+      "nombre": "Edificio 5",
+      "distancia_m": 400
+    },
+    {
+      "id": "U06",
+      "nombre": "Edificio 6",
+      "distancia_m": 400
+    },
+    {
+      "id": "U07",
+      "nombre": "Edificio 7",
+      "distancia_m": 400
+    },
+    {
+      "id": "U08",
+      "nombre": "Edificio 8",
+      "distancia_m": 400
+    },
+    {
+      "id": "U09",
+      "nombre": "Edificio 9",
+      "distancia_m": 400
+    },
+    {
+      "id": "U10",
+      "nombre": "Edificio 10",
+      "distancia_m": 400
+    },
+    {
+      "id": "U11",
+      "nombre": "Edificio 11",
+      "distancia_m": 400
+    },
+    {
+      "id": "U12",
+      "nombre": "Edificio 12",
+      "distancia_m": 400
+    },
+    {
+      "id": "U13",
+      "nombre": "Edificio 13",
+      "distancia_m": 400
+    },
+    {
+      "id": "U14",
+      "nombre": "Edificio 14",
+      "distancia_m": 400
+    },
+    {
+      "id": "U15",
+      "nombre": "Edificio 15",
+      "distancia_m": 400
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C003",
+          "nombre": "Luz on/off 3",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U03"
+        },
+        {
+          "id": "C004",
+          "nombre": "Luz on/off 4",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U04"
+        },
+        {
+          "id": "C005",
+          "nombre": "Luz on/off 5",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U05"
+        },
+        {
+          "id": "C006",
+          "nombre": "Luz on/off 6",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U06"
+        },
+        {
+          "id": "C007",
+          "nombre": "Luz on/off 7",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U07"
+        },
+        {
+          "id": "C008",
+          "nombre": "Luz on/off 8",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U08"
+        },
+        {
+          "id": "C009",
+          "nombre": "Luz on/off 9",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U09"
+        },
+        {
+          "id": "C010",
+          "nombre": "Luz on/off 10",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U10"
+        },
+        {
+          "id": "C011",
+          "nombre": "Luz on/off 11",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U11"
+        },
+        {
+          "id": "C012",
+          "nombre": "Luz on/off 12",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U12"
+        },
+        {
+          "id": "C013",
+          "nombre": "Luz on/off 13",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U13"
+        },
+        {
+          "id": "C014",
+          "nombre": "Luz on/off 14",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U14"
+        },
+        {
+          "id": "C015",
+          "nombre": "Luz on/off 15",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U15"
+        }
+      ]
+    }
+  ]
+}

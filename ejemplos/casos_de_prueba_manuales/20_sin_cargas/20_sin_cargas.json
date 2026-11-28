@@ -1,0 +1,21 @@
+{
+  "proyecto": {
+    "nombre": "20 Proyecto sin cargas",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": []
+    }
+  ]
+}
