@@ -9,9 +9,6 @@ Cada proyecto está en su propia carpeta, como los guarda la aplicación. Para
 abrirlos desde la aplicación, copia las carpetas a `CHPlanner/proyectos` o
 escribe la ruta completa del fichero en el paso 1.
 
-Salvo que se indique otra cosa, todos usan cable 18AWG y luces LED de 20 W en
-el cuadro principal. Cada módulo DIN-8SW8-I tiene 8 canales y consume 5,4 W en
-la red Cresnet.
 
 ## Referencia (configuraciones válidas)
 
@@ -41,7 +38,7 @@ la red Cresnet.
 | 12_rc_segundo_bridge_21_modulos | 161 luces = 21 módulos | Las dos subredes de B01 llenas · el módulo 21 va a B02 |
 | 13_rc05_aviso_longitud | 72 luces + 8 en un anexo a 31 m | **Aviso RC-05**: 31 m de 37,6 m (82 %) |
 | 14_rc07_bridge_remoto | 8 luces + 4 en una casa a 400 m | Bridge remoto B02 en la casa (RC-07): desde el cuadro principal el cable no llega |
-| 15_rc_longitud_agregada | 5 cuadros a 100 m, una luz en cada uno, cable 12AWG, sin luces en el cuadro principal | Un solo bridge en el cuadro principal: 4 cuadros en la subred 1 (400 m) y el quinto en la subred 2, porque superaría los 457 m (RC-04) |
+| 15_rc_longitud_agregada | 5 plantas con un cuadro a 100 m cada una y una luz en cada cuadro (1 módulo por planta), cable 12AWG, sin luces en el cuadro principal | Un solo bridge en el cuadro principal: 4 cuadros en la subred 1 (400 m) y el quinto en la subred 2, porque superaría los 457 m (RC-04) |
 | 16_rc_cable_12awg | Igual que el 13, con cable 12AWG | Válida **sin aviso**: 31 m de 141,1 m. Compárese con el 13 |
 
 ## Cargas (reglas RD)
