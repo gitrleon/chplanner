@@ -45,17 +45,13 @@ def mostrar(asistente):
             mostrar_equipos(asistente, configuracion)
         with ui.card().classes("flex-1"):
             mostrar_procesador(asistente, configuracion)
-            sin_asignar = len(asistente.servicio.proyecto.todas_las_cargas()) - configuracion.numero_cargas_asignadas()
-            if sin_asignar > 0:
-                ui.label(f"Incluye {sin_asignar} carga(s) que no se han podido asignar a ningún módulo: ").classes(
-                    "text-warning text-caption"
-                )
+
 
     # Listado de equipos y sus cargas + datos red Cresnet
     with ui.card().classes("w-full"):
         mostrar_modulos(asistente, configuracion)
     with ui.card().classes("w-full"):
-        mostrar_red_cresnet(configuracion)
+        mostrar_red_cresnet(asistente, configuracion)
 
 
 # =============================================================================
@@ -139,13 +135,20 @@ def mostrar_procesador(asistente, configuracion):
     else:
         ui.label("Ningún procesador admite la instalación con un único procesador.").classes("text-negative")
 
+    sin_asignar = len(asistente.servicio.proyecto.todas_las_cargas()) - configuracion.numero_cargas_asignadas()
+    if sin_asignar > 0:
+        ui.label(
+            f"Incluye {sin_asignar} carga(s) que no se han podido asignar a ningún módulo: "
+            "también tendrán que controlarse cuando se corrijan."
+        ).classes("text-warning text-caption")
+
     for categoria, requerido in configuracion.recursos_requeridos.items():
         limite = configuracion.limites_procesador[categoria]
         with ui.row().classes("w-full items-center gap-2 no-wrap"):
-            ui.label(catalogo.nombre_categoria(categoria)).classes("w-48")
+            ui.label(catalogo.nombre_categoria(categoria)).classes("w-48 shrink-0")
             color = "negative" if requerido > limite else "primary"
             ui.linear_progress(value=min(requerido / limite, 1), show_value=False, color=color)
-            ui.label(f"{requerido} / {limite}").classes("w-20 text-right")
+            ui.label(f"{requerido} / {limite}").classes("w-20 shrink-0 text-right")
 
 
 def mostrar_modulos(asistente, configuracion):
@@ -191,14 +194,15 @@ def filas_canales(asistente, modulo):
     return filas
 
 
-def mostrar_red_cresnet(configuracion):
+def mostrar_red_cresnet(asistente, configuracion):
     """Bridges y sus subredes, con los cuadros que recorre cada una, y fuentes de alimentación."""
+    longitud_agregada_maxima = asistente.servicio.catalogo.parametros_cresnet()["longitud_maxima_subred_m"]
     ui.label("Red Cresnet").classes("text-lg font-bold")
     for bridge in configuracion.bridges:
         with ui.card().classes("w-full").props("flat bordered"):
             ui.label(f"{bridge.id} · {bridge.modelo} · en {bridge.nombre_ubicacion}").classes("font-bold")
             for subred in bridge.subredes:
-                mostrar_subred(subred)
+                mostrar_subred(subred, longitud_agregada_maxima)
 
     ui.label("Fuentes de alimentación").classes("font-bold")
     for fuente in configuracion.fuentes:
@@ -207,29 +211,35 @@ def mostrar_red_cresnet(configuracion):
         ui.label(f"{fuente.id} · {fuente.modelo}: alimenta la subred {subredes} de {fuente.bridge} · {consumo}")
 
 
-def mostrar_subred(subred):
-    distancia = formatear_numero(subred.distancia_maxima_m())
-    maxima = formatear_numero(subred.longitud_maxima_m)
-    porcentaje = formatear_numero(subred.porcentaje_usado(), 0)
-    ui.label(
-        f"Subred {subred.numero}: {len(subred.modulos())} dispositivos · {formatear_numero(subred.consumo_w())} W · "
-        f"fuente {subred.fuente} · cuadro más lejano a {distancia} m de {maxima} m máximos ({porcentaje} %) · "
-        f"longitud agregada {formatear_numero(subred.longitud_agregada_m())} m"
-    ).classes("text-grey-8")
-    columnas = [
-        {"name": "cuadro", "label": "Cuadro", "field": "cuadro", "align": "left"},
-        {"name": "distancia", "label": "Distancia al bridge", "field": "distancia", "align": "right"},
-        {"name": "modulos", "label": "Módulos", "field": "modulos", "align": "left"},
-        {"name": "consumo", "label": "Consumo", "field": "consumo", "align": "right"},
-    ]
-    filas = []
-    for cuadro in subred.cuadros:
-        filas.append(
-            {
-                "cuadro": cuadro.nombre_ubicacion,
-                "distancia": f"{formatear_numero(cuadro.distancia_m)} m",
-                "modulos": ", ".join(cuadro.modulos),
-                "consumo": f"{formatear_numero(cuadro.consumo_w)} W",
-            }
-        )
-    ui.table(columns=columnas, rows=filas, row_key="cuadro").props("flat dense").classes("w-full")
+def mostrar_subred(subred, longitud_agregada_maxima):
+    """Resumen de la subred: dispositivos, dispositivo más alejado y su máximo, y longitud agregada (RC-01 a RC-05)."""
+    numero_dispositivos = len(subred.modulos())
+    dispositivos = "1 dispositivo" if numero_dispositivos == 1 else f"{numero_dispositivos} dispositivos"
+    consumo = formatear_numero(subred.consumo_w())
+
+    distancia = subred.distancia_maxima_m()
+    porcentaje_distancia = ""
+    if distancia > 0:
+        porcentaje_distancia = f" ({formatear_numero(subred.porcentaje_usado(), 0)} %)"
+
+    agregada = subred.longitud_agregada_m()
+    porcentaje_agregada = ""
+    if agregada > 0:
+        porcentaje_agregada = f" ({formatear_numero(100 * agregada / longitud_agregada_maxima, 0)} %)"
+
+    linea_subred = f"Subred {subred.numero} · {dispositivos} · {consumo} W · fuente {subred.fuente}"
+    linea_distancia = f"Dispositivo más alejado: a {formatear_numero(distancia)} m del bridge{porcentaje_distancia}"
+    linea_maxima = (
+        f"Distancia máxima permitida: {formatear_numero(subred.longitud_maxima_m)} m con un consumo de {consumo} W"
+    )
+    linea_agregada = (
+        f"Longitud agregada (suma de los tramos): {formatear_numero(agregada)} m "
+        f"de {formatear_numero(longitud_agregada_maxima, 0)} m permitidos{porcentaje_agregada}"
+    )
+
+    with ui.column().classes("gap-0 mt-2"):
+        ui.label(linea_subred).classes("font-medium text-grey-9")
+        with ui.column().classes("gap-0 pl-4 text-sm text-grey-7"):
+            ui.label(linea_distancia)
+            ui.label(linea_maxima)
+            ui.label(linea_agregada)

@@ -229,6 +229,13 @@ class Configuracion:
             total += len(modulo.canales)
         return total
 
+    def numero_cargas_asignadas(self):
+        """Cargas que tienen canal en algún módulo; las que no caben en ninguno (reglas RD) no cuentan."""
+        total = 0
+        for modulo in self.modulos:
+            total += len(modulo.canales)
+        return total
+
     def cantidades(self):
         """Unidades de cada modelo de equipo: {"MC4-R": 1, "DIN-CENCN-2-POE": 1, "DIN-8SW8-I": 3, ...}."""
         cantidades = {}
