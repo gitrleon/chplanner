@@ -201,7 +201,7 @@ def mostrar_red_cresnet(asistente, configuracion):
         with ui.card().classes("w-full").props("flat bordered"):
             ui.label(f"{bridge.id} · {bridge.modelo} · en {bridge.nombre_ubicacion}").classes("font-bold")
             for subred in bridge.subredes:
-                mostrar_subred(subred, longitud_agregada_maxima)
+                mostrar_subred(subred, longitud_agregada_maxima, configuracion.calibre_cable)
 
     ui.label("Fuentes de alimentación").classes("font-bold")
     for fuente in configuracion.fuentes:
@@ -210,7 +210,7 @@ def mostrar_red_cresnet(asistente, configuracion):
         ui.label(f"{fuente.id} · {fuente.modelo}: alimenta la subred {subredes} de {fuente.bridge} · {consumo}")
 
 
-def mostrar_subred(subred, longitud_agregada_maxima):
+def mostrar_subred(subred, longitud_agregada_maxima, calibre_cable):
     """Resumen de la subred: dispositivos, dispositivo más alejado y su máximo, y longitud agregada (RC-01 a RC-05)."""
     numero_dispositivos = len(subred.modulos())
     dispositivos = "1 dispositivo" if numero_dispositivos == 1 else f"{numero_dispositivos} dispositivos"
@@ -229,7 +229,8 @@ def mostrar_subred(subred, longitud_agregada_maxima):
     linea_subred = f"Subred {subred.numero} · {dispositivos} · {consumo} W · fuente {subred.fuente}"
     linea_distancia = f"Dispositivo más alejado: a {formatear_numero(distancia)} m del bridge{porcentaje_distancia}"
     linea_maxima = (
-        f"Distancia máxima permitida: {formatear_numero(subred.longitud_maxima_m)} m con un consumo de {consumo} W"
+        f"Distancia máxima permitida: {formatear_numero(subred.longitud_maxima_m)} m "
+        f"con un consumo de {consumo} W y cable {calibre_cable}"
     )
     linea_agregada = (
         f"Longitud agregada (suma de los tramos): {formatear_numero(agregada)} m "
