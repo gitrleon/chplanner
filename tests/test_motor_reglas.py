@@ -204,6 +204,40 @@ def test_un_cuadro_demasiado_lejano_lleva_su_propio_bridge(catalogo):
     assert remoto.subredes[0].cuadros[0].distancia_m == 0  # el bridge está en el mismo cuadro
 
 
+def test_los_cuadros_alcanzables_comparten_un_bridge_en_el_cuadro_principal(catalogo):
+    """Sin módulos en el cuadro principal, cuatro cuadros a 100 m caben en un bridge nuevo allí, y el quinto
+    pasa a la subred 2 porque superaría los 457 m de longitud agregada (RC-04). Con cable 12AWG, la longitud
+    máxima por consumo (RC-05) no llega a limitar antes."""
+    proyecto = proyecto_con_cuadros(100, 100, 100, 100, 100)
+    proyecto.calibre_cable = "12AWG"
+    lista = []
+    for numero in range(1, 6):
+        lista += modulos(1, ubicacion=f"U{numero:02d}", primer_numero=numero)
+    bridges, _, incidencias = distribuir_modulos(lista, proyecto, catalogo)
+    assert incidencias == []
+    assert [(bridge.id, bridge.ubicacion) for bridge in bridges] == [("B01", "U00")]
+    assert reparto(bridges) == [("B01", 1, 4), ("B01", 2, 1)]
+
+
+def test_un_cuadro_secundario_va_entero_a_una_subred(catalogo):
+    """Con 6 módulos en el cuadro principal, los 8 de un cuadro a 30 m no caben todos en la subred 1 (54 W),
+    así que van juntos a la subred 2 en lugar de repartirse entre las dos."""
+    lista = modulos(6) + modulos(8, ubicacion="U01", primer_numero=7)
+    bridges, _, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(30), catalogo)
+    assert incidencias == []
+    assert reparto(bridges) == [("B01", 1, 6), ("B01", 2, 8)]
+
+
+def test_un_cuadro_que_no_cabe_entero_lleva_su_propio_bridge(catalogo):
+    """Los 11 módulos de un cuadro a 30 m consumen 59,4 W: no caben juntos en ninguna subred desde el cuadro
+    principal, así que el cuadro recibe su propio bridge (RC-07), con sus módulos en sus dos subredes."""
+    lista = modulos(2) + modulos(11, ubicacion="U01", primer_numero=3)
+    bridges, _, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(30), catalogo)
+    assert incidencias == []
+    assert [(bridge.id, bridge.ubicacion) for bridge in bridges] == [("B01", "U00"), ("B02", "U01")]
+    assert reparto(bridges) == [("B01", 1, 2), ("B02", 1, 10), ("B02", 2, 1)]
+
+
 @pytest.mark.parametrize(
     "lista, distancias, subredes_por_fuente",
     [

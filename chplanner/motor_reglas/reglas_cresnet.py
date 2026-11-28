@@ -14,8 +14,9 @@ Reglas a nivel de red Cresnet:
   subred; L es la distancia al cuadro más lejano.
 - RC-06 Ubicaciones de montaje: las distancias de los cuadros secundarios al
   cuadro principal se usan para las comprobaciones de longitud.
-- RC-07 Bridge en ubicación remota: si un módulo de un cuadro secundario no
-  cabe en ninguna subred del cuadro principal, se pone un bridge en su cuadro.
+- RC-07 Bridge en ubicación remota: si los módulos de un cuadro secundario no
+  caben juntos en ninguna subred desde el cuadro principal, se pone un bridge
+  en su cuadro.
 
 Las constantes (40.000, 457 m, 10 %...) están en el catálogo, no en el código.
 
@@ -25,11 +26,15 @@ Algoritmo de distribución (voraz de primer ajuste como el de los módulos):
    los bridges del cuadro principal donde se sigan cumpliendo RC-01, RC-03,
    RC-04 y RC-05. Si no cabe, se abre la subred 2 del bridge o si ya está
    ocupada se añade un bridge.
-2. Módulos de un cuadro secundario. Se prueba por este orden:
-   a) un bridge que ya exista en ese cuadro;
-   b) una subred de un bridge del cuadro principal (el cable llega desde el
-      cuadro principal, así que cuenta la distancia del cuadro)
-   c) un bridge nuevo en ese cuadro (RC-07) donde la distancia es 0.
+2. Módulos de un cuadro secundario. Se colocan por cuadro completo, todos sus
+   módulos juntos, para que un cuadro no quede repartido entre subredes con
+   varios cables hasta él. Se prueba, por este orden:
+   a) la primera subred de un bridge del cuadro principal donde quepan todos
+      (el cable llega desde el cuadro principal, así que cuenta la distancia
+      del cuadro).
+   b) un bridge nuevo en el cuadro principal, si caben todos en él.
+   c) si no, un bridge en ese cuadro (RC-07), donde la distancia es 0. Sus
+      módulos se colocan uno a uno como en el paso 1.
 3. Fuentes (RC-03). Una sola fuente alimenta las dos subredes de un bridge si
    su consumo total cabe en ella y con ese consumo total la longitud máxima
    sigue cubriendo el cuadro más lejano de las dos subredes. Si no, se pone
@@ -88,14 +93,22 @@ def distribuir_modulos(modulos, proyecto, catalogo):
     """
     distribucion = _Distribucion(proyecto, catalogo)
     incidencias = []
-    for modulo in modulos:
-        incidencia = distribucion.colocar(modulo)
-        if incidencia is not None:
-            incidencias.append(incidencia)
+    for grupo in agrupar_por_cuadro(modulos):
+        incidencias += distribucion.colocar_cuadro(grupo)
 
     fuentes = distribucion.anadir_fuentes()
     incidencias += distribucion.avisos_de_longitud()
     return distribucion.bridges, fuentes, incidencias
+
+
+def agrupar_por_cuadro(modulos):
+    """Listas de módulos del mismo cuadro, en el orden en que llegan (el cuadro principal primero)."""
+    grupos = {}
+    for modulo in modulos:
+        if modulo.ubicacion not in grupos:
+            grupos[modulo.ubicacion] = []
+        grupos[modulo.ubicacion].append(modulo)
+    return list(grupos.values())
 
 
 class _Distribucion:
@@ -127,12 +140,19 @@ class _Distribucion:
             return 0
         return ubicacion.distancia_m
 
-    def incumplimiento(self, bridge, subred, modulo):
-        """Primera regla que se incumpliría al añadir el módulo a la subred, o None si cabe."""
-        ubicacion = self.proyecto.buscar_ubicacion(modulo.ubicacion)
-        if len(subred.modulos()) + 1 > self.max_dispositivos:
+    def incumplimiento(self, bridge, subred, grupo):
+        """Primera regla que se incumpliría al añadir a la subred los módulos del grupo, o None si caben.
+
+        El grupo son módulos de un mismo cuadro: puede ser el cuadro entero o un solo módulo ([modulo]).
+        """
+        ubicacion = self.proyecto.buscar_ubicacion(grupo[0].ubicacion)
+        if len(subred.modulos()) + len(grupo) > self.max_dispositivos:
             return "RC-01"
-        consumo = round(subred.consumo_w() + modulo.consumo_cresnet_w, 2)
+        consumo_grupo = 0
+        for modulo in grupo:
+            consumo_grupo += modulo.consumo_cresnet_w
+        consumo = round(subred.consumo_w() + consumo_grupo, 2)
+
         if consumo > self.max_consumo:
             return "RC-03"
         distancia = self.distancia(bridge, ubicacion)
@@ -154,24 +174,26 @@ class _Distribucion:
                 resultado.append(bridge)
         return resultado
 
-    def buscar_sitio(self, bridges, modulo):
-        """Primera subred de esos bridges donde cabe el módulo, abriendo la siguiente subred si está libre (RC-02).
+    def buscar_sitio(self, bridges, grupo):
+        """Primera subred de esos bridges donde caben todos los módulos del grupo, abriendo la siguiente
+        subred si está libre (RC-02).
 
         Devuelve (bridge, subred) o None. La subred nueva solo se añade al
-        bridge si el módulo va a ir en ella.
+        bridge si los módulos van a ir en ella.
         """
         for bridge in bridges:
             for subred in bridge.subredes:
-                if self.incumplimiento(bridge, subred, modulo) is None:
+                if self.incumplimiento(bridge, subred, grupo) is None:
                     return bridge, subred
             if len(bridge.subredes) < self.datos_bridge["subredes"]:
                 nueva = Subred(numero=len(bridge.subredes) + 1)
-                if self.incumplimiento(bridge, nueva, modulo) is None:
+                if self.incumplimiento(bridge, nueva, grupo) is None:
                     bridge.subredes.append(nueva)
                     return bridge, nueva
         return None
 
     def nuevo_bridge(self, id_ubicacion):
+        """Crea un bridge en esa ubicación con su subred 1. No se añade a la lista hasta que se usa."""
         ubicacion = self.proyecto.buscar_ubicacion(id_ubicacion)
         bridge = BridgeAsignado(
             id=f"B{len(self.bridges) + 1:02d}",
@@ -180,21 +202,39 @@ class _Distribucion:
             nombre_ubicacion=ubicacion.nombre,
             subredes=[Subred(numero=1)],
         )
-        self.bridges.append(bridge)
         return bridge
 
     # --- Colocación ----------------------------------------------------------
 
+    def colocar_cuadro(self, grupo):
+        """Coloca los módulos de un cuadro. Un cuadro secundario va entero a una subred desde el cuadro
+        principal si cabe, si no, recibe su propio bridge y nunca queda repartido entre bridges."""
+        if grupo[0].ubicacion != ID_CUADRO_PRINCIPAL:
+            sitio = self.buscar_sitio(self.bridges_en(ID_CUADRO_PRINCIPAL), grupo)  # paso 2a
+            if sitio is None:
+                bridge = self.nuevo_bridge(ID_CUADRO_PRINCIPAL)  # paso 2b
+                if self.incumplimiento(bridge, bridge.subredes[0], grupo) is None:
+                    self.bridges.append(bridge)
+                    sitio = (bridge, bridge.subredes[0])
+            if sitio is not None:
+                for modulo in grupo:
+                    self.anadir(sitio, modulo)
+                return []
+        incidencias = []
+        for modulo in grupo:  # paso 1, o 2c (RC-07) para un cuadro secundario
+            incidencia = self.colocar(modulo)
+            if incidencia is not None:
+                incidencias.append(incidencia)
+        return incidencias
+
     def colocar(self, modulo):
-        """Coloca un módulo siguiendo los pasos 1 y 2 del algoritmo. Devuelve una incidencia si hay error."""
-        en_cuadro_principal = modulo.ubicacion == ID_CUADRO_PRINCIPAL
-        sitio = self.buscar_sitio(self.bridges_en(modulo.ubicacion), modulo)  # pasos 1 y 2a
-        if sitio is None and not en_cuadro_principal:
-            sitio = self.buscar_sitio(self.bridges_en(ID_CUADRO_PRINCIPAL), modulo)  # paso 2b
+        """Coloca un módulo en un bridge de su cuadro, creándolo si hace falta. Devuelve una incidencia si hay error."""
+        sitio = self.buscar_sitio(self.bridges_en(modulo.ubicacion), [modulo])
         if sitio is None:
-            bridge = self.nuevo_bridge(modulo.ubicacion)  # paso 1 (bridge nuevo) o 2c (RC-07)
+            bridge = self.nuevo_bridge(modulo.ubicacion)
+            self.bridges.append(bridge)
             sitio = (bridge, bridge.subredes[0])
-            regla = self.incumplimiento(bridge, bridge.subredes[0], modulo)
+            regla = self.incumplimiento(bridge, bridge.subredes[0], [modulo])
             if regla is not None:
                 # No cabe ni solo en un bridge propio: un módulo consume más de lo que da una fuente
                 self.anadir(sitio, modulo)

@@ -46,7 +46,6 @@ def mostrar(asistente):
         with ui.card().classes("flex-1"):
             mostrar_procesador(asistente, configuracion)
 
-
     # Listado de equipos y sus cargas + datos red Cresnet
     with ui.card().classes("w-full"):
         mostrar_modulos(asistente, configuracion)

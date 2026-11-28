@@ -223,13 +223,6 @@ class Configuracion:
         return len(self.errores()) == 0
 
     def numero_cargas_asignadas(self):
-        """Cargas que han sido asignadas a un canal en algún módulo."""
-        total = 0
-        for modulo in self.modulos:
-            total += len(modulo.canales)
-        return total
-
-    def numero_cargas_asignadas(self):
         """Cargas que tienen canal en algún módulo; las que no caben en ninguno (reglas RD) no cuentan."""
         total = 0
         for modulo in self.modulos:
