@@ -5,12 +5,336 @@
     "calibre_cable": "18AWG"
   },
   "ubicaciones": [
-    {"id": "U00", "nombre": "Cuadro principal de domótica", "distancia_m": 0},
-    {"id": "U01", "nombre": "Cuadro secundario garaje", "distancia_m": 35}
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    },
+    {
+      "id": "U01",
+      "nombre": "Cuadro secundario garaje",
+      "distancia_m": 35
+    },
+    {
+      "id": "U02",
+      "nombre": "Cuadro secundario planta primera",
+      "distancia_m": 20
+    }
   ],
   "estancias": [
-    {"id": "E01", "nombre": "Salón", "cargas": []},
-    {"id": "E02", "nombre": "Garaje", "cargas": []},
-    {"id": "E03", "nombre": "Dormitorio principal", "cargas": []}
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 40,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Lámpara de pie",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Apliques",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Tira LED estantería",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Cocina",
+      "cargas": [
+        {
+          "id": "C005",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Bajo muebles",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C007",
+          "nombre": "Isla",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Comedor",
+      "cargas": [
+        {
+          "id": "C008",
+          "nombre": "Lámpara mesa",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 25,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C009",
+          "nombre": "Apliques",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 25,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Pasillo",
+      "cargas": [
+        {
+          "id": "C010",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C011",
+          "nombre": "Balizas",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "Baño planta baja",
+      "cargas": [
+        {
+          "id": "C012",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C013",
+          "nombre": "Espejo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "Garaje",
+      "cargas": [
+        {
+          "id": "C014",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C015",
+          "nombre": "Banco de trabajo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C016",
+          "nombre": "Puerta",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 30,
+          "ubicacion": "U01"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "Jardín",
+      "cargas": [
+        {
+          "id": "C017",
+          "nombre": "Porche",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C018",
+          "nombre": "Farolas",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C019",
+          "nombre": "Piscina",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 300,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C020",
+          "nombre": "Fachada",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U01"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "Dormitorio principal",
+      "cargas": [
+        {
+          "id": "C021",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C022",
+          "nombre": "Lectura izquierda",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C023",
+          "nombre": "Lectura derecha",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C024",
+          "nombre": "Vestidor",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "nombre": "Dormitorio 2",
+      "cargas": [
+        {
+          "id": "C025",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C026",
+          "nombre": "Escritorio",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "nombre": "Dormitorio 3",
+      "cargas": [
+        {
+          "id": "C027",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C028",
+          "nombre": "Escritorio",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U02"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "nombre": "Baño planta primera",
+      "cargas": [
+        {
+          "id": "C029",
+          "nombre": "Techo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C030",
+          "nombre": "Espejo",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U02"
+        },
+        {
+          "id": "C031",
+          "nombre": "Ducha",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 15,
+          "ubicacion": "U02"
+        }
+      ]
+    }
   ]
 }

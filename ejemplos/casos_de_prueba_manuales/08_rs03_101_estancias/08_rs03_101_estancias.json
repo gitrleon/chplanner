@@ -1,0 +1,1430 @@
+{
+  "proyecto": {
+    "nombre": "08 Ningún procesador basta (101 estancias)",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Estancia 1",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Estancia 2",
+      "cargas": [
+        {
+          "id": "C002",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Estancia 3",
+      "cargas": [
+        {
+          "id": "C003",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Estancia 4",
+      "cargas": [
+        {
+          "id": "C004",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "nombre": "Estancia 5",
+      "cargas": [
+        {
+          "id": "C005",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "nombre": "Estancia 6",
+      "cargas": [
+        {
+          "id": "C006",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "nombre": "Estancia 7",
+      "cargas": [
+        {
+          "id": "C007",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "nombre": "Estancia 8",
+      "cargas": [
+        {
+          "id": "C008",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "nombre": "Estancia 9",
+      "cargas": [
+        {
+          "id": "C009",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "nombre": "Estancia 10",
+      "cargas": [
+        {
+          "id": "C010",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "nombre": "Estancia 11",
+      "cargas": [
+        {
+          "id": "C011",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "nombre": "Estancia 12",
+      "cargas": [
+        {
+          "id": "C012",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "nombre": "Estancia 13",
+      "cargas": [
+        {
+          "id": "C013",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "nombre": "Estancia 14",
+      "cargas": [
+        {
+          "id": "C014",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "nombre": "Estancia 15",
+      "cargas": [
+        {
+          "id": "C015",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "nombre": "Estancia 16",
+      "cargas": [
+        {
+          "id": "C016",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "nombre": "Estancia 17",
+      "cargas": [
+        {
+          "id": "C017",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "nombre": "Estancia 18",
+      "cargas": [
+        {
+          "id": "C018",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "nombre": "Estancia 19",
+      "cargas": [
+        {
+          "id": "C019",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "nombre": "Estancia 20",
+      "cargas": [
+        {
+          "id": "C020",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "nombre": "Estancia 21",
+      "cargas": [
+        {
+          "id": "C021",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "nombre": "Estancia 22",
+      "cargas": [
+        {
+          "id": "C022",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "nombre": "Estancia 23",
+      "cargas": [
+        {
+          "id": "C023",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "nombre": "Estancia 24",
+      "cargas": [
+        {
+          "id": "C024",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E25",
+      "nombre": "Estancia 25",
+      "cargas": [
+        {
+          "id": "C025",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E26",
+      "nombre": "Estancia 26",
+      "cargas": [
+        {
+          "id": "C026",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E27",
+      "nombre": "Estancia 27",
+      "cargas": [
+        {
+          "id": "C027",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E28",
+      "nombre": "Estancia 28",
+      "cargas": [
+        {
+          "id": "C028",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E29",
+      "nombre": "Estancia 29",
+      "cargas": [
+        {
+          "id": "C029",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E30",
+      "nombre": "Estancia 30",
+      "cargas": [
+        {
+          "id": "C030",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E31",
+      "nombre": "Estancia 31",
+      "cargas": [
+        {
+          "id": "C031",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E32",
+      "nombre": "Estancia 32",
+      "cargas": [
+        {
+          "id": "C032",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E33",
+      "nombre": "Estancia 33",
+      "cargas": [
+        {
+          "id": "C033",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E34",
+      "nombre": "Estancia 34",
+      "cargas": [
+        {
+          "id": "C034",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E35",
+      "nombre": "Estancia 35",
+      "cargas": [
+        {
+          "id": "C035",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E36",
+      "nombre": "Estancia 36",
+      "cargas": [
+        {
+          "id": "C036",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E37",
+      "nombre": "Estancia 37",
+      "cargas": [
+        {
+          "id": "C037",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E38",
+      "nombre": "Estancia 38",
+      "cargas": [
+        {
+          "id": "C038",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E39",
+      "nombre": "Estancia 39",
+      "cargas": [
+        {
+          "id": "C039",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E40",
+      "nombre": "Estancia 40",
+      "cargas": [
+        {
+          "id": "C040",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E41",
+      "nombre": "Estancia 41",
+      "cargas": [
+        {
+          "id": "C041",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E42",
+      "nombre": "Estancia 42",
+      "cargas": [
+        {
+          "id": "C042",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E43",
+      "nombre": "Estancia 43",
+      "cargas": [
+        {
+          "id": "C043",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E44",
+      "nombre": "Estancia 44",
+      "cargas": [
+        {
+          "id": "C044",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E45",
+      "nombre": "Estancia 45",
+      "cargas": [
+        {
+          "id": "C045",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E46",
+      "nombre": "Estancia 46",
+      "cargas": [
+        {
+          "id": "C046",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E47",
+      "nombre": "Estancia 47",
+      "cargas": [
+        {
+          "id": "C047",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E48",
+      "nombre": "Estancia 48",
+      "cargas": [
+        {
+          "id": "C048",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E49",
+      "nombre": "Estancia 49",
+      "cargas": [
+        {
+          "id": "C049",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E50",
+      "nombre": "Estancia 50",
+      "cargas": [
+        {
+          "id": "C050",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E51",
+      "nombre": "Estancia 51",
+      "cargas": [
+        {
+          "id": "C051",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E52",
+      "nombre": "Estancia 52",
+      "cargas": [
+        {
+          "id": "C052",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E53",
+      "nombre": "Estancia 53",
+      "cargas": [
+        {
+          "id": "C053",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E54",
+      "nombre": "Estancia 54",
+      "cargas": [
+        {
+          "id": "C054",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E55",
+      "nombre": "Estancia 55",
+      "cargas": [
+        {
+          "id": "C055",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E56",
+      "nombre": "Estancia 56",
+      "cargas": [
+        {
+          "id": "C056",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E57",
+      "nombre": "Estancia 57",
+      "cargas": [
+        {
+          "id": "C057",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E58",
+      "nombre": "Estancia 58",
+      "cargas": [
+        {
+          "id": "C058",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E59",
+      "nombre": "Estancia 59",
+      "cargas": [
+        {
+          "id": "C059",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E60",
+      "nombre": "Estancia 60",
+      "cargas": [
+        {
+          "id": "C060",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E61",
+      "nombre": "Estancia 61",
+      "cargas": [
+        {
+          "id": "C061",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E62",
+      "nombre": "Estancia 62",
+      "cargas": [
+        {
+          "id": "C062",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E63",
+      "nombre": "Estancia 63",
+      "cargas": [
+        {
+          "id": "C063",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E64",
+      "nombre": "Estancia 64",
+      "cargas": [
+        {
+          "id": "C064",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E65",
+      "nombre": "Estancia 65",
+      "cargas": [
+        {
+          "id": "C065",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E66",
+      "nombre": "Estancia 66",
+      "cargas": [
+        {
+          "id": "C066",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E67",
+      "nombre": "Estancia 67",
+      "cargas": [
+        {
+          "id": "C067",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E68",
+      "nombre": "Estancia 68",
+      "cargas": [
+        {
+          "id": "C068",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E69",
+      "nombre": "Estancia 69",
+      "cargas": [
+        {
+          "id": "C069",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E70",
+      "nombre": "Estancia 70",
+      "cargas": [
+        {
+          "id": "C070",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E71",
+      "nombre": "Estancia 71",
+      "cargas": [
+        {
+          "id": "C071",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E72",
+      "nombre": "Estancia 72",
+      "cargas": [
+        {
+          "id": "C072",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E73",
+      "nombre": "Estancia 73",
+      "cargas": [
+        {
+          "id": "C073",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E74",
+      "nombre": "Estancia 74",
+      "cargas": [
+        {
+          "id": "C074",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E75",
+      "nombre": "Estancia 75",
+      "cargas": [
+        {
+          "id": "C075",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E76",
+      "nombre": "Estancia 76",
+      "cargas": [
+        {
+          "id": "C076",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E77",
+      "nombre": "Estancia 77",
+      "cargas": [
+        {
+          "id": "C077",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E78",
+      "nombre": "Estancia 78",
+      "cargas": [
+        {
+          "id": "C078",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E79",
+      "nombre": "Estancia 79",
+      "cargas": [
+        {
+          "id": "C079",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E80",
+      "nombre": "Estancia 80",
+      "cargas": [
+        {
+          "id": "C080",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E81",
+      "nombre": "Estancia 81",
+      "cargas": [
+        {
+          "id": "C081",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E82",
+      "nombre": "Estancia 82",
+      "cargas": [
+        {
+          "id": "C082",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E83",
+      "nombre": "Estancia 83",
+      "cargas": [
+        {
+          "id": "C083",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E84",
+      "nombre": "Estancia 84",
+      "cargas": [
+        {
+          "id": "C084",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E85",
+      "nombre": "Estancia 85",
+      "cargas": [
+        {
+          "id": "C085",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E86",
+      "nombre": "Estancia 86",
+      "cargas": [
+        {
+          "id": "C086",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E87",
+      "nombre": "Estancia 87",
+      "cargas": [
+        {
+          "id": "C087",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E88",
+      "nombre": "Estancia 88",
+      "cargas": [
+        {
+          "id": "C088",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E89",
+      "nombre": "Estancia 89",
+      "cargas": [
+        {
+          "id": "C089",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E90",
+      "nombre": "Estancia 90",
+      "cargas": [
+        {
+          "id": "C090",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E91",
+      "nombre": "Estancia 91",
+      "cargas": [
+        {
+          "id": "C091",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E92",
+      "nombre": "Estancia 92",
+      "cargas": [
+        {
+          "id": "C092",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E93",
+      "nombre": "Estancia 93",
+      "cargas": [
+        {
+          "id": "C093",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E94",
+      "nombre": "Estancia 94",
+      "cargas": [
+        {
+          "id": "C094",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E95",
+      "nombre": "Estancia 95",
+      "cargas": [
+        {
+          "id": "C095",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E96",
+      "nombre": "Estancia 96",
+      "cargas": [
+        {
+          "id": "C096",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E97",
+      "nombre": "Estancia 97",
+      "cargas": [
+        {
+          "id": "C097",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E98",
+      "nombre": "Estancia 98",
+      "cargas": [
+        {
+          "id": "C098",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E99",
+      "nombre": "Estancia 99",
+      "cargas": [
+        {
+          "id": "C099",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E100",
+      "nombre": "Estancia 100",
+      "cargas": [
+        {
+          "id": "C100",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E101",
+      "nombre": "Estancia 101",
+      "cargas": [
+        {
+          "id": "C101",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}

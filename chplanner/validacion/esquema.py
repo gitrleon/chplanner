@@ -1,22 +1,16 @@
-"""Validación de la estructura del fichero de requisitos con su JSON Schema.
+"""Validación de la estructura de los ficheros JSON con su JSON Schema.
 
-El esquema está en datos/esquema_requisitos.json y describe la forma que
-debe tener el fichero: qué campos existen, de qué tipo son, qué valores
-admiten y cómo se escriben los identificadores (E01, U01, C001...).
+- Requisitos de un proyecto: datos/esquema_requisitos.json (esquema 1.0).
+  Se comprueba al abrir y al guardar (validar_estructura_requisitos).
+- Catálogo de dispositivos: datos/esquema_catalogo.json (esquema 2).
+  Se comprueba al cargarlo (validar_estructura_catalogo).
 
-La validación se hace en dos niveles:
+Aquí solo se valida la forma del fichero. Las reglas que un esquema no puede
+expresar se comprueban en datos_entrada.py (requisitos) y en catalogo.py
+(catálogo).
 
-1. Estructura (este módulo): el fichero tiene la forma del esquema 1.0. Se
-   comprueba con la biblioteca jsonschema al abrir y al guardar un fichero.
-2. Contenido (datos_entrada.py): reglas que un esquema no puede expresar, como
-   que no haya dos estancias con el mismo nombre o que una carga use una
-   ubicación que existe.
-
-La biblioteca jsonschema escribe sus mensajes en inglés. No se traducen,
-porque estos errores solo aparecen al abrir un fichero que no ha creado la
-aplicación o que se ha editado a mano (flujo alternativo A2): el uso normal
-se valida antes en pantalla con datos_entrada.py. A cada mensaje se le añade en
-español la posición del problema, por ejemplo:
+Los mensajes de jsonschema están en inglés; se les añade en español la
+posición del problema, por ejemplo:
     En «estancias[1].nombre»: '' should be non-empty
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
@@ -29,32 +23,40 @@ from jsonschema import Draft202012Validator
 
 from chplanner.rutas import ruta_recurso
 
-_validador = None  # se crea la primera vez que se usa y se reutiliza
+ESQUEMA_REQUISITOS = "datos/esquema_requisitos.json"
+ESQUEMA_CATALOGO = "datos/esquema_catalogo.json"
+
+_validadores = {}  # cada validador se crea la primera vez que se usa y luego se reutiliza
 
 
 def cargar_esquema(ruta=None):
     """Lee el esquema desde un fichero JSON (por defecto, el incluido con la aplicación)."""
     if ruta is None:
-        ruta = ruta_recurso("datos/esquema_requisitos.json")
+        ruta = ruta_recurso(ESQUEMA_REQUISITOS)
     with open(ruta, encoding="utf-8") as fichero:
         return json.load(fichero)
 
 
-def _obtener_validador():
-    global _validador
-    if _validador is None:
-        _validador = Draft202012Validator(cargar_esquema())
-    return _validador
+def _obtener_validador(ruta_esquema):
+    if ruta_esquema not in _validadores:
+        _validadores[ruta_esquema] = Draft202012Validator(cargar_esquema(ruta_recurso(ruta_esquema)))
+    return _validadores[ruta_esquema]
 
 
-def validar_estructura(datos):
-    """Comprueba que unos datos tienen la estructura del esquema.
+def validar_estructura_requisitos(datos):
+    """Comprueba que los datos de requisitos tienen la estructura del esquema. Devuelve una lista de errores."""
+    return _mensajes_de_error(_obtener_validador(ESQUEMA_REQUISITOS), datos)
 
-    Devuelve una lista de mensajes de error, vacía si todo es correcto. Cada
-    mensaje indica dónde está el problema. Se ordenan según su posición en el fichero.
-    """
-    errores = list(_obtener_validador().iter_errors(datos))
-    errores.sort(key=lambda error: [str(parte) for parte in error.absolute_path])
+
+def validar_estructura_catalogo(datos):
+    """Comprueba que un catálogo tiene la estructura de su esquema. Devuelve la lista de errores."""
+    return _mensajes_de_error(_obtener_validador(ESQUEMA_CATALOGO), datos)
+
+
+def _mensajes_de_error(validador, datos):
+    """Valida los datos con un validador y convierte cada error en un mensaje con su posición."""
+    errores = list(validador.iter_errors(datos))
+    errores.sort(key=_posicion_en_el_fichero)
     mensajes = []
     for error in errores:
         mensaje = f"En «{describir_ruta(error.absolute_path)}»: {error.message}"
@@ -63,12 +65,22 @@ def validar_estructura(datos):
     return mensajes
 
 
+def _posicion_en_el_fichero(error):
+    """Ruta del error como lista de textos, para ordenar los mensajes: ["estancias", "0", "nombre"].
+
+    Se pasa todo a texto porque la ruta mezcla nombres de campos y posiciones
+    de listas, y Python no puede comparar un texto con un número.
+    """
+    partes = []
+    for parte in error.absolute_path:
+        partes.append(str(parte))
+    return partes
+
+
 def describir_ruta(ruta):
     """Convierte la posición de un error en texto: ["estancias", 0, "nombre"] -> "estancias[1].nombre".
 
-    Las posiciones de las listas se muestran contando desde 1, como las
-    contaría una persona.
-    """
+    Las posiciones de las listas se muestran contando desde 1, como las contaría una persona."""
     texto = ""
     for parte in ruta:
         if isinstance(parte, int):

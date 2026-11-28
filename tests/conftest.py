@@ -36,6 +36,15 @@ def servicio_con_proyecto(servicio):
 
 
 @pytest.fixture
+def servicio_todas_las_funciones(catalogo, tmp_path):
+    """Como servicio_con_proyecto, pero con las tres funciones habilitadas (como en el incremento 4)."""
+    servicio = ServicioProyecto(catalogo, tmp_path, funciones_habilitadas=catalogo.funciones())
+    servicio.nuevo_proyecto("Vivienda prueba", "18AWG")
+    servicio.anadir_estancia("Salón")
+    return servicio
+
+
+@pytest.fixture
 def ruta_ejemplo():
     """Fichero de ejemplo incluido en la carpeta ejemplos/."""
     return CARPETA_EJEMPLOS / "vivienda_ejemplo.json"

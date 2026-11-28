@@ -47,7 +47,7 @@ def test_guardar_cerrar_y_abrir(servicio_con_proyecto, tmp_path):
 
     assert servicio.nombre_fichero_propuesto() == "vivienda_prueba.json"
     ruta = servicio.guardar_proyecto(servicio.ruta_para("Reforma Pérez"))
-    assert ruta == tmp_path / "reforma_perez.json" and not servicio.modificado
+    assert ruta == tmp_path / "reforma_perez" / "reforma_perez.json" and not servicio.modificado
     assert servicio.proyectos_guardados() == [ruta]
 
     servicio.anadir_estancia("Cocina")
@@ -123,3 +123,31 @@ def test_ubicacion_no_valida_no_cambia_nada(servicio_con_proyecto):
         servicio.eliminar_ubicacion("U00")  # el cuadro principal no se puede eliminar
     assert servicio.proyecto.buscar_ubicacion("U01").distancia_m == 35
     assert len(servicio.proyecto.ubicaciones) == 2
+
+
+# --- CU-06 Calcular configuración -------------------------------------------------
+
+
+def test_no_se_calcula_un_proyecto_sin_cargas(servicio_con_proyecto):
+    """Faltan datos, así que no se ejecuta el motor."""
+    with pytest.raises(ErrorValidacion, match="no tiene cargas"):
+        servicio_con_proyecto.calcular_configuracion()
+    assert servicio_con_proyecto.configuracion is None
+
+
+def test_cualquier_cambio_borra_la_configuracion_calculada(servicio_con_proyecto):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    configuracion = servicio.calcular_configuracion()
+    assert servicio.configuracion is configuracion and configuracion.procesador == "MC4-R"
+    servicio.anadir_estancia("Cocina")
+    assert servicio.configuracion is None
+
+
+def test_exportar_la_configuracion_junto_al_proyecto(servicio_con_proyecto, tmp_path):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.guardar_proyecto(tmp_path / "casa.json")
+    servicio.calcular_configuracion()
+    assert servicio.exportar_configuracion() == tmp_path / "casa_configuracion.json"
+    assert (tmp_path / "casa_configuracion.json").exists()

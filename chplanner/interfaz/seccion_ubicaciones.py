@@ -20,7 +20,8 @@ from chplanner.interfaz.componentes import (
     mostrar_errores,
 )
 from chplanner.servicio_proyecto import ErrorValidacion
-#from chplanner.validacion.datos_entrada import MAX_DISTANCIA_M
+
+# from chplanner.validacion.datos_entrada import MAX_DISTANCIA_M
 
 FOCO_NUEVA_UBICACION = "nueva_ubicacion"
 
@@ -28,14 +29,14 @@ FOCO_NUEVA_UBICACION = "nueva_ubicacion"
 def mostrar_ubicaciones(asistente):
     """Dibuja la línea para añadir arriba y, debajo, la lista de ubicaciones."""
     proyecto = asistente.servicio.proyecto
-    ui.label(
-        "Cuadros donde se montan los módulos y su distancia aproximada al cuadro principal. "        
-    ).classes("text-grey-7")
+    ui.label("Cuadros donde se montan los módulos y su distancia aproximada al cuadro principal. ").classes(
+        "text-grey-7"
+    )
 
     # Línea para añadir: siempre arriba, para no tener que bajar al final de la lista
     with ui.row().classes("items-center gap-2 no-wrap"):
         campo_nombre = ui.input("Nuevo cuadro secundario").classes("w-56")
-        campo_distancia = ui.number("Distancia", min=0,  suffix="m").classes("w-28")
+        campo_distancia = ui.number("Distancia", min=0, suffix="m").classes("w-28")
         if asistente.campo_con_foco == FOCO_NUEVA_UBICACION:
             campo_nombre.props("autofocus")
         campo_distancia.on(
@@ -67,11 +68,7 @@ def mostrar_fila_ubicacion(asistente, ubicacion):
     with ui.row().classes("items-center gap-2 no-wrap"):
         ui.label(ubicacion.id).classes("text-grey-7 w-10")
         campo_nombre = ui.input(value=ubicacion.nombre).classes("w-56").props("dense")
-        campo_distancia = (
-            ui.number(value=ubicacion.distancia_m, min=0, suffix="m")
-            .classes("w-28")
-            .props("dense")
-        )
+        campo_distancia = ui.number(value=ubicacion.distancia_m, min=0, suffix="m").classes("w-28").props("dense")
         al_terminar_de_editar(
             campo_nombre,
             lambda: modificar_ubicacion(asistente, ubicacion.id, campo_nombre.value, campo_distancia.value),

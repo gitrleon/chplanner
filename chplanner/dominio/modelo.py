@@ -1,4 +1,4 @@
-"""Modelo de datos de los requisitos de la vivienda (apartado 6.2.1 de la memoria).
+"""Modelo de datos de los requisitos de la vivienda.
 
 Este módulo solo describe los datos. No sabe nada de la interfaz ni de los
 ficheros: así se puede usar igual desde las pantallas, desde las pruebas o,
@@ -7,7 +7,7 @@ más adelante, desde el motor de reglas.
 Cada clase tiene dos métodos para pasar de objeto a diccionario y al revés.
 El diccionario tiene exactamente la forma del fichero JSON de requisitos.
 
-La estructura se diseñó completa desde el principio (apartado 4.3), aunque las
+La estructura se diseñó completa desde el principio, aunque las
 cargas y las ubicaciones secundarias no se introducen hasta los incrementos 2 a 4.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
@@ -116,6 +116,14 @@ class Estancia:
     nombre: str
     cargas: list[Carga] = field(default_factory=list)
 
+    def cargas_de_funcion(self, funcion):
+        """Cargas de la estancia que son de una función, en el orden en que se añadieron."""
+        resultado = []
+        for carga in self.cargas:
+            if carga.funcion == funcion:
+                resultado.append(carga)
+        return resultado
+
     def a_diccionario(self):
         cargas = []
         for carga in self.cargas:
@@ -174,6 +182,14 @@ class Proyecto:
         for estancia in self.estancias:
             cargas.extend(estancia.cargas)
         return cargas
+
+    def cargas_con_estancia(self):
+        """Lista de pares (carga, estancia), en el orden en que se introdujeron."""
+        pares = []
+        for estancia in self.estancias:
+            for carga in estancia.cargas:
+                pares.append((carga, estancia))
+        return pares
 
     # --- Conversión a JSON ---------------------------------------------------
 

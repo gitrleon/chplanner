@@ -1,6 +1,5 @@
 """Paso 1 · Proyecto: crear, abrir, guardar y cerrar (CU-01, RF-01).
 
-Los comentarios A1 a A4 se refieren a los flujos alternativos de la Tabla A.1.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -80,13 +79,13 @@ def crear_proyecto(asistente, nombre, calibre):
 
 
 def abrir_proyecto(asistente, ruta):
-    """A1: abrir un proyecto guardado en lugar de crear uno nuevo."""
+    """Abrir un proyecto guardado en lugar de crear uno nuevo."""
     if not ruta or ruta.strip() == "":
         ui.notify("Elige un proyecto o escribe la ruta de un fichero.", type="warning")
         return
     try:
         asistente.servicio.abrir_proyecto(ruta.strip())
-    except ErrorValidacion as error:  # A2: el fichero no es válido
+    except ErrorValidacion as error:  # el fichero no es válido
         mostrar_errores(error)
         return
     avisar(f"Proyecto «{asistente.servicio.proyecto.nombre}» abierto.")
@@ -139,7 +138,7 @@ def modificar_datos(asistente, nombre, calibre):
 
 
 async def cerrar_proyecto(asistente):
-    if asistente.servicio.modificado:  # A4: hay cambios sin guardar
+    if asistente.servicio.modificado:  # hay cambios sin guardar
         if not await confirmar("Hay cambios sin guardar. ¿Cerrar el proyecto sin guardar?", "Cerrar sin guardar"):
             return
     asistente.servicio.cerrar_proyecto()

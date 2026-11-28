@@ -8,9 +8,9 @@ así que son fáciles de probar.
 Cada mensaje indica qué elemento falla, la causa y qué debe hacer el usuario
 (RNF-01).
 
-En el incremento 1 se validan el proyecto, las estancias y las ubicaciones de
-montaje. La validación de las cargas se añadirá en los incrementos 2 a 4, y los
-límites de los equipos los comprobará el motor de reglas.
+Aquí solo se comprueba que los datos estén completos y tengan sentido. Los
+límites de los equipos (canales, potencias por canal y por módulo, número de
+dispositivos...) los comprueba el motor de reglas (reglas RS, RC y RD).
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -20,7 +20,7 @@ from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 MAX_LONGITUD_NOMBRE_PROYECTO = 80
 MAX_LONGITUD_NOMBRE = 60
-#MAX_DISTANCIA_M = 1000
+# MAX_DISTANCIA_M = 1000
 
 
 def es_numero(valor):
@@ -99,10 +99,7 @@ def validar_ubicacion(nombre, distancia_m, proyecto, id_ubicacion=None):
     elif not es_numero(distancia_m):
         errores.append(f"Ubicación «{nombre}»: falta la distancia. Escribe la distancia aproximada en metros.")
     elif distancia_m <= 0:
-        errores.append(
-            f"Ubicación «{nombre}»: la distancia debe ser mayor que 0. "
-            "Corrige la distancia."
-        )
+        errores.append(f"Ubicación «{nombre}»: la distancia debe ser mayor que 0. Corrige la distancia.")
     return errores
 
 
@@ -148,7 +145,8 @@ def validar_proyecto(proyecto, catalogo):
     # Identificadores únicos
     ids_ubicaciones = [u.id for u in proyecto.ubicaciones]
     ids_estancias = [e.id for e in proyecto.estancias]
-    for identificador in _ids_repetidos(ids_ubicaciones + ids_estancias):
+    ids_cargas = [c.id for c in proyecto.todas_las_cargas()]
+    for identificador in _ids_repetidos(ids_ubicaciones + ids_estancias + ids_cargas):
         errores.append(f"El identificador «{identificador}» está repetido en el fichero.")
 
     for ubicacion in proyecto.ubicaciones:
@@ -157,6 +155,19 @@ def validar_proyecto(proyecto, catalogo):
     for estancia in proyecto.estancias:
         errores += validar_estancia(estancia.nombre, proyecto, estancia.id)
 
+    for carga in estancia.cargas:
+        errores += validar_carga(
+            carga.nombre,
+            carga.funcion,
+            carga.tipo,
+            carga.potencia_w,
+            carga.ubicacion,
+            estancia,
+            proyecto,
+            catalogo,
+            carga.id,
+        )
+
     # Un mismo problema puede aparecer dos veces (p. ej. dos estancias con el
     # mismo nombre generan el aviso en cada una). Se quitan los repetidos.
     errores_sin_repetir = []
@@ -164,3 +175,58 @@ def validar_proyecto(proyecto, catalogo):
         if error not in errores_sin_repetir:
             errores_sin_repetir.append(error)
     return errores_sin_repetir
+
+
+# --- Cargas (RF-03 a RF-05) -----------------------------------------------------
+
+
+def validar_carga(nombre, funcion, tipo, potencia_w, ubicacion, estancia, proyecto, catalogo, id_carga=None):
+    """Valida los datos de una carga antes de añadirla o modificarla.
+
+    Reglas:
+    - el nombre no puede estar vacío ni repetirse dentro de la misma estancia;
+    - la función y el tipo deben existir en el catálogo;
+    - la iluminación necesita una potencia mayor que 0 W;
+    - los motores no llevan potencia (su consumo no se tiene en cuenta, RD-06);
+    - la ubicación de montaje debe existir.
+
+    id_carga es None al añadir una carga nueva. Al modificar una que ya existe
+    se pasa su id para no compararla consigo misma.
+    """
+    texto_carga = f"Carga «{nombre}» ({estancia.nombre})"
+
+    errores = _validar_texto(nombre, f"Carga de {estancia.nombre}", MAX_LONGITUD_NOMBRE)
+    if not errores:
+        for otra in estancia.cargas:
+            if otra.id != id_carga and _mismo_nombre(otra.nombre, nombre):
+                errores.append(f"{texto_carga}: ya hay otra carga con ese nombre en la estancia. Usa otro nombre.")
+
+    if not catalogo.existe_funcion(funcion):
+        errores.append(f"{texto_carga}: la función «{funcion}» no existe en el catálogo.")
+        return errores  # sin una función válida no se pueden comprobar el tipo ni la potencia
+
+    if not catalogo.existe_tipo(funcion, tipo):
+        errores.append(
+            f"{texto_carga}: el tipo «{tipo}» no es válido para {catalogo.nombre_funcion(funcion)}. "
+            "Elige un tipo de la lista."
+        )
+
+    if catalogo.requiere_potencia(funcion):
+        if not es_numero(potencia_w):
+            errores.append(f"{texto_carga}: falta la potencia. Escribe la potencia total del circuito en vatios.")
+        elif potencia_w <= 0:
+            errores.append(f"{texto_carga}: la potencia debe ser mayor que 0 W. Corrige la potencia.")
+    elif potencia_w is not None:
+        errores.append(f"{texto_carga}: los motores no llevan potencia. Deja la potencia vacía.")
+
+    if proyecto.buscar_ubicacion(ubicacion) is None:
+        errores.append(f"{texto_carga}: la ubicación de montaje «{ubicacion}» no existe. Elige una de la lista.")
+
+    return errores
+
+
+def validar_cantidad(cantidad):
+    """Número de cargas iguales que se añaden de una vez: un entero mayor que 0, sin límite superior."""
+    if not isinstance(cantidad, int) or isinstance(cantidad, bool) or cantidad < 1:
+        return ["La cantidad debe ser un número entero mayor que 0. Corrige la cantidad."]
+    return []
