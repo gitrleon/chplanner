@@ -26,8 +26,12 @@ def test_guardar_y_abrir_da_el_mismo_proyecto(ruta_ejemplo, tmp_path):
     assert persistencia.abrir_proyecto(ruta) == proyecto
     assert "Salón" in ruta.read_text(encoding="utf-8")  # se conservan las tildes
     assert not (tmp_path / "copia.tmp").exists()  # no queda el fichero temporal
-    assert persistencia.listar_proyectos(tmp_path) == [ruta]
 
+def test_listar_solo_los_ficheros_de_los_proyectos(tmp_path):
+    for fichero in ["casa/casa.json", "casa/casa_configuracion.json", "suelto.json", "atico/atico.json"]:
+        (tmp_path / fichero).parent.mkdir(exist_ok=True)
+        (tmp_path / fichero).write_text("{}", encoding="utf-8")
+    assert persistencia.listar_proyectos(tmp_path) == [tmp_path / "atico/atico.json", tmp_path / "casa/casa.json"]
 
 @pytest.mark.parametrize(
     "nombre, contenido",

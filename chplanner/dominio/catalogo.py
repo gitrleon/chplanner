@@ -124,6 +124,14 @@ class Catalogo:
                 resultado.append(modulo)
         return resultado
 
+    def descripcion_equipo(self, modelo):
+        """Descripción de cualquier equipo del catálogo a partir de su modelo, para mostrarla junto a él."""
+        equipos = self.procesadores() + [self.bridge(), self.fuente()] + self.modulos()
+        for equipo in equipos:
+            if equipo["modelo"] == modelo:
+                return equipo["descripcion"]
+        raise KeyError(f"El modelo {modelo} no está en el catálogo")
+
     # --- Comprobación de referencias -----------------------------------------
     def comprobar_referencias(self):
         """Comprueba que las referencias entre las distintas secciones del catálogo son válidas.

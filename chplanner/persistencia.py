@@ -107,5 +107,14 @@ def abrir_proyecto(ruta):
 
 
 def listar_proyectos(carpeta):
-    """Lista de ficheros .json de una carpeta, ordenados por nombre."""
-    return sorted(Path(carpeta).glob("*.json"))
+    """Ficheros de los proyectos guardados en la carpeta de proyectos, ordenados por nombre.
+
+    Cada proyecto está en su propia carpeta, y su fichero se llama como ella:
+    casa_lopez/casa_lopez.json. Los demás ficheros de la carpeta (la
+    configuración exportada, los documentos) no se listan
+    """
+    proyectos = []
+    for ruta in sorted(Path(carpeta).glob("*/*.json")):
+        if ruta.stem == ruta.parent.name:
+            proyectos.append(ruta)
+    return proyectos

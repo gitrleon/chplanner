@@ -74,6 +74,13 @@ def test_existe_tipo(catalogo, funcion, tipo, esperado):
     assert catalogo.existe_tipo(funcion, tipo) is esperado
 
 
+def test_descripcion_de_cualquier_equipo(catalogo):
+    assert catalogo.descripcion_equipo("MC4-R") == "Procesador Crestron Home 4-Series de pared"
+    assert catalogo.descripcion_equipo("DIN-PWS60") == "Fuente de alimentación Cresnet para carril DIN"
+    with pytest.raises(KeyError):
+        catalogo.descripcion_equipo("XYZ-1")
+
+
 def test_modulos_para_una_funcion(catalogo):
     assert [m["modelo"] for m in catalogo.modulos_para("iluminacion_no_regulable")] == ["DIN-8SW8-I"]
     assert catalogo.modulos_para("toldo") == []

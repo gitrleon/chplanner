@@ -47,7 +47,7 @@ def test_guardar_cerrar_y_abrir(servicio_con_proyecto, tmp_path):
 
     assert servicio.nombre_fichero_propuesto() == "vivienda_prueba.json"
     ruta = servicio.guardar_proyecto(servicio.ruta_para("Reforma Pérez"))
-    assert ruta == tmp_path / "reforma_perez.json" and not servicio.modificado
+    assert ruta == tmp_path / "reforma_perez" / "reforma_perez.json" and not servicio.modificado
     assert servicio.proyectos_guardados() == [ruta]
 
     servicio.anadir_estancia("Cocina")
@@ -142,3 +142,12 @@ def test_cualquier_cambio_borra_la_configuracion_calculada(servicio_con_proyecto
     assert servicio.configuracion is configuracion and configuracion.procesador == "MC4-R"
     servicio.anadir_estancia("Cocina")
     assert servicio.configuracion is None
+
+
+def test_exportar_la_configuracion_junto_al_proyecto(servicio_con_proyecto, tmp_path):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.guardar_proyecto(tmp_path / "casa.json")
+    servicio.calcular_configuracion()
+    assert servicio.exportar_configuracion() == tmp_path / "casa_configuracion.json"
+    assert (tmp_path / "casa_configuracion.json").exists()

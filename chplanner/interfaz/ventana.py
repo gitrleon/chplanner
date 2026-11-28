@@ -14,7 +14,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner import VERSION
-from chplanner.interfaz import pagina_cargas, pagina_estancias, pagina_proyecto
+from chplanner.interfaz import pagina_cargas, pagina_estancias, pagina_proyecto, pagina_resultados
 from chplanner.interfaz.acciones_guardar import guardar_proyecto
 
 TITULO = "CHPlanner"
@@ -31,7 +31,6 @@ PASOS = [
 
 # Pasos que todavía no están hechos y en qué incremento se harán.
 PASOS_PENDIENTES = {
-    4: "El cálculo de la configuración se añadirá en los incrementos 2 a 4.",
     5: "La generación de documentos PDF se añadirá en los incrementos 5 y 6.",
 }
 
@@ -146,6 +145,8 @@ def mostrar_contenido(asistente):
             pagina_estancias.mostrar(asistente)
         elif asistente.paso_actual == 3:
             pagina_cargas.mostrar(asistente)
+        elif asistente.paso_actual == 4:
+            pagina_resultados.mostrar(asistente)
         else:
             ui.label(PASOS_PENDIENTES[asistente.paso_actual])
 

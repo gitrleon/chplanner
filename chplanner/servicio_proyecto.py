@@ -125,8 +125,13 @@ class ServicioProyecto:
         return persistencia.nombre_fichero(self.proyecto.nombre)
 
     def ruta_para(self, nombre_fichero):
-        """Ruta dentro de la carpeta de proyectos para el nombre que escribe el usuario."""
-        return self.carpeta_proyectos / persistencia.nombre_fichero(nombre_fichero)
+        """Ruta del fichero de un proyecto a partir del nombre que escribe el usuario.
+
+        Cada proyecto tiene su propia carpeta dentro de la carpeta de proyectos,
+        donde se guardan también su configuración y sus documentos"""
+        fichero = persistencia.nombre_fichero(nombre_fichero)
+        carpeta = self.carpeta_proyectos / Path(fichero).stem
+        return carpeta / fichero
 
     def guardar_proyecto(self, ruta=None):
         """Guarda el proyecto en la ruta indicada o, si no se indica, en la del fichero abierto.
@@ -333,3 +338,15 @@ class ServicioProyecto:
         _comprobar(errores)
         self.configuracion = calculo_configuracion.calcular(self.proyecto, self.catalogo)
         return self.configuracion
+
+    def ruta_configuracion(self):
+        """Fichero donde se exporta la configuración: junto al proyecto, con el sufijo _configuracion."""
+        if self.ruta is not None:
+            base = self.ruta
+        else:
+            base = self.ruta_para(self.proyecto.nombre)
+        return base.with_name(base.stem + "_configuracion.json")
+
+    def exportar_configuracion(self):
+        """Guarda la configuración calculada en JSON, la entrada de los generadores de documentos."""
+        return persistencia.guardar_configuracion(self.configuracion, self.ruta_configuracion())
