@@ -178,7 +178,7 @@ def test_cada_subred_consume_como_maximo_54_w_y_cada_bridge_tiene_dos_subredes(c
 def test_la_longitud_maxima_depende_del_consumo_de_toda_la_subred(catalogo, distancia, subred):
     """RC-05 y RC-06: con 9 módulos en el cuadro principal, la subred 1 llegaría a 54 W y su máximo sería 37,6 m.
 
-    Un módulo en un cuadro a 35 m cabe en ella; a 50 m tiene que ir a la subred 2, donde está solo (máximo 376 m).
+    Un módulo en un cuadro a 35 m cabe en ella a 50 m tiene que ir a la subred 2 donde está solo (máximo 376 m).
     """
     lista = modulos(9) + modulos(1, ubicacion="U01", primer_numero=10)
     _, _, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(distancia), catalogo)
@@ -269,7 +269,7 @@ def test_una_fuente_alimenta_las_dos_subredes_solo_si_cumple_consumo_y_longitud(
     ],
 )
 def test_aviso_cuando_una_subred_pasa_del_80_por_ciento_de_su_longitud(catalogo, distancia, avisa):
-    """RC-05 y A4 de CU-06: 10 relés (54 W) tienen un máximo de 37,6 m; el 80 % son 30,1 m."""
+    """RC-05 de CU-06: 10 relés (54 W) tienen un máximo de 37,6 m; el 80 % son 30,1 m."""
     lista = modulos(9) + modulos(1, ubicacion="U01", primer_numero=10)
     _, _, incidencias = distribuir_modulos(lista, proyecto_con_cuadros(distancia), catalogo)
     assert [i.regla for i in incidencias] == (["RC-05"] if avisa else [])

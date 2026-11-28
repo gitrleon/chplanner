@@ -29,7 +29,7 @@ async def guardar_proyecto_como(asistente):
     """Pide el nombre del fichero y guarda el proyecto con ese nombre.
 
     Si ya existe otro fichero con el mismo nombre, pregunta antes de
-    sustituirlo (flujo alternativo A3). Si el usuario cancela, no se guarda.
+    sustituirlo. Si el usuario cancela, no se guarda.
     """
     servicio = asistente.servicio
     nombre = await pedir_texto(
@@ -38,7 +38,7 @@ async def guardar_proyecto_como(asistente):
     if not nombre or nombre.strip() == "":
         return  # el usuario ha cancelado
     ruta = servicio.ruta_para(nombre)
-    if ruta.exists() and ruta != servicio.ruta:  # A3: el fichero ya existe
+    if ruta.exists() and ruta != servicio.ruta:  # el fichero ya existe
         if not await confirmar(f"Ya existe el fichero {ruta.name}. ¿Quieres sustituirlo?", "Sustituir"):
             return
     escribir_fichero(asistente, ruta)

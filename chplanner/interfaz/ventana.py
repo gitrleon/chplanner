@@ -3,8 +3,8 @@
 La pantalla se divide en tres zonas que se pueden redibujar por separado
 (funciones marcadas con @ui.refreshable):
 
-- cabecera: nombre del proyecto y si hay cambios sin guardar;
-- menú lateral: los cinco pasos del asistente (Tabla 11 de la memoria);
+- cabecera: nombre del proyecto y si hay cambios sin guardar.
+- menú lateral: los cinco pasos del asistente.
 - contenido: la pantalla del paso seleccionado.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en

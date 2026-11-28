@@ -99,7 +99,7 @@ def _asignar_grupo(grupo, ubicacion, funcion, catalogo, modulos, incidencias):
             )
         )
         return
-    modelo = modelos[0]  # un único modelo por función
+    modelo = modelos[0]  # el catálogo tiene un único modelo de módulo para cada función
 
     modulos_del_grupo = []
     for carga, estancia in grupo:

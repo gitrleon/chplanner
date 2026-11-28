@@ -39,7 +39,7 @@ Algoritmo de distribución (voraz de primer ajuste como el de los módulos):
    su consumo total cabe en ella y con ese consumo total la longitud máxima
    sigue cubriendo el cuadro más lejano de las dos subredes. Si no, se pone
    una fuente en cada subred que ya cumple sus límites gracias al reparto.
-4. Avisos (flujo alternativo A4 de CU-06): si el cuadro más lejano de una
+4. Avisos: si el cuadro más lejano de una
    subred está a más del 80 % de su longitud máxima, se avisa para que se
    compruebe la distancia real del cable.
 
@@ -310,7 +310,7 @@ class _Distribucion:
         return fuente
 
     def avisos_de_longitud(self):
-        """Avisa de las subredes cuyo cuadro más lejano pasa del 80 % de su longitud máxima (A4 de CU-06)."""
+        """Avisa de las subredes cuyo cuadro más lejano pasa del 80 % de su longitud máxima (RC-05)."""
         umbral = self.parametros["umbral_aviso_longitud"]
         avisos = []
         for bridge in self.bridges:

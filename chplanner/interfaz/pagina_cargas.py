@@ -28,7 +28,6 @@ from chplanner.interfaz.componentes import formatear_numero, leer_numero, mostra
 from chplanner.servicio_proyecto import ErrorValidacion
 
 # Incremento en el que se habilita cada función.
-# Solo se usa para explicar al usuario por qué una pestaña aún no está disponible.
 INCREMENTO_FUNCION = {"iluminacion_no_regulable": 2, "iluminacion_regulable": 3, "motor": 4}
 
 FOCO_NUEVA_CARGA = "nueva_carga"

@@ -105,10 +105,10 @@ class ServicioProyecto:
         self._marcar_modificado()
 
     def abrir_proyecto(self, ruta):
-        """Abre un fichero JSON (flujo alternativo A1).
+        """Abre un fichero JSON de proyecto.
 
         Si el fichero no es válido, no se abre y se informa de todos los
-        errores encontrados (flujo alternativo A2).
+        errores encontrados.
         """
         try:
             proyecto = persistencia.abrir_proyecto(ruta)
@@ -136,8 +136,8 @@ class ServicioProyecto:
     def guardar_proyecto(self, ruta=None):
         """Guarda el proyecto en la ruta indicada o, si no se indica, en la del fichero abierto.
 
-        Comprobar si el fichero ya existe y pedir confirmación (flujo
-        alternativo A3) le corresponde a la interfaz, antes de llamar aquí.
+        Comprobar si el fichero ya existe y pedir confirmación antes de
+        sustituirlo le corresponde a la interfaz, antes de llamar aquí.
         """
         if ruta is None:
             ruta = self.ruta
@@ -153,7 +153,7 @@ class ServicioProyecto:
         return self.ruta
 
     def cerrar_proyecto(self):
-        """Cierra el proyecto. Pedir confirmación si hay cambios (A4) le corresponde a la interfaz."""
+        """Cierra el proyecto. Pedir confirmación si hay cambios sin guardar le corresponde a la interfaz."""
         self.proyecto = None
         self.ruta = None
         self.modificado = False

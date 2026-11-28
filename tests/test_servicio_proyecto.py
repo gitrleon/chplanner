@@ -129,7 +129,7 @@ def test_ubicacion_no_valida_no_cambia_nada(servicio_con_proyecto):
 
 
 def test_no_se_calcula_un_proyecto_sin_cargas(servicio_con_proyecto):
-    """Flujo alternativo A1: faltan datos, así que no se ejecuta el motor."""
+    """Faltan datos, así que no se ejecuta el motor."""
     with pytest.raises(ErrorValidacion, match="no tiene cargas"):
         servicio_con_proyecto.calcular_configuracion()
     assert servicio_con_proyecto.configuracion is None
