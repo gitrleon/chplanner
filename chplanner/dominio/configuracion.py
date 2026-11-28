@@ -222,6 +222,13 @@ class Configuracion:
         """Válida si no hay ningún error. Los avisos no la invalidan: solo piden revisar algo."""
         return len(self.errores()) == 0
 
+    def numero_cargas_asignadas(self):
+        """Cargas que han sido asignadas a un canal en algún módulo."""
+        total = 0
+        for modulo in self.modulos:
+            total += len(modulo.canales)
+        return total
+
     def cantidades(self):
         """Unidades de cada modelo de equipo: {"MC4-R": 1, "DIN-CENCN-2-POE": 1, "DIN-8SW8-I": 3, ...}."""
         cantidades = {}

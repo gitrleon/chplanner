@@ -306,3 +306,5 @@ def test_un_error_no_detiene_el_calculo(catalogo):
     assert len(configuracion.modulos) == 1 and configuracion.procesador == "MC4-R"
     assert [i.regla for i in configuracion.errores()] == ["RD-04"]
     assert not configuracion.es_valida()
+    assert configuracion.numero_cargas_asignadas() == 2
+    assert configuracion.recursos_requeridos["cargas_iluminacion"] == 3
