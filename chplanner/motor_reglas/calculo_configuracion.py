@@ -33,6 +33,7 @@ def calcular(proyecto, catalogo):
     return Configuracion(
         proyecto=proyecto.nombre,
         calibre_cable=proyecto.calibre_cable,
+        ubicaciones=proyecto.ubicaciones,
         modulos=modulos,
         bridges=bridges,
         fuentes=fuentes,

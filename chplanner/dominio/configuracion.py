@@ -19,6 +19,8 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 from dataclasses import asdict, dataclass, field
 
+from chplanner.dominio.modelo import Ubicacion
+
 NIVEL_ERROR = "error"  # impide obtener una configuración válida
 NIVEL_AVISO = "aviso"  # la configuración es válida, pero conviene revisarlo
 
@@ -198,6 +200,7 @@ class Configuracion:
 
     proyecto: str
     calibre_cable: str
+    ubicaciones: list[Ubicacion] = field(default_factory=list)
     modulos: list[ModuloAsignado] = field(default_factory=list)
     bridges: list[BridgeAsignado] = field(default_factory=list)
     fuentes: list[FuenteAsignada] = field(default_factory=list)
@@ -246,6 +249,7 @@ class Configuracion:
             "proyecto": self.proyecto,
             "calibre_cable": self.calibre_cable,
             "valida": self.es_valida(),
+            "ubicaciones": [asdict(ubicacion) for ubicacion in self.ubicaciones],
             "procesador": {
                 "modelo": self.procesador,
                 "recursos_requeridos": self.recursos_requeridos,
