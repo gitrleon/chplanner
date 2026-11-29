@@ -62,3 +62,4 @@ def test_guardar_la_configuracion_calculada(servicio_con_proyecto, tmp_path):
     assert datos["cantidades"] == {"MC4-R": 1, "DIN-CENCN-2-POE": 1, "DIN-PWS60": 1, "DIN-8SW8-I": 2}
     assert datos["bridges"][0]["subredes"][0]["modulos"] == ["M01", "M02"]
     assert datos["modulos"][1]["canales"][0]["nombre_carga"] == "Luz on/off 9"
+    assert datos["modulos"][0]["nombre_ubicacion"] == "Cuadro principal de domótica"

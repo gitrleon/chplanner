@@ -52,6 +52,7 @@ class ModuloAsignado:
     modelo: str
     funcion: str
     ubicacion: str
+    nombre_ubicacion: str
     numero_canales: int
     consumo_cresnet_w: float
     canales: list[CanalAsignado] = field(default_factory=list)

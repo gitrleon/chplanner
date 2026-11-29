@@ -99,7 +99,7 @@ def test_limites_del_modulo_regulable(catalogo):
 
 # --- Red Cresnet (RC) ---------------------------------------------------------------
 
-# ------- Funciones auxiliares para pruebas reparo modulos y subredes  -----------
+# ------- Funciones auxiliares para pruebas reparto modulos y subredes  -----------
 
 
 def proyecto_con_cuadros(*distancias):
@@ -115,7 +115,7 @@ def modulos(cantidad, ubicacion="U00", regulables=False, primer_numero=1):
     modelo, consumo = ("DIN-1DIMU4", 0.6) if regulables else ("DIN-8SW8-I", 5.4)
     resultado = []
     for numero in range(primer_numero, primer_numero + cantidad):
-        resultado.append(ModuloAsignado(f"M{numero:02d}", modelo, "", ubicacion, 4, consumo))
+        resultado.append(ModuloAsignado(f"M{numero:02d}", modelo, "", ubicacion, "", 4, consumo))
     return resultado
 
 
@@ -326,6 +326,7 @@ def test_calculo_completo_de_una_vivienda(catalogo):
         ("M02", "U00", 4, "B01", 1),
         ("M03", "U01", 1, "B01", 1),
     ]
+    assert configuracion.modulos[2].nombre_ubicacion == "Cuadro garaje"
     assert len(configuracion.bridges) == 1 and len(configuracion.fuentes) == 1
     assert configuracion.procesador == "MC4-R"
     assert configuracion.recursos_requeridos["cargas_iluminacion"] == 13
