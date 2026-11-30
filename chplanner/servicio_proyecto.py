@@ -16,6 +16,8 @@ Incremento 2: CU-03 a CU-05 Introducir cargas. Las operaciones sirven para las
 tres funciones, pero solo se pueden añadir las de FUNCIONES_HABILITADAS.
 
 CU-06 Calcular configuración: valida el proyecto y ejecuta el motor de reglas.
+Incremento 5: CU-08 Generar listado de materiales.
+
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -25,6 +27,7 @@ from pathlib import Path
 
 from chplanner import persistencia
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
+from chplanner.generador_documentos import listado_materiales
 from chplanner.motor_reglas import calculo_configuracion
 from chplanner.validacion import datos_entrada
 
@@ -339,14 +342,42 @@ class ServicioProyecto:
         self.configuracion = calculo_configuracion.calcular(self.proyecto, self.catalogo)
         return self.configuracion
 
+    def _ruta_proyecto(self):
+        """Fichero del proyecto o, si aún no se ha guardado, el que tendría con su nombre."""
+        if self.ruta is not None:
+            return self.ruta
+        return self.ruta_para(self.proyecto.nombre)
+
     def ruta_configuracion(self):
         """Fichero donde se exporta la configuración: junto al proyecto, con el sufijo _configuracion."""
-        if self.ruta is not None:
-            base = self.ruta
-        else:
-            base = self.ruta_para(self.proyecto.nombre)
-        return base.with_name(base.stem + "_configuracion.json")
+        ruta_proyecto = self._ruta_proyecto()
+        return ruta_proyecto.with_name(ruta_proyecto.stem + "_configuracion.json")
 
     def exportar_configuracion(self):
         """Guarda la configuración calculada en JSON, la entrada de los generadores de documentos."""
         return persistencia.guardar_configuracion(self.configuracion, self.ruta_configuracion())
+
+    # =========================================================================
+    # CU-08 Generar listado de materiales (RF-13)
+    # =========================================================================
+
+    def ruta_listado(self):
+        """PDF del listado, en la carpeta documentacion del proyecto: documentacion/casa_listado_materiales.pdf."""
+        ruta_proyecto = self._ruta_proyecto()
+        return ruta_proyecto.parent / "documentacion" / (ruta_proyecto.stem + "_listado_materiales.pdf")
+
+    def generar_listado(self):
+        """Exporta la configuración calculada y genera con ella el PDF del listado; devuelve la ruta del PDF.
+
+        Si la configuración no es válida o el PDF no se puede escribir (por
+        ejemplo, porque está abierto), lanza ErrorValidacion.
+        """
+        ruta_configuracion = self.exportar_configuracion()
+        ruta_listado = self.ruta_listado()
+        try:
+            return listado_materiales.generar_listado(ruta_configuracion, self.ruta_listado(), self.catalogo)
+        except listado_materiales.ErrorDocumento as error:
+            raise ErrorValidacion([str(error)]) from error
+        except OSError as error:
+            mensaje = f"No se puede escribir {ruta_listado.name}: ciérralo si está abierto en otro programa."
+            raise ErrorValidacion([mensaje]) from error

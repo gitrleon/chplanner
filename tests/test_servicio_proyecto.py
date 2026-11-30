@@ -151,3 +151,37 @@ def test_exportar_la_configuracion_junto_al_proyecto(servicio_con_proyecto, tmp_
     servicio.calcular_configuracion()
     assert servicio.exportar_configuracion() == tmp_path / "casa_configuracion.json"
     assert (tmp_path / "casa_configuracion.json").exists()
+
+
+def test_generar_el_listado_en_la_carpeta_documentacion(servicio_con_proyecto, tmp_path):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.guardar_proyecto(tmp_path / "casa" / "casa.json")
+    servicio.calcular_configuracion()
+    ruta = servicio.generar_listado()
+    assert ruta == tmp_path / "casa" / "documentacion" / "casa_listado_materiales.pdf"
+    assert ruta.exists()
+
+
+def test_no_se_genera_el_listado_si_la_configuracion_no_es_valida(servicio_con_proyecto):
+    """Dos luces de 2400 W no caben en un canal (RD-04): el usuario ve el motivo y no se genera el PDF."""
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 2, "iluminacion_no_regulable", "incandescente", 2400, "U00")
+    servicio.calcular_configuracion()
+    with pytest.raises(ErrorValidacion, match="no es válida"):
+        servicio.generar_listado()
+    assert not servicio.ruta_listado().exists()
+
+
+def test_no_se_puede_escribir_el_pdf_del_listado(servicio_con_proyecto, tmp_path):
+    """Si el PDF no se puede escribir (en Windows, porque está abierto en el visor), el usuario ve un mensaje claro.
+
+    Para provocar el error en cualquier sistema, se crea una carpeta con el nombre del PDF.
+    """
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.guardar_proyecto(tmp_path / "casa" / "casa.json")
+    servicio.calcular_configuracion()
+    servicio.ruta_listado().mkdir(parents=True)
+    with pytest.raises(ErrorValidacion, match="ciérralo"):
+        servicio.generar_listado()

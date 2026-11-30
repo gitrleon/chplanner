@@ -23,6 +23,13 @@ def test_configuracion_valida(servicio_con_proyecto, tmp_path, capsys):
     assert salida.exists()
 
 
+def test_generar_el_listado(servicio_con_proyecto, tmp_path, capsys):
+    proyecto = fichero_proyecto(servicio_con_proyecto, tmp_path, 60)
+    assert linea_de_ordenes.main([str(proyecto), "--listado"]) == linea_de_ordenes.VALIDA
+    assert "Listado de materiales generado" in capsys.readouterr().out
+    assert (tmp_path / "documentacion" / "proyecto_listado_materiales.pdf").exists()
+
+
 def test_configuracion_no_valida(servicio_con_proyecto, tmp_path, capsys):
     proyecto = fichero_proyecto(servicio_con_proyecto, tmp_path, 2400)
     assert linea_de_ordenes.main([str(proyecto)]) == linea_de_ordenes.NO_VALIDA

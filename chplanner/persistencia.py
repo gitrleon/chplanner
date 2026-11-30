@@ -106,6 +106,17 @@ def abrir_proyecto(ruta):
     return Proyecto.desde_diccionario(datos)
 
 
+def abrir_configuracion(ruta):
+    """Lee la configuración exportada (el JSON que genera guardar_configuracion) y devuelve el diccionario."""
+    ruta = Path(ruta)
+    if not ruta.is_file():
+        raise ErrorFichero([f"No se encuentra el fichero {ruta}."])
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ErrorFichero([f"El fichero {ruta.name} no es un JSON válido ({error})."]) from error
+
+
 def listar_proyectos(carpeta):
     """Ficheros de los proyectos guardados en la carpeta de proyectos, ordenados por nombre.
 
