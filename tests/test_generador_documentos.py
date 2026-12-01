@@ -36,7 +36,7 @@ def test_resumen_del_listado(configuracion, catalogo):
     assert filas[0][1] == "Procesador Crestron Home 4-Series de pared"
 
 
-def test_desglose_del_listado_por_cuadro(configuracion, catalogo):
+def test_detalle_del_listado_por_cuadro(configuracion, catalogo):
     """El procesador, el bridge y la fuente van en el cuadro principal; cada módulo, en su cuadro."""
     detalle = listado_materiales.detalle_por_cuadro(configuracion, catalogo)
     assert [(ubicacion["nombre"], [(m, u) for m, _, u in filas]) for ubicacion, filas in detalle] == [

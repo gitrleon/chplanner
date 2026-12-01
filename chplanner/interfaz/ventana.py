@@ -14,7 +14,13 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner import VERSION
-from chplanner.interfaz import pagina_cargas, pagina_estancias, pagina_proyecto, pagina_resultados
+from chplanner.interfaz import (
+    pagina_cargas,
+    pagina_documentacion,
+    pagina_estancias,
+    pagina_proyecto,
+    pagina_resultados,
+)
 from chplanner.interfaz.acciones_guardar import guardar_proyecto
 
 TITULO = "CHPlanner"
@@ -28,11 +34,6 @@ PASOS = [
     (4, "Resultados", "calculate"),
     (5, "Documentación", "description"),
 ]
-
-# Pasos que todavía no están hechos y en qué incremento se harán.
-PASOS_PENDIENTES = {
-    5: "La generación de documentos PDF se añadirá en los incrementos 5 y 6.",
-}
 
 # Incremento de la versión actual, para mostrarlo en el menú.
 INCREMENTO = 2
@@ -71,7 +72,7 @@ class Asistente:
         """El paso 1 siempre está disponible; los demás necesitan un proyecto abierto."""
         if numero == 1:
             return True
-        return self.servicio.hay_proyecto() and numero not in PASOS_PENDIENTES
+        return self.servicio.hay_proyecto()
 
     def actualizar(self):
         """Vuelve a dibujar toda la ventana con los datos actuales."""
@@ -148,7 +149,7 @@ def mostrar_contenido(asistente):
         elif asistente.paso_actual == 4:
             pagina_resultados.mostrar(asistente)
         else:
-            ui.label(PASOS_PENDIENTES[asistente.paso_actual])
+            pagina_documentacion.mostrar(asistente)
 
 
 def registrar_paginas(servicio):
@@ -162,6 +163,8 @@ def registrar_paginas(servicio):
     @ui.page("/")
     def pagina_principal():
         ui.colors(primary="#1f4e79")
+        # Los botones desactivados, en gris y más tenues, para que se note sin pasar el ratón por encima
+        ui.add_css(".q-btn.disabled { opacity: 0.4 !important; filter: grayscale(100%); }")
         with ui.header().classes("items-center gap-3"):
             mostrar_cabecera(asistente)
         with ui.left_drawer(value=True).classes("bg-grey-1 gap-1").props("width=220 bordered"):
