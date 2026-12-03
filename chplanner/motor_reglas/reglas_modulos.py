@@ -127,6 +127,7 @@ def _asignar_grupo(grupo, ubicacion, funcion, catalogo, modulos, incidencias):
                 modelo=modelo["modelo"],
                 funcion=funcion,
                 ubicacion=ubicacion.id,
+                nombre_ubicacion=ubicacion.nombre,
                 numero_canales=modelo["canales"],
                 consumo_cresnet_w=modelo["consumo_cresnet_w"],
             )

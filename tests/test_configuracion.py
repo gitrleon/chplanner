@@ -21,6 +21,7 @@ def test_potencia_y_canales_libres_de_un_modulo():
         modelo="DIN-8SW8-I",
         funcion="iluminacion_no_regulable",
         ubicacion="U00",
+        nombre_ubicacion="Cuadro principal de domótica",
         numero_canales=8,
         consumo_cresnet_w=5.4,
     )

@@ -1,0 +1,249 @@
+{
+  "proyecto": "14 Cuadro lejano con bridge remoto",
+  "calibre_cable": "18AWG",
+  "valida": true,
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    },
+    {
+      "id": "U01",
+      "nombre": "Cuadro casa de invitados",
+      "distancia_m": 400
+    }
+  ],
+  "procesador": {
+    "modelo": "MC4-R",
+    "recursos_requeridos": {
+      "estancias": 1,
+      "cargas_iluminacion": 12,
+      "persianas_cortinas": 0,
+      "bridges": 2
+    },
+    "limites": {
+      "estancias": 100,
+      "cargas_iluminacion": 200,
+      "persianas_cortinas": 50,
+      "bridges": 14
+    }
+  },
+  "modulos": [
+    {
+      "id": "M01",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C001",
+          "nombre_carga": "Luz on/off 1",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C002",
+          "nombre_carga": "Luz on/off 2",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C003",
+          "nombre_carga": "Luz on/off 3",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C004",
+          "nombre_carga": "Luz on/off 4",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C005",
+          "nombre_carga": "Luz on/off 5",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C006",
+          "nombre_carga": "Luz on/off 6",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C007",
+          "nombre_carga": "Luz on/off 7",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C008",
+          "nombre_carga": "Luz on/off 8",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M02",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U01",
+      "nombre_ubicacion": "Cuadro casa de invitados",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C009",
+          "nombre_carga": "Luz on/off 9",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C010",
+          "nombre_carga": "Luz on/off 10",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C011",
+          "nombre_carga": "Luz on/off 11",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C012",
+          "nombre_carga": "Luz on/off 12",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B01",
+      "modelo": "DIN-CENCN-2-POE",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "subredes": [
+        {
+          "numero": 1,
+          "cuadros": [
+            {
+              "ubicacion": "U00",
+              "nombre_ubicacion": "Cuadro principal de domótica",
+              "distancia_m": 0,
+              "consumo_w": 5.4,
+              "modulos": [
+                "M01"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 376.3,
+          "fuente": "F01",
+          "modulos": [
+            "M01"
+          ],
+          "consumo_w": 5.4,
+          "distancia_maxima_m": 0,
+          "longitud_agregada_m": 0
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "modelo": "DIN-CENCN-2-POE",
+      "ubicacion": "U01",
+      "nombre_ubicacion": "Cuadro casa de invitados",
+      "subredes": [
+        {
+          "numero": 1,
+          "cuadros": [
+            {
+              "ubicacion": "U01",
+              "nombre_ubicacion": "Cuadro casa de invitados",
+              "distancia_m": 0,
+              "consumo_w": 5.4,
+              "modulos": [
+                "M02"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 376.3,
+          "fuente": "F02",
+          "modulos": [
+            "M02"
+          ],
+          "consumo_w": 5.4,
+          "distancia_maxima_m": 0,
+          "longitud_agregada_m": 0
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "F01",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B01",
+      "ubicacion": "U00",
+      "subredes": [
+        1
+      ],
+      "consumo_w": 5.4
+    },
+    {
+      "id": "F02",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B02",
+      "ubicacion": "U01",
+      "subredes": [
+        1
+      ],
+      "consumo_w": 5.4
+    }
+  ],
+  "cantidades": {
+    "MC4-R": 1,
+    "DIN-CENCN-2-POE": 2,
+    "DIN-PWS60": 2,
+    "DIN-8SW8-I": 2
+  },
+  "incidencias": []
+}

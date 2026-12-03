@@ -6,6 +6,7 @@ proyecto, lo valida y lo calcula con las mismas operaciones.
 Uso:
     python -m chplanner proyecto.json                -> muestra el resumen
     python -m chplanner proyecto.json -o salida.json -> además guarda la configuración
+    python -m chplanner proyecto.json --listado      -> además genera el listado de materiales en PDF
 
 Devuelve el código 0 si la configuración es válida, 1 si no lo es y 2 si el
 proyecto o el catálogo no se pueden usar.
@@ -42,6 +43,8 @@ def main(argumentos=None):
     if opciones.salida:
         ruta = persistencia.guardar_configuracion(configuracion, opciones.salida)
         print(f"Configuración guardada en {ruta}")
+    if opciones.listado:  # ← nuevo
+        generar_listado(servicio)  # ← nuevo
     if configuracion.es_valida():
         return VALIDA
     return NO_VALIDA
@@ -53,8 +56,19 @@ def leer_argumentos(argumentos):
     )
     parser.add_argument("proyecto", help="fichero JSON del proyecto")
     parser.add_argument("-o", "--salida", help="fichero JSON donde guardar la configuración calculada")
+    parser.add_argument("--listado", action="store_true", help="genera el listado de materiales en PDF")
     parser.add_argument("--catalogo", help="catálogo alternativo (por defecto, datos/catalogo.json)")
     return parser.parse_args(argumentos)
+
+
+def generar_listado(servicio):
+    """Genera el PDF del listado en la carpeta documentacion del proyecto o explica por qué no se puede."""
+    try:
+        ruta = servicio.generar_listado()
+    except ErrorValidacion as error:
+        print("\n".join(error.errores), file=sys.stderr)
+        return
+    print(f"Listado de materiales generado en {ruta}")
 
 
 def mostrar_resumen(configuracion):
