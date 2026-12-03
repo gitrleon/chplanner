@@ -2,13 +2,17 @@
 
 Proyectos para comprobar a mano, en la pantalla de resultados (paso 4) o con
 `python -m chplanner <fichero>`, que el motor de reglas respeta todos los
-límites y que informa de los errores. Complementan las pruebas automáticas de
-`tests/`.
+límites y que informa de los errores, y que el listado de materiales (paso 5
+o `--listado`) coincide con la configuración calculada. Complementan las
+pruebas automáticas de `tests/`.
 
 Cada proyecto está en su propia carpeta, como los guarda la aplicación. Para
 abrirlos desde la aplicación, copia las carpetas a `CHPlanner/proyectos` o
 escribe la ruta completa del fichero en el paso 1.
 
+Salvo que se indique otra cosa, todos usan cable 18AWG y luces LED de 20 W en
+el cuadro principal. Cada módulo DIN-8SW8-I tiene 8 canales y consume 5,4 W en
+la red Cresnet.
 
 ## Referencia (configuraciones válidas)
 
@@ -59,6 +63,30 @@ escribe la ruta completa del fichero en el paso 1.
 
 | Código | Significado | Casos |
 |---|---|---|
-| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17 |
+| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17, 21 |
 | 1 | Configuración no válida | 07, 08, 09, 18, 19 |
 | 2 | No se puede calcular | 20 |
+
+## Listado de materiales (incremento 5)
+
+Con `python -m chplanner <fichero> --listado`, o con el botón «Generar listado»
+del paso 5, se genera el PDF en la carpeta `documentacion` del proyecto. En
+cada PDF se comprueba que:
+
+- las unidades del resumen coinciden con la tabla «Equipos» del paso 4;
+- en el detalle por cuadro, cada equipo está en su cuadro y la suma de todos
+  los cuadros da las unidades del resumen;
+- el procesador, los bridges y las fuentes del cuadro principal salen en el
+  cuadro principal, y los bridges remotos en su cuadro (caso 14).
+
+| Caso | Resultado esperado |
+|---|---|
+| 01–06, 10–17 | Se genera el PDF, de una página |
+| 07, 08, 09, 18, 19 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el listado.» · código de salida 1 |
+| 20 | No se calcula, así que tampoco se genera el listado · código de salida 2 |
+| 15 | Detalle con 6 cuadros: el principal (procesador, bridge y fuente) y las 5 plantas con un módulo cada una |
+| 21_listado_caracteres_y_saltos | Nombres con `&`, `<` y `>` (proyecto, estancia y cuadros) y 13 cuadros: los nombres salen tal cual, sin errores, y el detalle pasa a una segunda página sin separar ningún cuadro de su tabla · 32 equipos |
+
+Si el PDF está abierto en el visor y se vuelve a generar, se avisa con «No se
+puede escribir …: ciérralo si está abierto en otro programa.» y la aplicación
+sigue funcionando.

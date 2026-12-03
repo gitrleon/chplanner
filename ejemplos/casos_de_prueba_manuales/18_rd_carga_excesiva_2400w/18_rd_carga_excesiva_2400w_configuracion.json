@@ -1,0 +1,124 @@
+{
+  "proyecto": "18 Carga que excede el canal (2400 W)",
+  "calibre_cable": "18AWG",
+  "valida": false,
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "procesador": {
+    "modelo": "MC4-R",
+    "recursos_requeridos": {
+      "estancias": 1,
+      "cargas_iluminacion": 4,
+      "persianas_cortinas": 0,
+      "bridges": 1
+    },
+    "limites": {
+      "estancias": 100,
+      "cargas_iluminacion": 200,
+      "persianas_cortinas": 50,
+      "bridges": 14
+    }
+  },
+  "modulos": [
+    {
+      "id": "M01",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C001",
+          "nombre_carga": "Luz on/off 1",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C002",
+          "nombre_carga": "Luz on/off 2",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C003",
+          "nombre_carga": "Luz on/off 3",
+          "estancia": "Salón",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B01",
+      "modelo": "DIN-CENCN-2-POE",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "subredes": [
+        {
+          "numero": 1,
+          "cuadros": [
+            {
+              "ubicacion": "U00",
+              "nombre_ubicacion": "Cuadro principal de domótica",
+              "distancia_m": 0,
+              "consumo_w": 5.4,
+              "modulos": [
+                "M01"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 376.3,
+          "fuente": "F01",
+          "modulos": [
+            "M01"
+          ],
+          "consumo_w": 5.4,
+          "distancia_maxima_m": 0,
+          "longitud_agregada_m": 0
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "F01",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B01",
+      "ubicacion": "U00",
+      "subredes": [
+        1
+      ],
+      "consumo_w": 5.4
+    }
+  ],
+  "cantidades": {
+    "MC4-R": 1,
+    "DIN-CENCN-2-POE": 1,
+    "DIN-PWS60": 1,
+    "DIN-8SW8-I": 1
+  },
+  "incidencias": [
+    {
+      "nivel": "error",
+      "regla": "RD-04",
+      "mensaje": "La carga «Luz on/off 4» (Salón) no se puede asignar: su potencia (2400 W) supera los 2300 W que admite cada canal del DIN-8SW8-I. Divide el circuito o revisa su potencia."
+    }
+  ]
+}

@@ -1,0 +1,1623 @@
+{
+  "proyecto": "21 Casa López & García <listado>",
+  "calibre_cable": "18AWG",
+  "valida": true,
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    },
+    {
+      "id": "U01",
+      "nombre": "Cuadro <nave 1> & almacén",
+      "distancia_m": 11
+    },
+    {
+      "id": "U02",
+      "nombre": "Cuadro <nave 2> & almacén",
+      "distancia_m": 12
+    },
+    {
+      "id": "U03",
+      "nombre": "Cuadro <nave 3> & almacén",
+      "distancia_m": 13
+    },
+    {
+      "id": "U04",
+      "nombre": "Cuadro <nave 4> & almacén",
+      "distancia_m": 14
+    },
+    {
+      "id": "U05",
+      "nombre": "Cuadro <nave 5> & almacén",
+      "distancia_m": 15
+    },
+    {
+      "id": "U06",
+      "nombre": "Cuadro <nave 6> & almacén",
+      "distancia_m": 16
+    },
+    {
+      "id": "U07",
+      "nombre": "Cuadro <nave 7> & almacén",
+      "distancia_m": 17
+    },
+    {
+      "id": "U08",
+      "nombre": "Cuadro <nave 8> & almacén",
+      "distancia_m": 18
+    },
+    {
+      "id": "U09",
+      "nombre": "Cuadro <nave 9> & almacén",
+      "distancia_m": 19
+    },
+    {
+      "id": "U10",
+      "nombre": "Cuadro <nave 10> & almacén",
+      "distancia_m": 20
+    },
+    {
+      "id": "U11",
+      "nombre": "Cuadro <nave 11> & almacén",
+      "distancia_m": 21
+    },
+    {
+      "id": "U12",
+      "nombre": "Cuadro <nave 12> & almacén",
+      "distancia_m": 22
+    }
+  ],
+  "procesador": {
+    "modelo": "MC4-R",
+    "recursos_requeridos": {
+      "estancias": 1,
+      "cargas_iluminacion": 118,
+      "persianas_cortinas": 0,
+      "bridges": 2
+    },
+    "limites": {
+      "estancias": 100,
+      "cargas_iluminacion": 200,
+      "persianas_cortinas": 50,
+      "bridges": 14
+    }
+  },
+  "modulos": [
+    {
+      "id": "M01",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C001",
+          "nombre_carga": "Luz on/off 1",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C002",
+          "nombre_carga": "Luz on/off 2",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C003",
+          "nombre_carga": "Luz on/off 3",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C004",
+          "nombre_carga": "Luz on/off 4",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C005",
+          "nombre_carga": "Luz on/off 5",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C006",
+          "nombre_carga": "Luz on/off 6",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C007",
+          "nombre_carga": "Luz on/off 7",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C008",
+          "nombre_carga": "Luz on/off 8",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M02",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C009",
+          "nombre_carga": "Luz on/off 9",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C010",
+          "nombre_carga": "Luz on/off 10",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M03",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U01",
+      "nombre_ubicacion": "Cuadro <nave 1> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C011",
+          "nombre_carga": "Luz on/off 11",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C012",
+          "nombre_carga": "Luz on/off 12",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C013",
+          "nombre_carga": "Luz on/off 13",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C014",
+          "nombre_carga": "Luz on/off 14",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C015",
+          "nombre_carga": "Luz on/off 15",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C016",
+          "nombre_carga": "Luz on/off 16",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C017",
+          "nombre_carga": "Luz on/off 17",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C018",
+          "nombre_carga": "Luz on/off 18",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M04",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U01",
+      "nombre_ubicacion": "Cuadro <nave 1> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C019",
+          "nombre_carga": "Luz on/off 19",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M05",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U02",
+      "nombre_ubicacion": "Cuadro <nave 2> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C020",
+          "nombre_carga": "Luz on/off 20",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C021",
+          "nombre_carga": "Luz on/off 21",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C022",
+          "nombre_carga": "Luz on/off 22",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C023",
+          "nombre_carga": "Luz on/off 23",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C024",
+          "nombre_carga": "Luz on/off 24",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C025",
+          "nombre_carga": "Luz on/off 25",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C026",
+          "nombre_carga": "Luz on/off 26",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C027",
+          "nombre_carga": "Luz on/off 27",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M06",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U02",
+      "nombre_ubicacion": "Cuadro <nave 2> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C028",
+          "nombre_carga": "Luz on/off 28",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M07",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U03",
+      "nombre_ubicacion": "Cuadro <nave 3> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C029",
+          "nombre_carga": "Luz on/off 29",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C030",
+          "nombre_carga": "Luz on/off 30",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C031",
+          "nombre_carga": "Luz on/off 31",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C032",
+          "nombre_carga": "Luz on/off 32",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C033",
+          "nombre_carga": "Luz on/off 33",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C034",
+          "nombre_carga": "Luz on/off 34",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C035",
+          "nombre_carga": "Luz on/off 35",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C036",
+          "nombre_carga": "Luz on/off 36",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M08",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U03",
+      "nombre_ubicacion": "Cuadro <nave 3> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C037",
+          "nombre_carga": "Luz on/off 37",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M09",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U04",
+      "nombre_ubicacion": "Cuadro <nave 4> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C038",
+          "nombre_carga": "Luz on/off 38",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C039",
+          "nombre_carga": "Luz on/off 39",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C040",
+          "nombre_carga": "Luz on/off 40",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C041",
+          "nombre_carga": "Luz on/off 41",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C042",
+          "nombre_carga": "Luz on/off 42",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C043",
+          "nombre_carga": "Luz on/off 43",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C044",
+          "nombre_carga": "Luz on/off 44",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C045",
+          "nombre_carga": "Luz on/off 45",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M10",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U04",
+      "nombre_ubicacion": "Cuadro <nave 4> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C046",
+          "nombre_carga": "Luz on/off 46",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 1
+    },
+    {
+      "id": "M11",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U05",
+      "nombre_ubicacion": "Cuadro <nave 5> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C047",
+          "nombre_carga": "Luz on/off 47",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C048",
+          "nombre_carga": "Luz on/off 48",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C049",
+          "nombre_carga": "Luz on/off 49",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C050",
+          "nombre_carga": "Luz on/off 50",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C051",
+          "nombre_carga": "Luz on/off 51",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C052",
+          "nombre_carga": "Luz on/off 52",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C053",
+          "nombre_carga": "Luz on/off 53",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C054",
+          "nombre_carga": "Luz on/off 54",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M12",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U05",
+      "nombre_ubicacion": "Cuadro <nave 5> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C055",
+          "nombre_carga": "Luz on/off 55",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M13",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U06",
+      "nombre_ubicacion": "Cuadro <nave 6> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C056",
+          "nombre_carga": "Luz on/off 56",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C057",
+          "nombre_carga": "Luz on/off 57",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C058",
+          "nombre_carga": "Luz on/off 58",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C059",
+          "nombre_carga": "Luz on/off 59",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C060",
+          "nombre_carga": "Luz on/off 60",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C061",
+          "nombre_carga": "Luz on/off 61",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C062",
+          "nombre_carga": "Luz on/off 62",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C063",
+          "nombre_carga": "Luz on/off 63",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M14",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U06",
+      "nombre_ubicacion": "Cuadro <nave 6> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C064",
+          "nombre_carga": "Luz on/off 64",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M15",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U07",
+      "nombre_ubicacion": "Cuadro <nave 7> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C065",
+          "nombre_carga": "Luz on/off 65",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C066",
+          "nombre_carga": "Luz on/off 66",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C067",
+          "nombre_carga": "Luz on/off 67",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C068",
+          "nombre_carga": "Luz on/off 68",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C069",
+          "nombre_carga": "Luz on/off 69",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C070",
+          "nombre_carga": "Luz on/off 70",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C071",
+          "nombre_carga": "Luz on/off 71",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C072",
+          "nombre_carga": "Luz on/off 72",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M16",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U07",
+      "nombre_ubicacion": "Cuadro <nave 7> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C073",
+          "nombre_carga": "Luz on/off 73",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M17",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U08",
+      "nombre_ubicacion": "Cuadro <nave 8> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C074",
+          "nombre_carga": "Luz on/off 74",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C075",
+          "nombre_carga": "Luz on/off 75",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C076",
+          "nombre_carga": "Luz on/off 76",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C077",
+          "nombre_carga": "Luz on/off 77",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C078",
+          "nombre_carga": "Luz on/off 78",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C079",
+          "nombre_carga": "Luz on/off 79",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C080",
+          "nombre_carga": "Luz on/off 80",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C081",
+          "nombre_carga": "Luz on/off 81",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M18",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U08",
+      "nombre_ubicacion": "Cuadro <nave 8> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C082",
+          "nombre_carga": "Luz on/off 82",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M19",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U09",
+      "nombre_ubicacion": "Cuadro <nave 9> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C083",
+          "nombre_carga": "Luz on/off 83",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C084",
+          "nombre_carga": "Luz on/off 84",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C085",
+          "nombre_carga": "Luz on/off 85",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C086",
+          "nombre_carga": "Luz on/off 86",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C087",
+          "nombre_carga": "Luz on/off 87",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C088",
+          "nombre_carga": "Luz on/off 88",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C089",
+          "nombre_carga": "Luz on/off 89",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C090",
+          "nombre_carga": "Luz on/off 90",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M20",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U09",
+      "nombre_ubicacion": "Cuadro <nave 9> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C091",
+          "nombre_carga": "Luz on/off 91",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B01",
+      "subred": 2
+    },
+    {
+      "id": "M21",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U10",
+      "nombre_ubicacion": "Cuadro <nave 10> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C092",
+          "nombre_carga": "Luz on/off 92",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C093",
+          "nombre_carga": "Luz on/off 93",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C094",
+          "nombre_carga": "Luz on/off 94",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C095",
+          "nombre_carga": "Luz on/off 95",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C096",
+          "nombre_carga": "Luz on/off 96",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C097",
+          "nombre_carga": "Luz on/off 97",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C098",
+          "nombre_carga": "Luz on/off 98",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C099",
+          "nombre_carga": "Luz on/off 99",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    },
+    {
+      "id": "M22",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U10",
+      "nombre_ubicacion": "Cuadro <nave 10> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C100",
+          "nombre_carga": "Luz on/off 100",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    },
+    {
+      "id": "M23",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U11",
+      "nombre_ubicacion": "Cuadro <nave 11> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C101",
+          "nombre_carga": "Luz on/off 101",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C102",
+          "nombre_carga": "Luz on/off 102",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C103",
+          "nombre_carga": "Luz on/off 103",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C104",
+          "nombre_carga": "Luz on/off 104",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C105",
+          "nombre_carga": "Luz on/off 105",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C106",
+          "nombre_carga": "Luz on/off 106",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C107",
+          "nombre_carga": "Luz on/off 107",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C108",
+          "nombre_carga": "Luz on/off 108",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    },
+    {
+      "id": "M24",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U11",
+      "nombre_ubicacion": "Cuadro <nave 11> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C109",
+          "nombre_carga": "Luz on/off 109",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    },
+    {
+      "id": "M25",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U12",
+      "nombre_ubicacion": "Cuadro <nave 12> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C110",
+          "nombre_carga": "Luz on/off 110",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 2,
+          "id_carga": "C111",
+          "nombre_carga": "Luz on/off 111",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 3,
+          "id_carga": "C112",
+          "nombre_carga": "Luz on/off 112",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 4,
+          "id_carga": "C113",
+          "nombre_carga": "Luz on/off 113",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 5,
+          "id_carga": "C114",
+          "nombre_carga": "Luz on/off 114",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 6,
+          "id_carga": "C115",
+          "nombre_carga": "Luz on/off 115",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 7,
+          "id_carga": "C116",
+          "nombre_carga": "Luz on/off 116",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        },
+        {
+          "canal": 8,
+          "id_carga": "C117",
+          "nombre_carga": "Luz on/off 117",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    },
+    {
+      "id": "M26",
+      "modelo": "DIN-8SW8-I",
+      "funcion": "iluminacion_no_regulable",
+      "ubicacion": "U12",
+      "nombre_ubicacion": "Cuadro <nave 12> & almacén",
+      "numero_canales": 8,
+      "consumo_cresnet_w": 5.4,
+      "canales": [
+        {
+          "canal": 1,
+          "id_carga": "C118",
+          "nombre_carga": "Luz on/off 118",
+          "estancia": "Salón & comedor",
+          "tipo": "led",
+          "potencia_w": 20
+        }
+      ],
+      "bridge": "B02",
+      "subred": 1
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B01",
+      "modelo": "DIN-CENCN-2-POE",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "subredes": [
+        {
+          "numero": 1,
+          "cuadros": [
+            {
+              "ubicacion": "U00",
+              "nombre_ubicacion": "Cuadro principal de domótica",
+              "distancia_m": 0,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M01",
+                "M02"
+              ]
+            },
+            {
+              "ubicacion": "U01",
+              "nombre_ubicacion": "Cuadro <nave 1> & almacén",
+              "distancia_m": 11,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M03",
+                "M04"
+              ]
+            },
+            {
+              "ubicacion": "U02",
+              "nombre_ubicacion": "Cuadro <nave 2> & almacén",
+              "distancia_m": 12,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M05",
+                "M06"
+              ]
+            },
+            {
+              "ubicacion": "U03",
+              "nombre_ubicacion": "Cuadro <nave 3> & almacén",
+              "distancia_m": 13,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M07",
+                "M08"
+              ]
+            },
+            {
+              "ubicacion": "U04",
+              "nombre_ubicacion": "Cuadro <nave 4> & almacén",
+              "distancia_m": 14,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M09",
+                "M10"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 37.63,
+          "fuente": "F01",
+          "modulos": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05",
+            "M06",
+            "M07",
+            "M08",
+            "M09",
+            "M10"
+          ],
+          "consumo_w": 54.0,
+          "distancia_maxima_m": 14,
+          "longitud_agregada_m": 50
+        },
+        {
+          "numero": 2,
+          "cuadros": [
+            {
+              "ubicacion": "U05",
+              "nombre_ubicacion": "Cuadro <nave 5> & almacén",
+              "distancia_m": 15,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M11",
+                "M12"
+              ]
+            },
+            {
+              "ubicacion": "U06",
+              "nombre_ubicacion": "Cuadro <nave 6> & almacén",
+              "distancia_m": 16,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M13",
+                "M14"
+              ]
+            },
+            {
+              "ubicacion": "U07",
+              "nombre_ubicacion": "Cuadro <nave 7> & almacén",
+              "distancia_m": 17,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M15",
+                "M16"
+              ]
+            },
+            {
+              "ubicacion": "U08",
+              "nombre_ubicacion": "Cuadro <nave 8> & almacén",
+              "distancia_m": 18,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M17",
+                "M18"
+              ]
+            },
+            {
+              "ubicacion": "U09",
+              "nombre_ubicacion": "Cuadro <nave 9> & almacén",
+              "distancia_m": 19,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M19",
+                "M20"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 37.63,
+          "fuente": "F02",
+          "modulos": [
+            "M11",
+            "M12",
+            "M13",
+            "M14",
+            "M15",
+            "M16",
+            "M17",
+            "M18",
+            "M19",
+            "M20"
+          ],
+          "consumo_w": 54.0,
+          "distancia_maxima_m": 19,
+          "longitud_agregada_m": 85
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "modelo": "DIN-CENCN-2-POE",
+      "ubicacion": "U00",
+      "nombre_ubicacion": "Cuadro principal de domótica",
+      "subredes": [
+        {
+          "numero": 1,
+          "cuadros": [
+            {
+              "ubicacion": "U10",
+              "nombre_ubicacion": "Cuadro <nave 10> & almacén",
+              "distancia_m": 20,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M21",
+                "M22"
+              ]
+            },
+            {
+              "ubicacion": "U11",
+              "nombre_ubicacion": "Cuadro <nave 11> & almacén",
+              "distancia_m": 21,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M23",
+                "M24"
+              ]
+            },
+            {
+              "ubicacion": "U12",
+              "nombre_ubicacion": "Cuadro <nave 12> & almacén",
+              "distancia_m": 22,
+              "consumo_w": 10.8,
+              "modulos": [
+                "M25",
+                "M26"
+              ]
+            }
+          ],
+          "longitud_maxima_m": 62.72,
+          "fuente": "F03",
+          "modulos": [
+            "M21",
+            "M22",
+            "M23",
+            "M24",
+            "M25",
+            "M26"
+          ],
+          "consumo_w": 32.4,
+          "distancia_maxima_m": 22,
+          "longitud_agregada_m": 63
+        }
+      ]
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "F01",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B01",
+      "ubicacion": "U00",
+      "subredes": [
+        1
+      ],
+      "consumo_w": 54.0
+    },
+    {
+      "id": "F02",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B01",
+      "ubicacion": "U00",
+      "subredes": [
+        2
+      ],
+      "consumo_w": 54.0
+    },
+    {
+      "id": "F03",
+      "modelo": "DIN-PWS60",
+      "potencia_w": 60,
+      "bridge": "B02",
+      "ubicacion": "U00",
+      "subredes": [
+        1
+      ],
+      "consumo_w": 32.4
+    }
+  ],
+  "cantidades": {
+    "MC4-R": 1,
+    "DIN-CENCN-2-POE": 2,
+    "DIN-PWS60": 3,
+    "DIN-8SW8-I": 26
+  },
+  "incidencias": []
+}

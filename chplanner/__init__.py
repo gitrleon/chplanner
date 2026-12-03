@@ -7,4 +7,4 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
