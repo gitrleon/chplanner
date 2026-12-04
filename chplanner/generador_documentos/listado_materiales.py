@@ -21,6 +21,7 @@ from reportlab.lib.units import mm
 
 from chplanner import VERSION
 from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
+from chplanner.formato_numeros import formatear_numero
 from chplanner.generador_documentos import estilo_pdf
 from chplanner.persistencia import abrir_configuracion
 
@@ -74,8 +75,7 @@ def _seccion_detalle_cuadro(configuracion, catalogo):
     for ubicacion, filas in detalle_por_cuadro(configuracion, catalogo):
         titulo = ubicacion["nombre"]
         if ubicacion["id"] != ID_CUADRO_PRINCIPAL:
-            distancia = str(ubicacion["distancia_m"]).replace(".", ",")
-            titulo += f" - ( a {distancia} m del cuadro principal )"
+            titulo += f" - ( a {formatear_numero(ubicacion['distancia_m'])} m del cuadro principal )"
         elementos.append(estilo_pdf.apartado(titulo, estilo_pdf.tabla(COLUMNAS, filas, ANCHOS, centradas=(2,))))
     return elementos
 

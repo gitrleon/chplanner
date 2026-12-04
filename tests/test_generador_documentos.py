@@ -9,7 +9,7 @@ import json
 import pytest
 from reportlab.lib.units import mm
 
-from chplanner.generador_documentos import estilo_pdf, listado_materiales
+from chplanner.generador_documentos import conexionado, estilo_pdf, listado_materiales
 
 
 @pytest.fixture
@@ -80,3 +80,56 @@ def test_generar_un_pdf_con_el_estilo_comun(tmp_path):
     elementos.append(estilo_pdf.tabla(["Modelo", "Unidades"], [("MC4-R", 1)], [50 * mm, 30 * mm], centradas=(1,)))
     ruta = estilo_pdf.generar_pdf(tmp_path / "documentacion" / "prueba.pdf", "Prueba", elementos, "CHPlanner")
     assert ruta.read_bytes().startswith(b"%PDF")
+
+
+# --- Conexionado ---------------------------------------------------------------------
+
+
+def test_filas_de_una_subred_cresnet(configuracion):
+    """El cable de la subred llega a los dos cuadros: cada uno con su distancia al bridge, sus módulos y su consumo."""
+    subred = configuracion["bridges"][0]["subredes"][0]
+    assert conexionado.filas_subred(subred) == [
+        ("Cuadro principal de domótica", "0 m", "M01, M02", "10,8 W"),
+        ("Cuadro garaje", "35 m", "M03", "5,4 W"),
+    ]
+
+
+def test_filas_de_las_fuentes(configuracion):
+    assert conexionado.filas_fuentes(configuracion) == [
+        ("F01", "DIN-PWS60", "Cuadro principal de domótica", "B01, subred 1", "16,2 W de 60 W"),
+    ]
+
+
+def test_modulos_por_cuadro(configuracion):
+    resultado = conexionado.modulos_por_cuadro(configuracion)
+    assert [(ubicacion["nombre"], [modulo["id"] for modulo in modulos]) for ubicacion, modulos in resultado] == [
+        ("Cuadro principal de domótica", ["M01", "M02"]),
+        ("Cuadro garaje", ["M03"]),
+    ]
+
+
+def test_canales_de_un_modulo_con_canales_libres(configuracion, catalogo):
+    """El módulo del garaje tiene 3 cargas: salen sus 8 canales, y los 5 sin carga como libres."""
+    filas = conexionado.filas_canales(configuracion["modulos"][2], catalogo)
+    assert len(filas) == 8
+    assert filas[0] == (1, "C011 · Luz on/off 11", "Salón", "LED", "20 W")
+    assert filas[3] == (4, conexionado.TEXTO_LIBRE, "", "", "")
+    assert filas[7] == (8, conexionado.TEXTO_LIBRE, "", "", "")
+
+
+def test_indice_de_cargas_por_estancia(servicio_con_proyecto, catalogo):
+    """Las estancias salen en el orden de su primera carga (no por orden alfabético) y cada carga dice dónde está."""
+    servicio = servicio_con_proyecto
+    servicio.anadir_estancia("Cocina")
+    servicio.anadir_varias_cargas("E01", 1, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.anadir_varias_cargas("E02", 2, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.anadir_varias_cargas("E01", 1, "iluminacion_no_regulable", "led", 20, "U00")
+    configuracion = servicio.calcular_configuracion().a_diccionario()
+
+    indice = conexionado.indice_por_estancia(configuracion, catalogo)
+    assert [(estancia, [fila[0][:4] for fila in filas]) for estancia, filas in indice] == [
+        ("Salón", ["C001", "C004"]),
+        ("Cocina", ["C002", "C003"]),
+    ]
+    # El motor coloca juntas las cargas de cada estancia: C001 y C004 en los canales 1 y 2, y C002 en el 3
+    assert indice[1][1][0] == ("C002 · Luz on/off 1", "LED", "20 W", "Cuadro principal de domótica", "M01", 3)
