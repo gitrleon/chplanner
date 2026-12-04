@@ -7,17 +7,98 @@ El documento tiene tres secciones:
 2. Conexionado por cuadro: los canales de cada módulo con la carga conectada.
 3. Índice de cargas por estancia: en qué cuadro, módulo y canal está cada carga.
 
-Las funciones trabajan con el diccionario de la configuración y
-devuelven las filas de las tablas del PDF, con los números ya escritos como
-se leen en español.
+generar_conexionado lee la configuración del fichero JSON exportado y solo
+genera el PDF si es válida. Las demás funciones trabajan con
+ese diccionario y devuelven las filas de las tablas, con los números ya
+escritos como se leen en español.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from chplanner.formato_numeros import formatear_numero
+from reportlab.lib.units import mm
 
-TEXTO_LIBRE = "— libre —"
+from chplanner.formato_numeros import formatear_numero
+from chplanner.generador_documentos import datos_comunes, estilo_pdf
+
+TITULO = "Documento de conexionado"
+TEXTO_LIBRE = "** libre **"
+
+COLUMNAS_SUBRED = ["Cuadro", "Distancia al bridge", "Módulos", "Consumo"]
+ANCHOS_SUBRED = [80 * mm, 34 * mm, 32 * mm, 28 * mm]
+COLUMNAS_FUENTES = ["Fuente", "Modelo", "Cuadro", "Alimenta a", "Consumo"]
+ANCHOS_FUENTES = [18 * mm, 28 * mm, 60 * mm, 34 * mm, 34 * mm]
+COLUMNAS_CANALES = ["Canal", "Carga", "Estancia", "Tipo", "Potencia"]
+ANCHOS_CANALES = [16 * mm, 66 * mm, 44 * mm, 26 * mm, 22 * mm]
+COLUMNAS_INDICE = ["Carga", "Cuadro", "Módulo", "Canal"]
+ANCHOS_INDICE = [72 * mm, 66 * mm, 20 * mm, 16 * mm]
+
+
+def generar_conexionado(ruta_configuracion, ruta_pdf, catalogo):
+    """Genera el PDF del conexionado a partir de la configuración exportada y devuelve la ruta del PDF."""
+    configuracion = datos_comunes.abrir_configuracion_valida(ruta_configuracion, "el conexionado")
+    elementos = estilo_pdf.cabecera(TITULO, datos_comunes.datos_cabecera(configuracion, ruta_configuracion))
+    contenido = "Contenido: 1. Red Cresnet · 2. Conexionado por cuadro · 3. Índice de cargas por estancia"
+    elementos.append(estilo_pdf.parrafo(contenido, estilo_pdf.TEXTO_GRIS))
+    elementos += _seccion_red_cresnet(configuracion)
+    elementos += _seccion_conexionado_cuadro(configuracion, catalogo)
+    elementos += _seccion_indice(configuracion)
+
+    texto_pie = f"CHPlanner · {configuracion['proyecto']} · {TITULO}"
+    return estilo_pdf.generar_pdf(ruta_pdf, TITULO, elementos, texto_pie)
+
+
+def _seccion_red_cresnet(configuracion):
+    """Por cada bridge, sus subredes con los cuadros a los que llega el cable, después las fuentes."""
+    explicacion = (
+        "Cada bridge conecta el procesador (por Ethernet) con sus subredes Cresnet. "
+        "Cada subred lleva un cable desde el bridge hasta los cuadros indicados, y la alimenta la fuente indicada."
+    )
+    elementos = [
+        estilo_pdf.parrafo("1. Red Cresnet", estilo_pdf.TITULO_SECCION),
+        estilo_pdf.parrafo(explicacion),
+    ]
+    for bridge in configuracion["bridges"]:
+        titulo_bridge = f"{bridge['id']} · {bridge['modelo']} · en {bridge['nombre_ubicacion']}"
+        elementos.append(estilo_pdf.parrafo(titulo_bridge, estilo_pdf.TITULO_SUBSECCION))
+        for subred in bridge["subredes"]:
+            titulo = (
+                f"Subred {subred['numero']} · fuente {subred['fuente']} · "
+                f"{formatear_numero(subred['consumo_w'])} W · "
+                f"{formatear_numero(subred['longitud_agregada_m'])} m de cable en total"
+            )
+            tabla = estilo_pdf.tabla(COLUMNAS_SUBRED, filas_subred(subred), ANCHOS_SUBRED, centradas=(1, 3))
+            elementos += estilo_pdf.apartado(titulo, tabla)
+
+    elementos.append(estilo_pdf.parrafo("Fuentes de alimentación", estilo_pdf.TITULO_SUBSECCION))
+    elementos.append(estilo_pdf.tabla(COLUMNAS_FUENTES, filas_fuentes(configuracion), ANCHOS_FUENTES))
+    return elementos
+
+
+def _seccion_conexionado_cuadro(configuracion, catalogo):
+    """Por cada cuadro, sus módulos con la carga conectada a cada canal."""
+    elementos = [estilo_pdf.parrafo("2. Conexionado por cuadro", estilo_pdf.TITULO_SECCION)]
+    for ubicacion, modulos in modulos_por_cuadro(configuracion):
+        elementos.append(estilo_pdf.parrafo(datos_comunes.titulo_cuadro(ubicacion), estilo_pdf.TITULO_SUBSECCION))
+        for modulo in modulos:
+            titulo = (
+                f"{modulo['id']} · {modulo['modelo']} · "
+                f"{len(modulo['canales'])} de {modulo['numero_canales']} canales · "
+                f"Cresnet: {modulo['bridge']}, subred {modulo['subred']}"
+            )
+            filas = filas_canales(modulo, catalogo)
+            tabla = estilo_pdf.tabla(COLUMNAS_CANALES, filas, ANCHOS_CANALES, centradas=(0, 4))
+            elementos += estilo_pdf.apartado(titulo, tabla)
+    return elementos
+
+
+def _seccion_indice(configuracion):
+    """Por cada estancia, sus cargas con el cuadro, el módulo y el canal donde están conectadas."""
+    elementos = [estilo_pdf.parrafo("3. Índice de cargas por estancia", estilo_pdf.TITULO_SECCION)]
+    for estancia, filas in indice_por_estancia(configuracion):
+        tabla = estilo_pdf.tabla(COLUMNAS_INDICE, filas, ANCHOS_INDICE, centradas=(2, 3))
+        elementos += estilo_pdf.apartado(estancia, tabla)
+    return elementos
 
 
 def filas_subred(subred):
@@ -93,10 +174,13 @@ def filas_canales(modulo, catalogo):
     return filas
 
 
-def indice_por_estancia(configuracion, catalogo):
+def indice_por_estancia(configuracion):
     """Las cargas agrupadas por estancia, con el cuadro, el módulo y el canal donde están conectadas.
 
-    Las cargas se ordenan por su identificador (el orden en que se crearon), y
+    Solo dice dónde está cada carga: el tipo y la potencia ya están en el
+    conexionado por cuadro.
+
+    Las cargas se ordenan por su identificador (el orden en que se crearon) y
     las estancias salen en el orden de su primera carga: [(estancia, filas)].
     """
     conexiones = {}
@@ -107,19 +191,10 @@ def indice_por_estancia(configuracion, catalogo):
     cargas_por_estancia = {}
     for id_carga in sorted(conexiones):
         canal, modulo = conexiones[id_carga]
-        tipos = catalogo.tipos(modulo["funcion"])
         if canal["estancia"] not in cargas_por_estancia:
             cargas_por_estancia[canal["estancia"]] = []
-        cargas_por_estancia[canal["estancia"]].append(
-            (
-                f"{id_carga} · {canal['nombre_carga']}",
-                tipos[canal["tipo"]],
-                f"{formatear_numero(canal['potencia_w'])} W",
-                modulo["nombre_ubicacion"],
-                modulo["id"],
-                canal["canal"],
-            )
-        )
+        fila = (f"{id_carga} · {canal['nombre_carga']}", modulo["nombre_ubicacion"], modulo["id"], canal["canal"])
+        cargas_por_estancia[canal["estancia"]].append(fila)
     return list(cargas_por_estancia.items())
 
 

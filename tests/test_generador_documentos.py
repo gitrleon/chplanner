@@ -9,7 +9,7 @@ import json
 import pytest
 from reportlab.lib.units import mm
 
-from chplanner.generador_documentos import conexionado, estilo_pdf, listado_materiales
+from chplanner.generador_documentos import conexionado, datos_comunes, estilo_pdf, listado_materiales
 
 
 @pytest.fixture
@@ -66,7 +66,7 @@ def test_no_se_genera_el_listado_de_una_configuracion_no_valida(configuracion, c
     ruta_configuracion = tmp_path / "configuracion.json"
     ruta_configuracion.write_text(json.dumps(configuracion), encoding="utf-8")
     ruta_pdf = tmp_path / "listado.pdf"
-    with pytest.raises(listado_materiales.ErrorDocumento):
+    with pytest.raises(datos_comunes.ErrorDocumento):
         listado_materiales.generar_listado(ruta_configuracion, ruta_pdf, catalogo)
     assert not ruta_pdf.exists()
 
@@ -117,7 +117,7 @@ def test_canales_de_un_modulo_con_canales_libres(configuracion, catalogo):
     assert filas[7] == (8, conexionado.TEXTO_LIBRE, "", "", "")
 
 
-def test_indice_de_cargas_por_estancia(servicio_con_proyecto, catalogo):
+def test_indice_de_cargas_por_estancia(servicio_con_proyecto):
     """Las estancias salen en el orden de su primera carga (no por orden alfabético) y cada carga dice dónde está."""
     servicio = servicio_con_proyecto
     servicio.anadir_estancia("Cocina")
@@ -126,10 +126,27 @@ def test_indice_de_cargas_por_estancia(servicio_con_proyecto, catalogo):
     servicio.anadir_varias_cargas("E01", 1, "iluminacion_no_regulable", "led", 20, "U00")
     configuracion = servicio.calcular_configuracion().a_diccionario()
 
-    indice = conexionado.indice_por_estancia(configuracion, catalogo)
+    indice = conexionado.indice_por_estancia(configuracion)
     assert [(estancia, [fila[0][:4] for fila in filas]) for estancia, filas in indice] == [
         ("Salón", ["C001", "C004"]),
         ("Cocina", ["C002", "C003"]),
     ]
     # El motor coloca juntas las cargas de cada estancia: C001 y C004 en los canales 1 y 2, y C002 en el 3
-    assert indice[1][1][0] == ("C002 · Luz on/off 1", "LED", "20 W", "Cuadro principal de domótica", "M01", 3)
+    assert indice[1][1][0] == ("C002 · Luz on/off 1", "Cuadro principal de domótica", "M01", 3)
+
+
+def test_generar_el_pdf_del_conexionado(ruta_configuracion, catalogo, tmp_path):
+    ruta_pdf = tmp_path / "documentacion" / "vivienda_prueba_conexionado.pdf"
+    resultado = conexionado.generar_conexionado(ruta_configuracion, ruta_pdf, catalogo)
+    assert resultado == ruta_pdf
+    assert ruta_pdf.read_bytes().startswith(b"%PDF")
+
+
+def test_no_se_genera_el_conexionado_de_una_configuracion_no_valida(configuracion, catalogo, tmp_path):
+    configuracion["valida"] = False
+    ruta_configuracion = tmp_path / "configuracion.json"
+    ruta_configuracion.write_text(json.dumps(configuracion), encoding="utf-8")
+    ruta_pdf = tmp_path / "conexionado.pdf"
+    with pytest.raises(datos_comunes.ErrorDocumento, match="antes de generar el conexionado"):
+        conexionado.generar_conexionado(ruta_configuracion, ruta_pdf, catalogo)
+    assert not ruta_pdf.exists()

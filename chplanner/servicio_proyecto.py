@@ -28,6 +28,7 @@ from pathlib import Path
 from chplanner import persistencia
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
 from chplanner.generador_documentos import listado_materiales
+from chplanner.generador_documentos.datos_comunes import ErrorDocumento
 from chplanner.motor_reglas import calculo_configuracion
 from chplanner.validacion import datos_entrada
 
@@ -376,7 +377,7 @@ class ServicioProyecto:
         ruta_listado = self.ruta_listado()
         try:
             return listado_materiales.generar_listado(ruta_configuracion, self.ruta_listado(), self.catalogo)
-        except listado_materiales.ErrorDocumento as error:
+        except ErrorDocumento as error:
             raise ErrorValidacion([str(error)]) from error
         except OSError as error:
             mensaje = f"No se puede escribir {ruta_listado.name}: ciérralo si está abierto en otro programa."
