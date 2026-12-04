@@ -185,3 +185,13 @@ def test_no_se_puede_escribir_el_pdf_del_listado(servicio_con_proyecto, tmp_path
     servicio.ruta_listado().mkdir(parents=True)
     with pytest.raises(ErrorValidacion, match="ciérralo"):
         servicio.generar_listado()
+
+
+def test_generar_el_conexionado_en_la_carpeta_documentacion(servicio_con_proyecto, tmp_path):
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 3, "iluminacion_no_regulable", "led", 20, "U00")
+    servicio.guardar_proyecto(tmp_path / "casa" / "casa.json")
+    servicio.calcular_configuracion()
+    ruta = servicio.generar_conexionado()
+    assert ruta == tmp_path / "casa" / "documentacion" / "casa_conexionado.pdf"
+    assert ruta.exists()

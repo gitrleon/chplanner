@@ -17,6 +17,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
 from reportlab.lib.units import mm
+from reportlab.platypus import Spacer
 
 from chplanner.formato_numeros import formatear_numero
 from chplanner.generador_documentos import datos_comunes, estilo_pdf
@@ -51,8 +52,8 @@ def generar_conexionado(ruta_configuracion, ruta_pdf, catalogo):
 def _seccion_red_cresnet(configuracion):
     """Por cada bridge, sus subredes con los cuadros a los que llega el cable, después las fuentes."""
     explicacion = (
-        "Cada bridge conecta el procesador (por Ethernet) con sus subredes Cresnet. "
-        "Cada subred lleva un cable desde el bridge hasta los cuadros indicados, y la alimenta la fuente indicada."
+        "Cada bridge conecta sus subredes Cresnet con el procesador por medio de Ethernet. "
+        "Cada subred está alimentada por la fuente indicada en su título y en la tabla de fuentes."
     )
     elementos = [
         estilo_pdf.parrafo("1. Red Cresnet", estilo_pdf.TITULO_SECCION),
@@ -64,7 +65,7 @@ def _seccion_red_cresnet(configuracion):
         for subred in bridge["subredes"]:
             titulo = (
                 f"Subred {subred['numero']} · fuente {subred['fuente']} · "
-                f"{formatear_numero(subred['consumo_w'])} W · "
+                f"consumo {formatear_numero(subred['consumo_w'])} W · "
                 f"{formatear_numero(subred['longitud_agregada_m'])} m de cable en total"
             )
             tabla = estilo_pdf.tabla(COLUMNAS_SUBRED, filas_subred(subred), ANCHOS_SUBRED, centradas=(1, 3))
@@ -72,6 +73,7 @@ def _seccion_red_cresnet(configuracion):
 
     elementos.append(estilo_pdf.parrafo("Fuentes de alimentación", estilo_pdf.TITULO_SUBSECCION))
     elementos.append(estilo_pdf.tabla(COLUMNAS_FUENTES, filas_fuentes(configuracion), ANCHOS_FUENTES))
+    elementos.append(Spacer(1, 4 * mm))
     return elementos
 
 

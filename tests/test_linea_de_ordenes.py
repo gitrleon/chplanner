@@ -30,6 +30,14 @@ def test_generar_el_listado(servicio_con_proyecto, tmp_path, capsys):
     assert (tmp_path / "documentacion" / "proyecto_listado_materiales.pdf").exists()
 
 
+def test_generar_los_dos_documentos(servicio_con_proyecto, tmp_path, capsys):
+    proyecto = fichero_proyecto(servicio_con_proyecto, tmp_path, 60)
+    assert linea_de_ordenes.main([str(proyecto), "--listado", "--conexionado"]) == linea_de_ordenes.VALIDA
+    salida = capsys.readouterr().out
+    assert "Listado de materiales generado" in salida and "Documento de conexionado generado" in salida
+    assert (tmp_path / "documentacion" / "proyecto_conexionado.pdf").exists()
+
+
 def test_configuracion_no_valida(servicio_con_proyecto, tmp_path, capsys):
     proyecto = fichero_proyecto(servicio_con_proyecto, tmp_path, 2400)
     assert linea_de_ordenes.main([str(proyecto)]) == linea_de_ordenes.NO_VALIDA
