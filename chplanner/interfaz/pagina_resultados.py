@@ -18,7 +18,8 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner.dominio.configuracion import NIVEL_ERROR
-from chplanner.interfaz.componentes import avisar, formatear_numero, mostrar_errores
+from chplanner.formato_numeros import formatear_numero
+from chplanner.interfaz.componentes import avisar, mostrar_errores
 from chplanner.servicio_proyecto import ErrorValidacion
 
 

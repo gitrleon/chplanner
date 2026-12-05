@@ -1,6 +1,6 @@
 [project]
 name = "chplanner"
-version = "0.3.0"
+version = "0.4.0"
 description = "Generación automática de configuraciones y documentación técnica para Crestron Home (TFE, Grado en Ingeniería Informática, UNIR)"
 license = { text = "MIT" }
 requires-python = ">=3.10"

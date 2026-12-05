@@ -24,7 +24,8 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 from nicegui import ui
 
-from chplanner.interfaz.componentes import formatear_numero, leer_numero, mostrar_errores
+from chplanner.formato_numeros import formatear_numero
+from chplanner.interfaz.componentes import leer_numero, mostrar_errores
 from chplanner.servicio_proyecto import ErrorValidacion
 
 # Incremento en el que se habilita cada función.

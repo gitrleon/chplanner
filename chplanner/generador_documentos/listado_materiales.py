@@ -14,40 +14,20 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from datetime import date
-from pathlib import Path
-
 from reportlab.lib.units import mm
 
-from chplanner import VERSION
 from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
-from chplanner.generador_documentos import estilo_pdf
-from chplanner.persistencia import abrir_configuracion
+from chplanner.generador_documentos import datos_comunes, estilo_pdf
 
 TITULO = "Listado de materiales"
 COLUMNAS = ["Modelo", "Descripción", "Unidades"]
 ANCHOS = [40 * mm, estilo_pdf.ANCHO_UTIL - 65 * mm, 25 * mm]
 
 
-class ErrorDocumento(Exception):
-    """No se puede generar el documento, porque la configuración no es válida."""
-
-
 def generar_listado(ruta_configuracion, ruta_pdf, catalogo):
     """Genera el PDF del listado a partir de la configuración exportada y devuelve la ruta del PDF."""
-    ruta_configuracion = Path(ruta_configuracion)
-    configuracion = abrir_configuracion(ruta_configuracion)
-    if not configuracion["valida"]:
-        raise ErrorDocumento("La configuración no es válida: corrige los errores antes de generar el listado.")
-
-    datos = [
-        ("Proyecto", configuracion["proyecto"]),
-        ("Fecha", date.today().strftime("%d/%m/%Y")),
-        ("Cable Cresnet", configuracion["calibre_cable"]),
-        ("Configuración", ruta_configuracion.name),
-        ("Generado con", f"CHPlanner {VERSION}"),
-    ]
-    elementos = estilo_pdf.cabecera(TITULO, datos)
+    configuracion = datos_comunes.abrir_configuracion_valida(ruta_configuracion, "el listado")
+    elementos = estilo_pdf.cabecera(TITULO, datos_comunes.datos_cabecera(configuracion, ruta_configuracion))
     elementos += _seccion_resumen(configuracion, catalogo)
     elementos += _seccion_detalle_cuadro(configuracion, catalogo)
 
@@ -72,11 +52,8 @@ def _seccion_detalle_cuadro(configuracion, catalogo):
     """Título y, por cada cuadro, su nombre con la distancia y la tabla de sus equipos."""
     elementos = [estilo_pdf.parrafo("2. Detalle por cuadro", estilo_pdf.TITULO_SECCION)]
     for ubicacion, filas in detalle_por_cuadro(configuracion, catalogo):
-        titulo = ubicacion["nombre"]
-        if ubicacion["id"] != ID_CUADRO_PRINCIPAL:
-            distancia = str(ubicacion["distancia_m"]).replace(".", ",")
-            titulo += f" - ( a {distancia} m del cuadro principal )"
-        elementos.append(estilo_pdf.apartado(titulo, estilo_pdf.tabla(COLUMNAS, filas, ANCHOS, centradas=(2,))))
+        titulo = datos_comunes.titulo_cuadro(ubicacion)
+        elementos += estilo_pdf.apartado(titulo, estilo_pdf.tabla(COLUMNAS, filas, ANCHOS, centradas=(2,)))
     return elementos
 
 

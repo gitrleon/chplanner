@@ -1,10 +1,9 @@
-"""Paso 5 · Documentación (CU-08 Generar listado de materiales, RF-13).
+"""Paso 5 · Documentación (CU-08 y CU-09, RF-13 y RF-14).
 
 Genera los documentos PDF a partir de la configuración calculada en el paso 4.
 Solo se pueden generar si la configuración es válida. Los PDF se guardan en
 la carpeta documentacion del proyecto y se pueden abrir desde la pantalla.
-
-El documento de conexionado se añadirá en el incremento 6.
+Los dos documentos se muestran con la misma tarjeta (mostrar_documento).
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -27,11 +26,26 @@ def mostrar(asistente):
             ui.label(motivo).classes("text-negative")
             ui.button("Ir a Resultados", icon="calculate", on_click=lambda: asistente.ir_al_paso(4)).props("outline")
 
+    servicio = asistente.servicio
+    se_puede_generar = motivo is None
     with ui.card().classes("w-full"):
-        mostrar_listado_materiales(asistente, se_puede_generar=motivo is None)
+        mostrar_documento(
+            asistente,
+            "Listado de materiales",
+            "Equipos necesarios y sus unidades, en total y por cuadro.",
+            servicio.ruta_listado(),
+            servicio.generar_listado,
+            se_puede_generar,
+        )
     with ui.card().classes("w-full"):
-        ui.label("Documento de conexionado").classes("text-lg font-bold")
-        ui.label("Se añadirá en el incremento 6.").classes("text-grey-7")
+        mostrar_documento(
+            asistente,
+            "Documento de conexionado",
+            "Red Cresnet, carga conectada a cada canal de cada módulo e índice de cargas por estancia.",
+            servicio.ruta_conexionado(),
+            servicio.generar_conexionado,
+            se_puede_generar,
+        )
 
 
 def motivo_para_no_generar(configuracion):
@@ -43,20 +57,19 @@ def motivo_para_no_generar(configuracion):
     return None
 
 
-def mostrar_listado_materiales(asistente, se_puede_generar):
-    """Botón para generar el listado. Si ya existe mostrar botón para abrirlo.
+def mostrar_documento(asistente, titulo, descripcion, ruta, generar, se_puede_generar):
+    """Tarjeta de un documento: botón para generarlo y, si ya existe, cuándo se generó y botón para abrirlo.
 
-    El PDF que ya existe se puede abrir aunque no se haya calculado la
-    configuración (por ejemplo, al volver a abrir el proyecto otro día).
+    generar es la operación del servicio que genera el documento. El PDF que
+    ya existe se puede abrir aunque no se haya calculado la configuración (por
+    ejemplo, al volver a abrir el proyecto otro día).
     """
-    ruta = asistente.servicio.ruta_listado()
-    ui.label("Listado de materiales").classes("text-lg font-bold")
-    ui.label("Equipos necesarios y sus unidades, en total y por cuadro.")
+    ui.label(titulo).classes("text-lg font-bold")
+    ui.label(descripcion)
     with ui.row().classes("items-center gap-2"):
         boton_generar = ui.button(
-            "Generar listado", icon="picture_as_pdf", on_click=lambda: generar_listado_materiales(asistente)
+            "Generar PDF", icon="picture_as_pdf", on_click=lambda: generar_documento(asistente, titulo, generar)
         )
-
         boton_generar.set_enabled(se_puede_generar)
         if ruta.exists():
             boton_abrir = ui.button("Abrir PDF", icon="open_in_new", on_click=lambda: abrir(ruta))
@@ -66,13 +79,14 @@ def mostrar_listado_materiales(asistente, se_puede_generar):
         ui.label(f"Último generado el {fecha}: {ruta}").classes("text-sm text-grey-7")
 
 
-def generar_listado_materiales(asistente):
+def generar_documento(asistente, titulo, generar):
+    """Genera el documento con la operación del servicio y avisa de dónde se ha guardado, o del error."""
     try:
-        ruta = asistente.servicio.generar_listado()
+        ruta = generar()
     except ErrorValidacion as error:
         mostrar_errores(error)
         return
-    avisar(f"Listado de materiales generado en {ruta}")
+    avisar(f"{titulo} generado en {ruta}")
     asistente.actualizar_contenido()
 
 

@@ -20,7 +20,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 AZUL = colors.HexColor("#4172A0")
 GRIS_LINEA = colors.HexColor("#BFBFBF")
@@ -34,16 +34,35 @@ TEXTO_CENTRADO = ParagraphStyle("texto_centrado", parent=TEXTO, alignment=1)
 TEXTO_NEGRITA = ParagraphStyle("texto_negrita", parent=TEXTO, fontName="Helvetica-Bold")
 TEXTO_TOTAL = ParagraphStyle("texto_total", parent=TEXTO_NEGRITA, alignment=2, spaceBefore=4)
 TEXTO_GRIS = ParagraphStyle("texto_gris", parent=TEXTO, textColor=GRIS_TEXTO)
+TEXTO_DETALLE = ParagraphStyle("texto_detalle", parent=TEXTO_GRIS, spaceAfter=3, keepWithNext=1)
 CABECERA_TABLA = ParagraphStyle("cabecera_tabla", parent=TEXTO_NEGRITA, textColor=colors.white)
 CABECERA_TABLA_CENTRADA = ParagraphStyle("cabecera_tabla_centrada", parent=CABECERA_TABLA, alignment=1)
 TITULO_DOCUMENTO = ParagraphStyle(
     "titulo_documento", fontName="Helvetica-Bold", fontSize=18, leading=22, textColor=AZUL, spaceAfter=6
 )
+# keepWithNext: el título no se queda solo al final de una página, sino que pasa con lo que le sigue
 TITULO_SECCION = ParagraphStyle(
-    "titulo_seccion", fontName="Helvetica-Bold", fontSize=13, leading=16, textColor=AZUL, spaceBefore=10, spaceAfter=6
+    "titulo_seccion",
+    fontName="Helvetica-Bold",
+    fontSize=13,
+    leading=16,
+    textColor=AZUL,
+    spaceBefore=10,
+    spaceAfter=6,
+    keepWithNext=1,
+)
+TITULO_SUBSECCION = ParagraphStyle(
+    "titulo_subseccion",
+    fontName="Helvetica-Bold",
+    fontSize=11,
+    leading=14,
+    textColor=AZUL,
+    spaceBefore=8,
+    spaceAfter=2,
+    keepWithNext=1,
 )
 TITULO_APARTADO = ParagraphStyle(
-    "titulo_apartado", fontName="Helvetica-Bold", fontSize=10, leading=12, spaceBefore=5, spaceAfter=3
+    "titulo_apartado", fontName="Helvetica-Bold", fontSize=10, leading=12, spaceBefore=4, spaceAfter=4, keepWithNext=1
 )
 
 
@@ -88,12 +107,19 @@ def tabla(columnas, filas, anchos, centradas=()):
     return resultado
 
 
-def apartado(titulo, tabla_apartado):
-    """Título de apartado con su tabla, en la misma página: si no caben juntos, pasan los dos a la siguiente.
+def apartado(titulo, tabla_apartado, detalle=()):
+    """Título de apartado, líneas de detalle opcionales, su tabla y un espacio debajo, para separarlo del siguiente.
 
-    Se añade un espacio después de la tabla, para separar un apartado del siguiente
-    sin alejar el primero del título de la sección."""
-    return KeepTogether([parrafo(titulo, TITULO_APARTADO), tabla_apartado, Spacer(1, 5 * mm)])
+    El título no se separa de la tabla, ni de los títulos de sección que vayan
+    justo antes, porque todos tienen keepWithNext: si no caben en la página,
+    pasan juntos a la siguiente. Devuelve una lista de elementos: se añade con
+    elementos += apartado(...).
+    """
+    elementos = [parrafo(titulo, TITULO_APARTADO)]
+    for linea in detalle:
+        elementos.append(parrafo(linea, TEXTO_DETALLE))
+    elementos += [tabla_apartado, Spacer(1, 4 * mm)]
+    return elementos
 
 
 def _fila(valores, centradas, estilo, estilo_centrado):

@@ -17,7 +17,7 @@ tres funciones, pero solo se pueden añadir las de FUNCIONES_HABILITADAS.
 
 CU-06 Calcular configuración: valida el proyecto y ejecuta el motor de reglas.
 Incremento 5: CU-08 Generar listado de materiales.
-
+Incremento 6: CU-09 Generar documentación de conexionado.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -27,7 +27,8 @@ from pathlib import Path
 
 from chplanner import persistencia
 from chplanner.dominio.modelo import Carga, Estancia, Proyecto, Ubicacion
-from chplanner.generador_documentos import listado_materiales
+from chplanner.generador_documentos import conexionado, listado_materiales
+from chplanner.generador_documentos.datos_comunes import ErrorDocumento
 from chplanner.motor_reglas import calculo_configuracion
 from chplanner.validacion import datos_entrada
 
@@ -69,6 +70,11 @@ def _siguiente_id(prefijo, ids_existentes, cifras):
 def _limpiar(texto):
     """Quita los espacios del principio y del final de un texto."""
     return texto.strip() if isinstance(texto, str) else texto
+
+
+def _mensaje_no_se_puede_escribir(ruta):
+    """Mensaje para el usuario cuando un fichero no se puede escribir (por ejemplo, porque está abierto)."""
+    return f"No se puede escribir {ruta.name}: ciérralo si está abierto en otro programa."
 
 
 class ServicioProyecto:
@@ -358,26 +364,48 @@ class ServicioProyecto:
         return persistencia.guardar_configuracion(self.configuracion, self.ruta_configuracion())
 
     # =========================================================================
-    # CU-08 Generar listado de materiales (RF-13)
+    # CU-08 Generar listado de materiales (RF-13) y CU-09 Generar documentación de conexionado (RF-14)
     # =========================================================================
 
     def ruta_listado(self):
         """PDF del listado, en la carpeta documentacion del proyecto: documentacion/casa_listado_materiales.pdf."""
-        ruta_proyecto = self._ruta_proyecto()
-        return ruta_proyecto.parent / "documentacion" / (ruta_proyecto.stem + "_listado_materiales.pdf")
+        return self._ruta_documento("_listado_materiales.pdf")
+
+    def ruta_conexionado(self):
+        """PDF del conexionado, en la carpeta documentacion del proyecto: documentacion/casa_conexionado.pdf."""
+        return self._ruta_documento("_conexionado.pdf")
 
     def generar_listado(self):
-        """Exporta la configuración calculada y genera con ella el PDF del listado; devuelve la ruta del PDF.
+        """Exporta la configuración y genera el PDF del listado. Luego devuelve su ruta.
 
         Si la configuración no es válida o el PDF no se puede escribir (por
-        ejemplo, porque está abierto), lanza ErrorValidacion.
+        ejemplo, porque está abierto en el visor), lanza ErrorValidacion.
         """
-        ruta_configuracion = self.exportar_configuracion()
-        ruta_listado = self.ruta_listado()
+        ruta_pdf = self.ruta_listado()
         try:
-            return listado_materiales.generar_listado(ruta_configuracion, self.ruta_listado(), self.catalogo)
-        except listado_materiales.ErrorDocumento as error:
+            ruta_configuracion = self.exportar_configuracion()
+            return listado_materiales.generar_listado(ruta_configuracion, ruta_pdf, self.catalogo)
+        except ErrorDocumento as error:
             raise ErrorValidacion([str(error)]) from error
         except OSError as error:
-            mensaje = f"No se puede escribir {ruta_listado.name}: ciérralo si está abierto en otro programa."
-            raise ErrorValidacion([mensaje]) from error
+            raise ErrorValidacion([_mensaje_no_se_puede_escribir(ruta_pdf)]) from error
+
+    def generar_conexionado(self):
+        """Exporta la configuración y genera el PDF del conexionado; devuelve su ruta.
+
+        Si la configuración no es válida o el PDF no se puede escribir (por
+        ejemplo, porque está abierto en el visor), lanza ErrorValidacion.
+        """
+        ruta_pdf = self.ruta_conexionado()
+        try:
+            ruta_configuracion = self.exportar_configuracion()
+            return conexionado.generar_conexionado(ruta_configuracion, ruta_pdf, self.catalogo)
+        except ErrorDocumento as error:
+            raise ErrorValidacion([str(error)]) from error
+        except OSError as error:
+            raise ErrorValidacion([_mensaje_no_se_puede_escribir(ruta_pdf)]) from error
+
+    def _ruta_documento(self, sufijo):
+        """Fichero de un documento: en la carpeta documentacion del proyecto, con su nombre y el sufijo."""
+        ruta_proyecto = self._ruta_proyecto()
+        return ruta_proyecto.parent / "documentacion" / (ruta_proyecto.stem + sufijo)

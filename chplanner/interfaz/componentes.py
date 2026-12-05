@@ -101,16 +101,3 @@ def leer_numero(valor):
     if float(valor).is_integer():
         return int(valor)
     return float(valor)
-
-
-def formatear_numero(valor, decimales=1):
-    """Escribe un número como se lee en español: con coma decimal y sin decimales sobrantes.
-
-    numero_es(5.4) -> "5,4"; numero_es(60.0) -> "60"; numero_es(None) -> "—".
-    """
-    if valor is None:
-        return "—"
-    texto = f"{valor:.{decimales}f}"
-    if "." in texto:
-        texto = texto.rstrip("0").rstrip(".")
-    return texto.replace(".", ",")
