@@ -13,9 +13,8 @@ Dentro de la pestaña de una función habilitada hay dos paneles:
   cada una (sus datos pasan al formulario) y otro para eliminarla.
 
 Solo se pueden introducir cargas de las funciones habilitadas en el servicio
-(la iluminación no regulable y los motores). Las demás
-pestañas se ven en gris y, al abrirlas, indican en qué incremento estarán
-disponibles.
+Si alguna no lo estuviera, su pestaña se vería en gris e indicaría en qué incremento
+estará disponible.
 
 Las ubicaciones de montaje se gestionan en el paso 2; aquí solo se elige una.
 
@@ -269,6 +268,18 @@ def leer_potencia(campo_potencia):
     return leer_numero(campo_potencia.value)
 
 
+def potencia_tipica(catalogo, funcion, tipo):
+    """Potencia que se propone para un tipo de carga, o None si la función no lleva potencia (motores).
+
+    Es la típica del tipo, salvo que los módulos de la función exijan un mínimo
+    mayor por canal (por ejemplo, 50 W para LED en el DIN-1DIMU4): entonces se
+    propone ese mínimo, para que la carga propuesta sea válida.
+    """
+    if not catalogo.requiere_potencia(funcion):
+        return None
+    return max(POTENCIA_TIPICA_W.get(tipo, 0), catalogo.potencia_minima_canal(funcion, tipo))
+
+
 def mostrar_formulario_nueva(asistente, estancia, funcion):
     """Formulario para añadir una o varias cargas.
 
@@ -284,7 +295,7 @@ def mostrar_formulario_nueva(asistente, estancia, funcion):
     if servicio.proyecto.buscar_ubicacion(ubicacion) is None:
         ubicacion = servicio.proyecto.ubicaciones[0].id  # el cuadro principal
     nombre = servicio.nombre_automatico(estancia.id, funcion)
-    potencia = POTENCIA_TIPICA_W.get(tipo) if catalogo.requiere_potencia(funcion) else None
+    potencia = potencia_tipica(catalogo, funcion, tipo)
 
     campo_nombre, campo_tipo, campo_potencia, campo_ubicacion = crear_campos(
         asistente, funcion, nombre, tipo, potencia, ubicacion
@@ -294,14 +305,19 @@ def mostrar_formulario_nueva(asistente, estancia, funcion):
     boton = ui.button("Añadir carga", icon="add").classes("w-full mt-2")
 
     if campo_potencia is not None:
-        tipo_anterior = tipo
 
         def proponer_potencia():
-            """Al cambiar de tipo, propone su potencia típica, salvo que el usuario ya haya escrito otra."""
-            nonlocal tipo_anterior
-            if leer_potencia(campo_potencia) in (None, POTENCIA_TIPICA_W.get(tipo_anterior)):
-                campo_potencia.value = POTENCIA_TIPICA_W.get(campo_tipo.value)
-            tipo_anterior = campo_tipo.value
+            """Al cambiar de tipo, propone su potencia típica, salvo que el usuario ya haya escrito otra.
+
+            Si el campo está vacío o tiene la potencia propuesta para alguno de los
+            tipos, el usuario no ha escrito una suya, así que se sustituye.
+            """
+            propuestas = []
+            for tipo_carga in catalogo.tipos(funcion):
+                propuestas.append(potencia_tipica(catalogo, funcion, tipo_carga))
+            potencia_escrita = leer_potencia(campo_potencia)
+            if potencia_escrita is None or potencia_escrita in propuestas:
+                campo_potencia.value = potencia_tipica(catalogo, funcion, campo_tipo.value)
 
         campo_tipo.on_value_change(proponer_potencia)
 

@@ -10,7 +10,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 
 import pytest
 
-from chplanner.servicio_proyecto import ErrorValidacion
+from chplanner.servicio_proyecto import ErrorValidacion, ServicioProyecto
 
 LUZ = ("iluminacion_no_regulable", "led", 40, "U00")  # función, tipo, potencia y ubicación de una luz correcta
 
@@ -81,15 +81,26 @@ def test_una_carga_no_valida_no_se_anade(servicio_con_proyecto):
 # --- Funciones habilitadas en el incremento 2 ----------------------------------------
 
 
-def test_la_iluminacion_regulable_aun_no_se_admite(servicio_con_proyecto):
-    servicio = servicio_con_proyecto
-    assert not servicio.funcion_habilitada("iluminacion_regulable")
+def test_una_funcion_no_habilitada_no_se_puede_anadir(catalogo, tmp_path):
+    """El servicio solo admite las funciones de su lista; las demás se rechazan sin cambiar el proyecto."""
+    servicio = ServicioProyecto(catalogo, tmp_path, funciones_habilitadas=["iluminacion_no_regulable"])
+    servicio.nuevo_proyecto("Vivienda prueba", "18AWG")
+    servicio.anadir_estancia("Salón")
+    assert not servicio.funcion_habilitada("motor")
     with pytest.raises(ErrorValidacion) as error:
-        servicio.anadir_carga("E01", "", "iluminacion_regulable", "led", 100, "U00")
+        servicio.anadir_carga("E01", "", "motor", "persiana", None, "U00")
     assert "todavía no se puede añadir" in error.value.errores[0]
     with pytest.raises(ErrorValidacion):
-        servicio.anadir_varias_cargas("E01", 2, "iluminacion_regulable", "led", 100, "U00")
+        servicio.anadir_varias_cargas("E01", 2, "motor", "persiana", None, "U00")
     assert servicio.proyecto.todas_las_cargas() == []
+
+
+def test_la_iluminacion_regulable_ya_se_admite(servicio_con_proyecto):
+    """Desde el incremento 3 se pueden añadir luces regulables, con su potencia."""
+    servicio = servicio_con_proyecto
+    assert servicio.funcion_habilitada("iluminacion_regulable")
+    servicio.anadir_varias_cargas("E01", 2, "iluminacion_regulable", "led", 60, "U00")
+    assert [carga.potencia_w for carga in servicio.proyecto.todas_las_cargas()] == [60, 60]
 
 
 def test_los_motores_ya_se_admiten(servicio_con_proyecto):

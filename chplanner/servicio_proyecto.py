@@ -16,8 +16,8 @@ Incremento 2: CU-03 a CU-05 Introducir cargas. Las operaciones sirven para las
 tres funciones, pero solo se pueden añadir las de FUNCIONES_HABILITADAS.
 CU-06 Calcular configuración: valida el proyecto y ejecuta el motor de reglas.
 
+Incremento 3: se habilita la iluminación regulable (módulos DIN-1DIMU4).
 Incremento 4: se habilitan los motores de 230 V (persianas y estores).
-
 Incremento 5: CU-08 Generar listado de materiales.
 Incremento 6: CU-09 Generar documentación de conexionado.
 
@@ -37,7 +37,7 @@ from chplanner.validacion import datos_entrada
 # Funciones de carga que se pueden añadir en este incremento. El catálogo ya
 # tiene las tres, pero la iluminación regulable (incremento 3) y los motores
 # (incremento 4) aún no tienen sus reglas en el motor, así que no se permiten.
-FUNCIONES_HABILITADAS = ["iluminacion_no_regulable", "motor"]
+FUNCIONES_HABILITADAS = ["iluminacion_no_regulable", "iluminacion_regulable", "motor"]
 
 
 class ErrorValidacion(Exception):

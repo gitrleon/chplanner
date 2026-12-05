@@ -39,6 +39,16 @@ def luces_no_regulables(cantidad, potencia=20, ubicacion="U00", primer_numero=1)
     return resultado
 
 
+def luces_regulables(potencias, tipo="incandescente", ubicacion="U00"):
+    """Luces regulables con las potencias dadas, en ese orden y con ids consecutivos."""
+    resultado = []
+    for potencia in potencias:
+        numero = len(resultado) + 1
+        nombre = f"Luz regulable {numero}"
+        resultado.append(Carga(f"C{numero:03d}", nombre, "iluminacion_regulable", tipo, potencia, ubicacion))
+    return resultado
+
+
 def motores(cantidad, tipo="persiana", ubicacion="U00", primer_numero=1):
     """Lista de motores iguales (sin potencia), con ids consecutivos."""
     resultado = []
@@ -108,7 +118,7 @@ def test_potencia_maxima_por_canal(catalogo, potencia, asignada):
 
 
 def test_limites_del_modulo_regulable(catalogo):
-    """RD-05 y RD-06 con el DIN-1DIMU4 (incremento 3): mínimo por canal y máximo por módulo."""
+    """RD-05 y RD-06 con el DIN-1DIMU4: mínimo por canal y máximo por módulo."""
     cargas = [
         Carga("C001", "Luz regulable 1", "iluminacion_regulable", "led", 40, "U00"),  # por debajo de 50 W
         Carga("C002", "Luz regulable 2", "iluminacion_regulable", "incandescente", 1000, "U00"),
@@ -119,6 +129,26 @@ def test_limites_del_modulo_regulable(catalogo):
     assert [i.regla for i in incidencias] == ["RD-05"]
     # 1000 + 1000 = 2000 W caben en un módulo de 2300 W; la tercera ya no, y va a otro módulo
     assert [[c.id_carga for c in m.canales] for m in modulos] == [["C002", "C003"], ["C004"]]
+
+
+def test_primero_las_cargas_de_mas_potencia(catalogo):
+    """Primer ajuste decreciente con el DIN-1DIMU4 (2300 W por módulo): 2 módulos en lugar de 3.
+
+    En el orden de entrada (250, 600, 900, 750, 900, 1150 W), el primer ajuste usaría 3 módulos,
+    porque el 1150 ya no cabría en ninguno. Ordenadas de mayor a menor caben en 2.
+    """
+    cargas = luces_regulables([250, 600, 900, 750, 900, 1150])
+    modulos, incidencias = asignar_cargas(crear_proyecto(cargas), catalogo)
+    assert incidencias == []
+    assert [[c.potencia_w for c in m.canales] for m in modulos] == [[1150, 900, 250], [900, 750, 600]]
+    assert [m.potencia_total_w() for m in modulos] == [2300, 2250]
+
+
+def test_con_la_misma_potencia_se_mantiene_el_orden_de_entrada(catalogo):
+    """La ordenación es estable: con potencias iguales, las cargas siguen en el orden en que se introdujeron."""
+    cargas = luces_no_regulables(3, potencia=20) + luces_no_regulables(1, potencia=60, primer_numero=4)
+    modulos, _ = asignar_cargas(crear_proyecto(cargas), catalogo)
+    assert [c.id_carga for c in modulos[0].canales] == ["C004", "C001", "C002", "C003"]
 
 
 # --- Red Cresnet (RC) ---------------------------------------------------------------
