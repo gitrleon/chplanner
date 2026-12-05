@@ -80,6 +80,7 @@ def test_una_carga_no_valida_no_se_anade(servicio_con_proyecto):
 
 # --- Funciones habilitadas en el incremento 2 ----------------------------------------
 
+
 def test_la_iluminacion_regulable_aun_no_se_admite(servicio_con_proyecto):
     servicio = servicio_con_proyecto
     assert not servicio.funcion_habilitada("iluminacion_regulable")
