@@ -80,24 +80,23 @@ def test_una_carga_no_valida_no_se_anade(servicio_con_proyecto):
 
 # --- Funciones habilitadas en el incremento 2 ----------------------------------------
 
-
-@pytest.mark.parametrize(
-    "funcion, tipo, potencia",
-    [
-        pytest.param("iluminacion_regulable", "led", 100, id="regulable"),
-        pytest.param("motor", "persiana", None, id="motor"),
-    ],
-)
-def test_en_el_incremento_2_solo_se_admite_la_iluminacion_no_regulable(servicio_con_proyecto, funcion, tipo, potencia):
+def test_la_iluminacion_regulable_aun_no_se_admite(servicio_con_proyecto):
     servicio = servicio_con_proyecto
-    assert servicio.funcion_habilitada("iluminacion_no_regulable")
-    assert not servicio.funcion_habilitada(funcion)
+    assert not servicio.funcion_habilitada("iluminacion_regulable")
     with pytest.raises(ErrorValidacion) as error:
-        servicio.anadir_carga("E01", "", funcion, tipo, potencia, "U00")
+        servicio.anadir_carga("E01", "", "iluminacion_regulable", "led", 100, "U00")
     assert "todavía no se puede añadir" in error.value.errores[0]
     with pytest.raises(ErrorValidacion):
-        servicio.anadir_varias_cargas("E01", 2, funcion, tipo, potencia, "U00")
+        servicio.anadir_varias_cargas("E01", 2, "iluminacion_regulable", "led", 100, "U00")
     assert servicio.proyecto.todas_las_cargas() == []
+
+
+def test_los_motores_ya_se_admiten(servicio_con_proyecto):
+    """Desde el incremento 4 se pueden añadir motores, sin potencia."""
+    servicio = servicio_con_proyecto
+    assert servicio.funcion_habilitada("motor")
+    servicio.anadir_varias_cargas("E01", 2, "motor", "persiana", None, "U00")
+    assert [carga.nombre for carga in servicio.proyecto.todas_las_cargas()] == ["Motor 1", "Motor 2"]
 
 
 def test_una_funcion_que_no_existe(servicio_con_proyecto):
