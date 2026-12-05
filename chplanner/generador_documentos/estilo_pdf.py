@@ -34,6 +34,7 @@ TEXTO_CENTRADO = ParagraphStyle("texto_centrado", parent=TEXTO, alignment=1)
 TEXTO_NEGRITA = ParagraphStyle("texto_negrita", parent=TEXTO, fontName="Helvetica-Bold")
 TEXTO_TOTAL = ParagraphStyle("texto_total", parent=TEXTO_NEGRITA, alignment=2, spaceBefore=4)
 TEXTO_GRIS = ParagraphStyle("texto_gris", parent=TEXTO, textColor=GRIS_TEXTO)
+TEXTO_DETALLE = ParagraphStyle("texto_detalle", parent=TEXTO_GRIS, spaceAfter=3, keepWithNext=1)
 CABECERA_TABLA = ParagraphStyle("cabecera_tabla", parent=TEXTO_NEGRITA, textColor=colors.white)
 CABECERA_TABLA_CENTRADA = ParagraphStyle("cabecera_tabla_centrada", parent=CABECERA_TABLA, alignment=1)
 TITULO_DOCUMENTO = ParagraphStyle(
@@ -106,15 +107,19 @@ def tabla(columnas, filas, anchos, centradas=()):
     return resultado
 
 
-def apartado(titulo, tabla_apartado):
-    """Título de apartado, su tabla y un espacio debajo, para separarlo del siguiente.
+def apartado(titulo, tabla_apartado, detalle=()):
+    """Título de apartado, líneas de detalle opcionales, su tabla y un espacio debajo, para separarlo del siguiente.
 
     El título no se separa de la tabla, ni de los títulos de sección que vayan
     justo antes, porque todos tienen keepWithNext: si no caben en la página,
     pasan juntos a la siguiente. Devuelve una lista de elementos: se añade con
     elementos += apartado(...).
     """
-    return [parrafo(titulo, TITULO_APARTADO), tabla_apartado, Spacer(1, 4 * mm)]
+    elementos = [parrafo(titulo, TITULO_APARTADO)]
+    for linea in detalle:
+        elementos.append(parrafo(linea, TEXTO_DETALLE))
+    elementos += [tabla_apartado, Spacer(1, 4 * mm)]
+    return elementos
 
 
 def _fila(valores, centradas, estilo, estilo_centrado):

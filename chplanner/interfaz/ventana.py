@@ -36,7 +36,7 @@ PASOS = [
 ]
 
 # Incremento de la versión actual, para mostrarlo en el menú.
-INCREMENTO = 5
+INCREMENTO = 6
 
 
 class Asistente:

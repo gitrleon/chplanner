@@ -100,6 +100,16 @@ def test_filas_de_las_fuentes(configuracion):
     ]
 
 
+def test_limites_de_una_subred_cresnet(configuracion):
+    """El garaje está a 35 m: con 16,2 W y cable 18AWG el máximo es 125,4 m; los 35 m de cable son el 8 % de 457 m."""
+    subred = configuracion["bridges"][0]["subredes"][0]
+    assert conexionado.limites_subred(subred, "18AWG", 457) == [
+        "Dispositivo más alejado: a 35 m del bridge. "
+        "Distancia máxima permitida de 125,4 m con 16,2 W y cable 18AWG (28 %)",
+        "Longitud agregada (suma de los tramos): 35 m de 457 m permitidos (8 %)",
+    ]
+
+
 def test_modulos_por_cuadro(configuracion):
     resultado = conexionado.modulos_por_cuadro(configuracion)
     assert [(ubicacion["nombre"], [modulo["id"] for modulo in modulos]) for ubicacion, modulos in resultado] == [

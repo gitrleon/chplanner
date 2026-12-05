@@ -41,7 +41,7 @@ def generar_conexionado(ruta_configuracion, ruta_pdf, catalogo):
     elementos = estilo_pdf.cabecera(TITULO, datos_comunes.datos_cabecera(configuracion, ruta_configuracion))
     contenido = "Contenido: 1. Red Cresnet · 2. Conexionado por cuadro · 3. Índice de cargas por estancia"
     elementos.append(estilo_pdf.parrafo(contenido, estilo_pdf.TEXTO_GRIS))
-    elementos += _seccion_red_cresnet(configuracion)
+    elementos += _seccion_red_cresnet(configuracion, catalogo)
     elementos += _seccion_conexionado_cuadro(configuracion, catalogo)
     elementos += _seccion_indice(configuracion)
 
@@ -49,8 +49,9 @@ def generar_conexionado(ruta_configuracion, ruta_pdf, catalogo):
     return estilo_pdf.generar_pdf(ruta_pdf, TITULO, elementos, texto_pie)
 
 
-def _seccion_red_cresnet(configuracion):
-    """Por cada bridge, sus subredes con los cuadros a los que llega el cable, después las fuentes."""
+def _seccion_red_cresnet(configuracion, catalogo):
+    """Por cada bridge, sus subredes con sus límites y los cuadros a los que llega el cable; después, las fuentes."""
+    longitud_agregada_maxima = catalogo.parametros_cresnet()["longitud_maxima_subred_m"]
     explicacion = (
         "Cada bridge conecta sus subredes Cresnet con el procesador por medio de Ethernet. "
         "Cada subred está alimentada por la fuente indicada en su título y en la tabla de fuentes."
@@ -65,11 +66,11 @@ def _seccion_red_cresnet(configuracion):
         for subred in bridge["subredes"]:
             titulo = (
                 f"Subred {subred['numero']} · fuente {subred['fuente']} · "
-                f"consumo {formatear_numero(subred['consumo_w'])} W · "
-                f"{formatear_numero(subred['longitud_agregada_m'])} m de cable en total"
+                f"consumo {formatear_numero(subred['consumo_w'])} W"
             )
+            detalle = limites_subred(subred, configuracion["calibre_cable"], longitud_agregada_maxima)
             tabla = estilo_pdf.tabla(COLUMNAS_SUBRED, filas_subred(subred), ANCHOS_SUBRED, centradas=(1, 3))
-            elementos += estilo_pdf.apartado(titulo, tabla)
+            elementos += estilo_pdf.apartado(titulo, tabla, detalle)
 
     elementos.append(estilo_pdf.parrafo("Fuentes de alimentación", estilo_pdf.TITULO_SUBSECCION))
     elementos.append(estilo_pdf.tabla(COLUMNAS_FUENTES, filas_fuentes(configuracion), ANCHOS_FUENTES))
@@ -101,6 +102,34 @@ def _seccion_indice(configuracion):
         tabla = estilo_pdf.tabla(COLUMNAS_INDICE, filas, ANCHOS_INDICE, centradas=(2, 3))
         elementos += estilo_pdf.apartado(estancia, tabla)
     return elementos
+
+
+def limites_subred(subred, calibre_cable, longitud_agregada_maxima):
+    """Dos líneas con los límites de la subred, para comprobar en la obra el cable que se tiende de verdad.
+
+    Las distancias del proyecto son estimaciones: el cable real hasta el cuadro
+    más lejano no debe pasar de la distancia máxima permitida y la suma de
+    todos los tramos, de la longitud agregada máxima. Como en la pantalla de
+    resultados, el porcentaje no se escribe cuando el valor es 0.
+    """
+    distancia = subred["distancia_maxima_m"]
+    maxima = subred["longitud_maxima_m"]
+    linea_distancia = (
+        f"Dispositivo más alejado: a {formatear_numero(distancia)} m del bridge. "
+        f"Distancia máxima permitida de {formatear_numero(maxima)} m con {formatear_numero(subred['consumo_w'])} W "
+        f"y cable {calibre_cable}"
+    )
+    if distancia > 0:
+        linea_distancia += f" ({formatear_numero(100 * distancia / maxima, 0)} %)"
+
+    agregada = subred["longitud_agregada_m"]
+    linea_agregada = (
+        f"Longitud agregada (suma de los tramos): {formatear_numero(agregada)} m "
+        f"de {formatear_numero(longitud_agregada_maxima, 0)} m permitidos"
+    )
+    if agregada > 0:
+        linea_agregada += f" ({formatear_numero(100 * agregada / longitud_agregada_maxima, 0)} %)"
+    return [linea_distancia, linea_agregada]
 
 
 def filas_subred(subred):

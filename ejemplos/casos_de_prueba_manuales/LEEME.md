@@ -1,10 +1,10 @@
 # Casos de prueba manuales
 
-Proyectos para comprobar a mano, en la pantalla de resultados (paso 4) o con
+Proyectos para comprobar a mano en la pantalla de resultados (paso 4) o con
 `python -m chplanner <fichero>`, que el motor de reglas respeta todos los
-límites y que informa de los errores, y que el listado de materiales (paso 5
-o `--listado`) coincide con la configuración calculada. Complementan las
-pruebas automáticas de `tests/`.
+límites y que informa de los errores, se crea el listado de materiales y el
+documento de conexionado (paso 5, `--listado` o `--conexionado`) y todo coincide con
+la configuración calculada.
 
 Cada proyecto está en su propia carpeta, como los guarda la aplicación. Para
 abrirlos desde la aplicación, copia las carpetas a `CHPlanner/proyectos` o
@@ -90,3 +90,31 @@ cada PDF se comprueba que:
 Si el PDF está abierto en el visor y se vuelve a generar, se avisa con «No se
 puede escribir …: ciérralo si está abierto en otro programa.» y la aplicación
 sigue funcionando.
+
+
+## Documento de conexionado (incremento 6)
+
+Con `python -m chplanner <fichero> --conexionado`, o con el botón «Generar PDF»
+del documento de conexionado en el paso 5, se genera el PDF en la carpeta
+`documentacion` del proyecto. En cada PDF se comprueba que:
+
+- en la red Cresnet, cada subred muestra los cuadros a los que llega, con sus
+  módulos, y los mismos datos que la pantalla de resultados: fuente, consumo,
+  dispositivo más alejado frente a la distancia máxima permitida y longitud
+  agregada frente a 457 m.
+- en el conexionado por cuadro, cada carga del proyecto aparece una sola vez,
+  en el módulo y el canal que muestra el paso 4, y los canales sin carga
+  aparecen como libres.
+- en el índice, cada carga aparece una vez, en su estancia, con el mismo
+  cuadro, módulo y canal que en el conexionado por cuadro.
+
+| Caso | Resultado esperado |
+|---|---|
+| 01–06, 10–17, 21 | Se genera el PDF. Los casos grandes ocupan varias páginas (el 06, unas 33) y la cabecera de las tablas largas se repite en cada página |
+| 07, 08, 09, 18, 19 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el conexionado.» · código de salida 1 |
+| 20 | No se calcula · código de salida 2 |
+| 14 | Dos bridges: B01 en el cuadro principal y B02 en la casa de invitados, cada uno con su fuente |
+| 15 | Una subred con los módulos de 4 plantas (400 m de cable) y otra con la planta 5 |
+| 21 | Los nombres con `&`, `<` y `>` salen tal cual en las tres secciones |
+
+Los dos documentos se pueden generar a la vez con `--listado --conexionado`.
