@@ -13,8 +13,9 @@ Dentro de la pestaña de una función habilitada hay dos paneles:
   cada una (sus datos pasan al formulario) y otro para eliminarla.
 
 Solo se pueden introducir cargas de las funciones habilitadas en el servicio
-(en el incremento 2, la iluminación no regulable). Las demás pestañas se ven
-en gris y, al abrirlas, indican en qué incremento estarán disponibles.
+(la iluminación no regulable y los motores). Las demás
+pestañas se ven en gris y, al abrirlas, indican en qué incremento estarán
+disponibles.
 
 Las ubicaciones de montaje se gestionan en el paso 2; aquí solo se elige una.
 
