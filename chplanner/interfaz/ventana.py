@@ -35,9 +35,6 @@ PASOS = [
     (5, "Documentación", "description"),
 ]
 
-# Incremento de la versión actual, para mostrarlo en el menú.
-INCREMENTO = 4
-
 
 class Asistente:
     """Guarda el estado de la interfaz: qué paso se ve y qué estancia y pestaña están elegidas.
@@ -124,7 +121,8 @@ def mostrar_menu(asistente):
         if not asistente.paso_disponible(numero):
             boton.disable()
     ui.space()
-    ui.label(f"Versión {VERSION} · incremento {INCREMENTO}").classes("text-caption text-grey-7")
+    # ui.label(f"Versión {VERSION} · incremento {INCREMENTO}").classes("text-caption text-grey-7")
+    ui.label(f"Versión {VERSION}").classes("text-caption text-grey-7")
 
 
 def crear_accion_ir_al_paso(asistente, numero):

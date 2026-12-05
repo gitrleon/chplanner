@@ -1,0 +1,70 @@
+{
+  "proyecto": {
+    "nombre": "28 Primer ajuste decreciente con regulables",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz regulable 1",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 250,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz regulable 2",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 600,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Luz regulable 3",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 900,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Luz regulable 4",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 750,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C005",
+          "nombre": "Luz regulable 5",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 900,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Luz regulable 6",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "incandescente",
+          "potencia_w": 1150,
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}

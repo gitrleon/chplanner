@@ -1,0 +1,694 @@
+{
+  "proyecto": {
+    "nombre": "31 Subred con 20 módulos regulables",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz regulable 1",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz regulable 2",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Luz regulable 3",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Luz regulable 4",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C005",
+          "nombre": "Luz regulable 5",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Luz regulable 6",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C007",
+          "nombre": "Luz regulable 7",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C008",
+          "nombre": "Luz regulable 8",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C009",
+          "nombre": "Luz regulable 9",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C010",
+          "nombre": "Luz regulable 10",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C011",
+          "nombre": "Luz regulable 11",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C012",
+          "nombre": "Luz regulable 12",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C013",
+          "nombre": "Luz regulable 13",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C014",
+          "nombre": "Luz regulable 14",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C015",
+          "nombre": "Luz regulable 15",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C016",
+          "nombre": "Luz regulable 16",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C017",
+          "nombre": "Luz regulable 17",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C018",
+          "nombre": "Luz regulable 18",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C019",
+          "nombre": "Luz regulable 19",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C020",
+          "nombre": "Luz regulable 20",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C021",
+          "nombre": "Luz regulable 21",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C022",
+          "nombre": "Luz regulable 22",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C023",
+          "nombre": "Luz regulable 23",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C024",
+          "nombre": "Luz regulable 24",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C025",
+          "nombre": "Luz regulable 25",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C026",
+          "nombre": "Luz regulable 26",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C027",
+          "nombre": "Luz regulable 27",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C028",
+          "nombre": "Luz regulable 28",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C029",
+          "nombre": "Luz regulable 29",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C030",
+          "nombre": "Luz regulable 30",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C031",
+          "nombre": "Luz regulable 31",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C032",
+          "nombre": "Luz regulable 32",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C033",
+          "nombre": "Luz regulable 33",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C034",
+          "nombre": "Luz regulable 34",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C035",
+          "nombre": "Luz regulable 35",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C036",
+          "nombre": "Luz regulable 36",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C037",
+          "nombre": "Luz regulable 37",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C038",
+          "nombre": "Luz regulable 38",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C039",
+          "nombre": "Luz regulable 39",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C040",
+          "nombre": "Luz regulable 40",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C041",
+          "nombre": "Luz regulable 41",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C042",
+          "nombre": "Luz regulable 42",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C043",
+          "nombre": "Luz regulable 43",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C044",
+          "nombre": "Luz regulable 44",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C045",
+          "nombre": "Luz regulable 45",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C046",
+          "nombre": "Luz regulable 46",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C047",
+          "nombre": "Luz regulable 47",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C048",
+          "nombre": "Luz regulable 48",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C049",
+          "nombre": "Luz regulable 49",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C050",
+          "nombre": "Luz regulable 50",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C051",
+          "nombre": "Luz regulable 51",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C052",
+          "nombre": "Luz regulable 52",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C053",
+          "nombre": "Luz regulable 53",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C054",
+          "nombre": "Luz regulable 54",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C055",
+          "nombre": "Luz regulable 55",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C056",
+          "nombre": "Luz regulable 56",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C057",
+          "nombre": "Luz regulable 57",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C058",
+          "nombre": "Luz regulable 58",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C059",
+          "nombre": "Luz regulable 59",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C060",
+          "nombre": "Luz regulable 60",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C061",
+          "nombre": "Luz regulable 61",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C062",
+          "nombre": "Luz regulable 62",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C063",
+          "nombre": "Luz regulable 63",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C064",
+          "nombre": "Luz regulable 64",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C065",
+          "nombre": "Luz regulable 65",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C066",
+          "nombre": "Luz regulable 66",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C067",
+          "nombre": "Luz regulable 67",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C068",
+          "nombre": "Luz regulable 68",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C069",
+          "nombre": "Luz regulable 69",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C070",
+          "nombre": "Luz regulable 70",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C071",
+          "nombre": "Luz regulable 71",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C072",
+          "nombre": "Luz regulable 72",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C073",
+          "nombre": "Luz regulable 73",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C074",
+          "nombre": "Luz regulable 74",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C075",
+          "nombre": "Luz regulable 75",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C076",
+          "nombre": "Luz regulable 76",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C077",
+          "nombre": "Luz regulable 77",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C078",
+          "nombre": "Luz regulable 78",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C079",
+          "nombre": "Luz regulable 79",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C080",
+          "nombre": "Luz regulable 80",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C081",
+          "nombre": "Luz regulable 81",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C082",
+          "nombre": "Luz regulable 82",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C083",
+          "nombre": "Luz regulable 83",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C084",
+          "nombre": "Luz regulable 84",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 60,
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}

@@ -63,9 +63,26 @@ la red Cresnet.
 
 | Código | Significado | Casos |
 |---|---|---|
-| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17, 21-24, 26 |
-| 1 | Configuración no válida | 07, 08, 09, 18, 19, 25 |
+| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17, 21-24, 26-28, 31 |
+| 1 | Configuración no válida | 07, 08, 09, 18, 19, 25, 29, 30 |
 | 2 | No se puede calcular | 20 |
+
+
+## Iluminación regulable (incremento 3)
+
+Las luces regulables van a módulos DIN-1DIMU4 de 4 canales: cada canal admite
+de 50 W a 1150 W en LED y de 15 W a 1150 W en incandescente, y el módulo, 2300 W
+en total. Consumen 0,6 W en la red Cresnet. Dentro de cada cuadro, las cargas
+se colocan de mayor a menor potencia (primer ajuste decreciente).
+
+| Caso | Contenido | Resultado esperado |
+|---|---|---|
+| 27_regulables_vivienda | 3 estancias en dos cuadros: 7 luces regulables, 5 on/off y 3 motores | Válida · MC4-R · 3 DIN-1DIMU4, 2 DIN-8SW8-I y 2 DIN-2MC2 · en el cuadro principal, las regulables del salón y del comedor van ordenadas por potencia: 300, 200, 150 y 100 W en el primer módulo y 60 W en el segundo |
+| 28_rd_regulables_primer_ajuste_decreciente | 6 regulables de 250, 600, 900, 750, 900 y 1150 W | 2 DIN-1DIMU4: 1150 + 900 + 250 = 2300 W y 900 + 750 + 600 = 2250 W. Con el orden de entrada habrían hecho falta 3 |
+| 29_rd05_regulable_por_debajo_del_minimo | Una LED regulable de 100 W y otra de 40 W | **Error RD-05**: 40 W no llega a los 50 W mínimos por canal · la de 100 W sí se asigna |
+| 30_rd04_regulable_por_encima_del_maximo | Una regulable de 1150 W y otra de 1200 W | **Error RD-04**: 1200 W supera los 1150 W por canal · la de 1150 W, justo en el límite, sí se asigna |
+| 31_rc01_regulables_20_dispositivos | 84 LED regulables de 60 W = 21 módulos | Subred 1 con 20 módulos (12 W): el límite es el número de dispositivos (RC-01), no el consumo · el módulo 21 va a la subred 2 |
+
 
 ## Motores (incremento 4)
 
@@ -97,8 +114,8 @@ cada PDF se comprueba que:
 
 | Caso | Resultado esperado |
 |---|---|
-| 01–06, 10–17, 22-24, 26 | Se genera el PDF, de una página |
-| 07, 08, 09, 18, 19, 25 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el listado.» · código de salida 1 |
+| 01–06, 10–17, 22-24, 26-28, 31 | Se genera el PDF, de una página |
+| 07, 08, 09, 18, 19, 25, 29, 30 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el listado.» · código de salida 1 |
 | 20 | No se calcula, así que tampoco se genera el listado · código de salida 2 |
 | 15 | Detalle con 6 cuadros: el principal (procesador, bridge y fuente) y las 5 plantas con un módulo cada una |
 | 21_listado_caracteres_y_saltos | Nombres con `&`, `<` y `>` (proyecto, estancia y cuadros) y 13 cuadros: los nombres salen tal cual, sin errores, y el detalle pasa a una segunda página sin separar ningún cuadro de su tabla · 32 equipos |
@@ -126,8 +143,8 @@ del documento de conexionado en el paso 5, se genera el PDF en la carpeta
 
 | Caso | Resultado esperado |
 |---|---|
-| 01–06, 10–17, 21-24, 26 | Se genera el PDF. Los casos grandes ocupan varias páginas (el 06, unas 33) y la cabecera de las tablas largas se repite en cada página |
-| 07, 08, 09, 18, 19, 25 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el conexionado.» · código de salida 1 |
+| 01–06, 10–17, 21-24, 26-28, 31 | Se genera el PDF. Los casos grandes ocupan varias páginas (el 06, unas 33) y la cabecera de las tablas largas se repite en cada página |
+| 07, 08, 09, 18, 19, 25, 29, 30 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el conexionado.» · código de salida 1 |
 | 20 | No se calcula · código de salida 2 |
 | 14 | Dos bridges: B01 en el cuadro principal y B02 en la casa de invitados, cada uno con su fuente |
 | 15 | Una subred con los módulos de 4 plantas (400 m de cable) y otra con la planta 5 |

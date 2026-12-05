@@ -1,0 +1,189 @@
+{
+  "proyecto": {
+    "nombre": "22 Vivienda con persianas y estores",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    },
+    {
+      "id": "U01",
+      "nombre": "Cuadro planta primera",
+      "distancia_m": 20
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Luz on/off 3",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Luz on/off 4",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C005",
+          "nombre": "Motor 1",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Motor 2",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C007",
+          "nombre": "Motor 3",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "nombre": "Cocina",
+      "cargas": [
+        {
+          "id": "C008",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C009",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C010",
+          "nombre": "Luz on/off 3",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C011",
+          "nombre": "Motor 1",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "nombre": "Dormitorio principal",
+      "cargas": [
+        {
+          "id": "C012",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C013",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C014",
+          "nombre": "Motor 1",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C015",
+          "nombre": "Motor 2",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C016",
+          "nombre": "Motor 3",
+          "funcion": "motor",
+          "tipo_motor": "estor",
+          "ubicacion": "U01"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "nombre": "Dormitorio 2",
+      "cargas": [
+        {
+          "id": "C017",
+          "nombre": "Luz on/off 1",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C018",
+          "nombre": "Luz on/off 2",
+          "funcion": "iluminacion_no_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 20,
+          "ubicacion": "U01"
+        },
+        {
+          "id": "C019",
+          "nombre": "Motor 1",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U01"
+        }
+      ]
+    }
+  ]
+}
