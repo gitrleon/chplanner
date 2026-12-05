@@ -39,6 +39,14 @@ def luces_no_regulables(cantidad, potencia=20, ubicacion="U00", primer_numero=1)
     return resultado
 
 
+def motores(cantidad, tipo="persiana", ubicacion="U00", primer_numero=1):
+    """Lista de motores iguales (sin potencia), con ids consecutivos."""
+    resultado = []
+    for numero in range(primer_numero, primer_numero + cantidad):
+        resultado.append(Carga(f"C{numero:03d}", f"Motor {numero}", "motor", tipo, None, ubicacion))
+    return resultado
+
+
 # --- Reglas de módulos (RD) ------------------------------------------------------
 
 
@@ -62,6 +70,22 @@ def test_cada_ubicacion_y_cada_funcion_tienen_sus_propios_modulos(catalogo):
         ("DIN-2MC2", "U00", 1),
         ("DIN-8SW8-I", "U01", 1),
     ]
+
+
+def test_los_motores_van_de_dos_en_dos_a_modulos_din_2mc2(catalogo):
+    """RD-01 y RD-03 con motores: 5 motores (persianas y estores) ocupan 3 DIN-2MC2 de 2 canales.
+
+    Los motores no llevan potencia: el DIN-2MC2 no tiene límites de potencia en el catálogo.
+    """
+    cargas = motores(3) + motores(2, tipo="estor", primer_numero=4)
+    modulos, incidencias = asignar_cargas(crear_proyecto(cargas), catalogo)
+    assert incidencias == []
+    assert [(m.modelo, [c.id_carga for c in m.canales]) for m in modulos] == [
+        ("DIN-2MC2", ["C001", "C002"]),
+        ("DIN-2MC2", ["C003", "C004"]),
+        ("DIN-2MC2", ["C005"]),
+    ]
+    assert modulos[1].canales[1].tipo == "estor"
 
 
 @pytest.mark.parametrize(
@@ -306,6 +330,24 @@ def test_se_elige_el_procesador_mas_pequeno_que_cumple_los_limites(catalogo, luc
     assert limites["cargas_iluminacion"] >= luces
 
 
+@pytest.mark.parametrize(
+    "numero_motores, procesador",
+    [
+        pytest.param(50, "MC4-R", id="50-motores-caben-en-el-mas-pequeno"),
+        pytest.param(51, "CP4-R", id="51-motores-necesitan-el-mayor"),
+        pytest.param(101, None, id="101-motores-no-caben-en-ninguno"),
+    ],
+)
+def test_limite_de_persianas_y_cortinas(catalogo, numero_motores, procesador):
+    """RS-02 y RS-03: el MC4-R y el DIN-AP4-R admiten 50 persianas y cortinas, y el CP4-R, 100."""
+    proyecto = crear_proyecto(motores(numero_motores))
+    modelo, _, _, incidencias = seleccionar_procesador(proyecto, 1, catalogo)
+    assert modelo == procesador
+    if procesador is None:
+        assert [i.regla for i in incidencias] == ["RS-03"]
+        assert "persianas y cortinas: 101 (máximo 100)" in incidencias[0].mensaje
+
+
 def test_ningun_procesador_basta_con_15_bridges(catalogo):
     """RS-03: todos los procesadores admiten como máximo 14 bridges."""
     modelo, _, _, incidencias = seleccionar_procesador(crear_proyecto([]), 15, catalogo)
@@ -331,6 +373,26 @@ def test_calculo_completo_de_una_vivienda(catalogo):
     assert configuracion.procesador == "MC4-R"
     assert configuracion.recursos_requeridos["cargas_iluminacion"] == 13
     assert configuracion.es_valida()
+
+
+def test_calculo_completo_con_luces_y_motores(catalogo):
+    """Los DIN-2MC2 consumen 3 W en la red Cresnet (RC-03): 4 luces y 37 motores son 1 DIN-8SW8-I y 19 DIN-2MC2.
+
+    En la subred 1 caben el módulo de luces (5,4 W) y 16 de motores (48 W): 53,4 W de 54 W; los otros 3, en la 2.
+    """
+    configuracion = calculo_configuracion.calcular(
+        crear_proyecto(luces_no_regulables(4) + motores(37, primer_numero=5)), catalogo
+    )
+    assert configuracion.es_valida()
+    assert configuracion.cantidades() == {
+        "MC4-R": 1,
+        "DIN-CENCN-2-POE": 1,
+        "DIN-PWS60": 2,
+        "DIN-8SW8-I": 1,
+        "DIN-2MC2": 19,
+    }
+    assert [len(subred.modulos()) for subred in configuracion.bridges[0].subredes] == [17, 3]
+    assert configuracion.recursos_requeridos["persianas_cortinas"] == 37
 
 
 def test_un_error_no_detiene_el_calculo(catalogo):

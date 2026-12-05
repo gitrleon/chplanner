@@ -18,7 +18,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from nicegui import ui
 
 from chplanner.dominio.configuracion import NIVEL_ERROR
-from chplanner.formato_numeros import formatear_numero
+from chplanner.formato_numeros import formatear_numero, formatear_potencia
 from chplanner.interfaz.componentes import avisar, mostrar_errores
 from chplanner.servicio_proyecto import ErrorValidacion
 
@@ -171,9 +171,11 @@ def titulo_modulo(asistente, modulo):
     """Ejemplo: "M01 · DIN-8SW8-I · Cuadro principal de domótica · 6/8 canales · 120 W · B01, subred 1"."""
     ubicacion = asistente.servicio.proyecto.buscar_ubicacion(modulo.ubicacion)
     canales = f"{len(modulo.canales)}/{modulo.numero_canales} canales"
-    potencia = f"{formatear_numero(modulo.potencia_total_w(), 0)} W"
-    red = f"{modulo.bridge}, subred {modulo.subred}"
-    return f"{modulo.id} · {modulo.modelo} · {ubicacion.nombre} · {canales} · {potencia} · {red}"
+    titulo = f"{modulo.id} · {modulo.modelo} · {ubicacion.nombre} · {canales}"
+    # Los módulos de motores no muestran potencia: los motores no la llevan (RD-06)
+    if asistente.servicio.catalogo.requiere_potencia(modulo.funcion):
+        titulo += f" · {formatear_potencia(modulo.potencia_total_w())}"
+    return f"{titulo} · {modulo.bridge}, subred {modulo.subred}"
 
 
 def filas_canales(asistente, modulo):
@@ -186,7 +188,7 @@ def filas_canales(asistente, modulo):
                 "carga": f"{canal.id_carga} · {canal.nombre_carga}",
                 "estancia": canal.estancia,
                 "tipo": tipos[canal.tipo],
-                "potencia": f"{formatear_numero(canal.potencia_w, 0)} W",
+                "potencia": formatear_potencia(canal.potencia_w),
             }
         )
     for numero in range(len(modulo.canales) + 1, modulo.numero_canales + 1):

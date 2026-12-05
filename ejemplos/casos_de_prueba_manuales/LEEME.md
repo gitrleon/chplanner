@@ -63,9 +63,25 @@ la red Cresnet.
 
 | Código | Significado | Casos |
 |---|---|---|
-| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17, 21 |
-| 1 | Configuración no válida | 07, 08, 09, 18, 19 |
+| 0 | Configuración válida (puede tener avisos) | 01–06, 10–17, 21-24, 26 |
+| 1 | Configuración no válida | 07, 08, 09, 18, 19, 25 |
 | 2 | No se puede calcular | 20 |
+
+## Motores (incremento 4)
+
+Los motores de 230 V (persianas y estores) no llevan potencia y van a módulos
+DIN-2MC2 de 2 canales que consumen 3 W en la red Cresnet. En el procesador
+cuentan como «persianas y cortinas»: 50 como máximo en el MC4-R y el
+DIN-AP4-R, y 100 en el CP4-R.
+
+| Caso | Contenido | Resultado esperado |
+|---|---|---|
+| 22_motores_vivienda | 4 estancias en dos cuadros: 11 luces, 7 persianas y 1 estor | Válida · MC4-R · 2 DIN-8SW8-I y 4 DIN-2MC2 (2 en cada cuadro) · persianas y cortinas 8 / 50 · en el paso 4 y en el conexionado, los motores aparecen sin potencia («—») |
+| 23_rs_mc4r_50_motores | 50 persianas | MC4-R al límite de persianas y cortinas (50 / 50) · 25 DIN-2MC2 |
+| 24_rs_cp4r_51_motores | 51 persianas | CP4-R (51 / 100): el DIN-AP4-R también admite solo 50 |
+| 25_rs03_101_motores | 101 persianas | **Error RS-03**: persianas y cortinas 101 (máximo 100) · no se generan los documentos |
+| 26_rc_motores_dos_subredes | 4 luces y 37 persianas | 1 DIN-8SW8-I y 19 DIN-2MC2 · subred 1: 17 módulos, 53,4 W de 54 W · subred 2: los otros 3 · 2 fuentes |
+
 
 ## Listado de materiales (incremento 5)
 
@@ -81,8 +97,8 @@ cada PDF se comprueba que:
 
 | Caso | Resultado esperado |
 |---|---|
-| 01–06, 10–17 | Se genera el PDF, de una página |
-| 07, 08, 09, 18, 19 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el listado.» · código de salida 1 |
+| 01–06, 10–17, 22-24, 26 | Se genera el PDF, de una página |
+| 07, 08, 09, 18, 19, 25 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el listado.» · código de salida 1 |
 | 20 | No se calcula, así que tampoco se genera el listado · código de salida 2 |
 | 15 | Detalle con 6 cuadros: el principal (procesador, bridge y fuente) y las 5 plantas con un módulo cada una |
 | 21_listado_caracteres_y_saltos | Nombres con `&`, `<` y `>` (proyecto, estancia y cuadros) y 13 cuadros: los nombres salen tal cual, sin errores, y el detalle pasa a una segunda página sin separar ningún cuadro de su tabla · 32 equipos |
@@ -110,8 +126,8 @@ del documento de conexionado en el paso 5, se genera el PDF en la carpeta
 
 | Caso | Resultado esperado |
 |---|---|
-| 01–06, 10–17, 21 | Se genera el PDF. Los casos grandes ocupan varias páginas (el 06, unas 33) y la cabecera de las tablas largas se repite en cada página |
-| 07, 08, 09, 18, 19 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el conexionado.» · código de salida 1 |
+| 01–06, 10–17, 21-24, 26 | Se genera el PDF. Los casos grandes ocupan varias páginas (el 06, unas 33) y la cabecera de las tablas largas se repite en cada página |
+| 07, 08, 09, 18, 19, 25 | **No se genera**: «La configuración no es válida: corrige los errores antes de generar el conexionado.» · código de salida 1 |
 | 20 | No se calcula · código de salida 2 |
 | 14 | Dos bridges: B01 en el cuadro principal y B02 en la casa de invitados, cada uno con su fuente |
 | 15 | Una subred con los módulos de 4 plantas (400 m de cable) y otra con la planta 5 |

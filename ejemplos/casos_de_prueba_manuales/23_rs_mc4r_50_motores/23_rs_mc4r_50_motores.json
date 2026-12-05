@@ -1,0 +1,372 @@
+{
+  "proyecto": {
+    "nombre": "23 Procesador MC4-R al límite de persianas (50 motores)",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Motor 1",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Motor 2",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C003",
+          "nombre": "Motor 3",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C004",
+          "nombre": "Motor 4",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C005",
+          "nombre": "Motor 5",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C006",
+          "nombre": "Motor 6",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C007",
+          "nombre": "Motor 7",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C008",
+          "nombre": "Motor 8",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C009",
+          "nombre": "Motor 9",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C010",
+          "nombre": "Motor 10",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C011",
+          "nombre": "Motor 11",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C012",
+          "nombre": "Motor 12",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C013",
+          "nombre": "Motor 13",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C014",
+          "nombre": "Motor 14",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C015",
+          "nombre": "Motor 15",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C016",
+          "nombre": "Motor 16",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C017",
+          "nombre": "Motor 17",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C018",
+          "nombre": "Motor 18",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C019",
+          "nombre": "Motor 19",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C020",
+          "nombre": "Motor 20",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C021",
+          "nombre": "Motor 21",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C022",
+          "nombre": "Motor 22",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C023",
+          "nombre": "Motor 23",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C024",
+          "nombre": "Motor 24",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C025",
+          "nombre": "Motor 25",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C026",
+          "nombre": "Motor 26",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C027",
+          "nombre": "Motor 27",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C028",
+          "nombre": "Motor 28",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C029",
+          "nombre": "Motor 29",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C030",
+          "nombre": "Motor 30",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C031",
+          "nombre": "Motor 31",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C032",
+          "nombre": "Motor 32",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C033",
+          "nombre": "Motor 33",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C034",
+          "nombre": "Motor 34",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C035",
+          "nombre": "Motor 35",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C036",
+          "nombre": "Motor 36",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C037",
+          "nombre": "Motor 37",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C038",
+          "nombre": "Motor 38",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C039",
+          "nombre": "Motor 39",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C040",
+          "nombre": "Motor 40",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C041",
+          "nombre": "Motor 41",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C042",
+          "nombre": "Motor 42",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C043",
+          "nombre": "Motor 43",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C044",
+          "nombre": "Motor 44",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C045",
+          "nombre": "Motor 45",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C046",
+          "nombre": "Motor 46",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C047",
+          "nombre": "Motor 47",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C048",
+          "nombre": "Motor 48",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C049",
+          "nombre": "Motor 49",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C050",
+          "nombre": "Motor 50",
+          "funcion": "motor",
+          "tipo_motor": "persiana",
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}
