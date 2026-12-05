@@ -16,3 +16,10 @@ def formatear_numero(valor, decimales=1):
     if "." in texto:
         texto = texto.rstrip("0").rstrip(".")
     return texto.replace(".", ",")
+
+
+def formatear_potencia(valor):
+    """Potencia en vatios para mostrar: "40 W", "7,5 W". Los motores no llevan potencia (None): "—"."""
+    if valor is None:
+        return "—"
+    return f"{formatear_numero(valor)} W"

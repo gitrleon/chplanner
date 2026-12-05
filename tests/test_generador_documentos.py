@@ -127,6 +127,15 @@ def test_canales_de_un_modulo_con_canales_libres(configuracion, catalogo):
     assert filas[7] == (8, conexionado.TEXTO_LIBRE, "", "", "")
 
 
+def test_canales_de_un_modulo_de_motores(servicio_con_proyecto, catalogo):
+    """Los motores no llevan potencia: en su columna sale «—» y no «— W»."""
+    servicio = servicio_con_proyecto
+    servicio.anadir_varias_cargas("E01", 1, "motor", "persiana", None, "U00")
+    configuracion = servicio.calcular_configuracion().a_diccionario()
+    filas = conexionado.filas_canales(configuracion["modulos"][0], catalogo)
+    assert filas == [(1, "C001 · Motor 1", "Salón", "Persiana", "—"), (2, conexionado.TEXTO_LIBRE, "", "", "")]
+
+
 def test_indice_de_cargas_por_estancia(servicio_con_proyecto):
     """Las estancias salen en el orden de su primera carga (no por orden alfabético) y cada carga dice dónde está."""
     servicio = servicio_con_proyecto

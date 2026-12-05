@@ -19,7 +19,7 @@ Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 from reportlab.lib.units import mm
 from reportlab.platypus import Spacer
 
-from chplanner.formato_numeros import formatear_numero
+from chplanner.formato_numeros import formatear_numero, formatear_potencia
 from chplanner.generador_documentos import datos_comunes, estilo_pdf
 
 TITULO = "Documento de conexionado"
@@ -199,7 +199,7 @@ def filas_canales(modulo, catalogo):
                     f"{carga['id_carga']} · {carga['nombre_carga']}",
                     carga["estancia"],
                     tipos[carga["tipo"]],
-                    f"{formatear_numero(carga['potencia_w'])} W",
+                    formatear_potencia(carga["potencia_w"]),
                 )
             )
     return filas
