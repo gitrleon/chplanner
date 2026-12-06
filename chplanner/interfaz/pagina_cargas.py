@@ -196,9 +196,7 @@ def mostrar_cargas_de_funcion(asistente, estancia, funcion):
     """Contenido de una pestaña habilitada: formulario a la izquierda y lista a la derecha."""
     catalogo = asistente.servicio.catalogo
     if not catalogo.requiere_potencia(funcion):
-        ui.label("En los motores no se pide la potencia: su consumo no se tiene en cuenta (regla RD-06).").classes(
-            "text-grey-7"
-        )
+        ui.label("En los motores no se pide la potencia: su consumo no se tiene en cuenta.").classes("text-grey-7")
 
     with ui.row().classes("w-full gap-4 items-start no-wrap"):
         with ui.card().classes("w-80 shrink-0").props("flat bordered"):

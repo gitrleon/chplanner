@@ -425,6 +425,21 @@ def test_calculo_completo_con_luces_y_motores(catalogo):
     assert configuracion.recursos_requeridos["persianas_cortinas"] == 37
 
 
+def test_con_una_fuente_para_dos_subredes_la_longitud_se_calcula_con_las_dos(catalogo):
+    """RC-03 y RC-05: 1 DIN-8SW8-I y 20 DIN-1DIMU4 llenan la subred 1 por número de dispositivos (RC-01).
+
+    El módulo 21 va a la subred 2. Entre las dos consumen 17,4 W, así que una sola fuente las alimenta,
+    y la longitud máxima de las dos se calcula con esos 17,4 W, no con el consumo de cada una.
+    """
+    cargas = luces_no_regulables(1) + luces_regulables([60] * 80)
+    configuracion = calculo_configuracion.calcular(crear_proyecto(cargas), catalogo)
+    subred_1, subred_2 = configuracion.bridges[0].subredes
+    assert len(configuracion.fuentes) == 1
+    assert (subred_1.consumo_w(), subred_2.consumo_w()) == (16.8, 0.6)
+    assert subred_1.consumo_calculo_longitud_w == subred_2.consumo_calculo_longitud_w == 17.4
+    assert subred_1.longitud_maxima_m == subred_2.longitud_maxima_m
+
+
 def test_un_error_no_detiene_el_calculo(catalogo):
     """La luz de 2400 W no cabe en ningún canal (RD-04), pero el resto se calcula y se informa del error."""
     cargas = luces_no_regulables(2)

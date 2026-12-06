@@ -261,6 +261,7 @@ class _Distribucion:
             subred.cuadros.append(cuadro)
         cuadro.modulos.append(modulo.id)
         cuadro.consumo_w = round(cuadro.consumo_w + modulo.consumo_cresnet_w, 2)
+        subred.consumo_calculo_longitud_w = subred.consumo_w()
         subred.longitud_maxima_m = longitud_maxima_m(subred.consumo_w(), self.resistencia, self.parametros)
         modulo.bridge = bridge.id
         modulo.subred = subred.numero
@@ -285,7 +286,9 @@ class _Distribucion:
             if consumo <= self.max_consumo and distancia <= maxima_compartida:
                 fuentes.append(self.nueva_fuente(len(fuentes) + 1, bridge, bridge.subredes))
                 for subred in bridge.subredes:
-                    subred.longitud_maxima_m = maxima_compartida  # la corriente de las dos sale de la misma fuente
+                    # La corriente de las dos subredes sale de la misma fuente: la longitud se calcula con las dos
+                    subred.longitud_maxima_m = maxima_compartida
+                    subred.consumo_calculo_longitud_w = round(consumo, 2)
             else:
                 for subred in bridge.subredes:
                     fuentes.append(self.nueva_fuente(len(fuentes) + 1, bridge, [subred]))
@@ -322,7 +325,7 @@ class _Distribucion:
                             NIVEL_AVISO,
                             "RC-05",
                             f"La subred {subred.numero} de {bridge.id} llega a {distancia} m y, con un consumo de "
-                            f"{subred.consumo_w()} W, su máximo es {subred.longitud_maxima_m:.1f} m "
+                            f"{subred.consumo_calculo_longitud_w} W, su máximo es {subred.longitud_maxima_m:.1f} m "
                             f"({subred.porcentaje_usado():.0f} %). Comprueba la distancia real del cable.",
                         )
                     )

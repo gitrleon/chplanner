@@ -16,6 +16,8 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
+import math
+
 from chplanner.dominio.modelo import ID_CUADRO_PRINCIPAL
 
 MAX_LONGITUD_NOMBRE_PROYECTO = 80
@@ -24,8 +26,12 @@ MAX_LONGITUD_NOMBRE = 60
 
 
 def es_numero(valor):
-    """True si el valor es un número (int o float). bool no cuenta como número."""
-    return isinstance(valor, (int, float)) and not isinstance(valor, bool)
+    """True si el valor es un número finito (int o float).
+
+    bool no cuenta como número, y tampoco NaN ni infinito: con ellos las
+    comparaciones de las reglas no funcionan (NaN no es mayor ni menor que nada).
+    """
+    return isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor)
 
 
 def _validar_texto(texto, que_es, longitud_maxima):
@@ -154,19 +160,18 @@ def validar_proyecto(proyecto, catalogo):
 
     for estancia in proyecto.estancias:
         errores += validar_estancia(estancia.nombre, proyecto, estancia.id)
-
-    for carga in estancia.cargas:
-        errores += validar_carga(
-            carga.nombre,
-            carga.funcion,
-            carga.tipo,
-            carga.potencia_w,
-            carga.ubicacion,
-            estancia,
-            proyecto,
-            catalogo,
-            carga.id,
-        )
+        for carga in estancia.cargas:
+            errores += validar_carga(
+                carga.nombre,
+                carga.funcion,
+                carga.tipo,
+                carga.potencia_w,
+                carga.ubicacion,
+                estancia,
+                proyecto,
+                catalogo,
+                carga.id,
+            )
 
     # Un mismo problema puede aparecer dos veces (p. ej. dos estancias con el
     # mismo nombre generan el aviso en cada una). Se quitan los repetidos.
@@ -187,7 +192,7 @@ def validar_carga(nombre, funcion, tipo, potencia_w, ubicacion, estancia, proyec
     - el nombre no puede estar vacío ni repetirse dentro de la misma estancia;
     - la función y el tipo deben existir en el catálogo;
     - la iluminación necesita una potencia mayor que 0 W;
-    - los motores no llevan potencia (su consumo no se tiene en cuenta, RD-06);
+    - los motores no llevan potencia (su consumo no se tiene en cuenta)
     - la ubicación de montaje debe existir.
 
     id_carga es None al añadir una carga nueva. Al modificar una que ya existe

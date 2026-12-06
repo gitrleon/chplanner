@@ -77,6 +77,22 @@ def mostrar_documento(asistente, titulo, descripcion, ruta, generar, se_puede_ge
     if ruta.exists():
         fecha = datetime.fromtimestamp(ruta.stat().st_mtime).strftime("%d/%m/%Y %H:%M")
         ui.label(f"Último generado el {fecha}: {ruta}").classes("text-sm text-grey-7")
+        if es_anterior_al_calculo(ruta, asistente.servicio.configuracion):
+            aviso = (
+                "El fichero PDF actual se generó antes del último cálculo y puede no coincidir "
+                "con la configuración: genéralo de nuevo."
+            )
+            with ui.row().classes("items-center gap-1 text-orange-9"):
+                ui.icon("warning", size="xs")
+                ui.label(aviso).classes("text-sm")
+
+
+def es_anterior_al_calculo(ruta, configuracion):
+    """True si el PDF se generó antes de calcular la configuración actual, así que puede estar desactualizado."""
+    if configuracion is None:
+        return False
+    generado = datetime.fromtimestamp(ruta.stat().st_mtime)
+    return generado < datetime.fromisoformat(configuracion.fecha_calculo)
 
 
 def generar_documento(asistente, titulo, generar):

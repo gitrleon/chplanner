@@ -7,7 +7,9 @@ Reglas a nivel de dispositivo:
 - RD-02 Ubicación del módulo: las cargas de un mismo módulo están en la misma
   ubicación de montaje.
 - RD-03 Asignación a canales: una carga por canal y ningún canal repetido.
-- RD-04 a RD-06: límites eléctricos de cada modelo, por canal y por módulo.
+- RD-04 Potencia máxima por canal.
+- RD-05 Potencia mínima por canal.
+- RD-06 Potencia máxima por módulo.
 
 Los límites no están escritos en el código, sino en el catálogo
 ("limites_canal" y "potencia_maxima_modulo_w"). La misma función sirve para
@@ -41,7 +43,7 @@ def problema_de_canal(carga, modelo):
     """
     limites = modelo.get("limites_canal")
     if limites is None:
-        return None  # el modelo no tiene límites por canal (motores, RD-06)
+        return None  # el modelo no tiene límites por canal (el DIN-2MC2)
     if carga.tipo not in limites:
         return "RD-01", f"el {modelo['modelo']} no admite cargas de tipo «{carga.tipo}»"
     limite = limites[carga.tipo]
