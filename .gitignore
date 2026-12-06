@@ -8,3 +8,5 @@ build/
 dist/
 *.spec
 *.tmp
+*_configuracion.json
+documentacion/
