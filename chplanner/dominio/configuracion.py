@@ -92,12 +92,16 @@ class Subred:
     """Una de las subredes Cresnet de un bridge (reglas RC-01 a RC-05).
 
     La fórmula de longitud (RC-05) se aplica a toda la subred: con el consumo
-    de todos sus módulos y la distancia del cuadro más lejano.
+    de todos sus módulos y la distancia del cuadro más lejano. Si una fuente
+    alimenta las dos subredes del bridge, la longitud se calcula con el consumo
+    de las dos, que es el que pasa por la fuente: por eso se guarda aparte el
+    consumo con el que se ha calculado (consumo_calculo_longitud_w).
     """
 
     numero: int
     cuadros: list[CuadroConectado] = field(default_factory=list)
     longitud_maxima_m: float = 0
+    consumo_calculo_longitud_w: float = 0
     fuente: str | None = None
 
     def modulos(self):
@@ -143,6 +147,7 @@ class Subred:
         con los valores calculados que necesitan los documentos."""
         datos = asdict(self)
         datos["longitud_maxima_m"] = round(self.longitud_maxima_m, 2)
+        datos["consumo_calculo_longitud_w"] = round(self.consumo_calculo_longitud_w, 2)
         datos["modulos"] = self.modulos()
         datos["consumo_w"] = self.consumo_w()
         datos["distancia_maxima_m"] = self.distancia_maxima_m()
@@ -200,6 +205,9 @@ class Configuracion:
 
     proyecto: str
     calibre_cable: str
+    # Momento del cálculo (AAAA-MM-DDTHH:MM:SS).
+    # Para comprobar que el listado y el conexionado salen del mismo cálculo
+    fecha_calculo: str = ""
     ubicaciones: list[Ubicacion] = field(default_factory=list)
     modulos: list[ModuloAsignado] = field(default_factory=list)
     bridges: list[BridgeAsignado] = field(default_factory=list)
@@ -248,6 +256,7 @@ class Configuracion:
         return {
             "proyecto": self.proyecto,
             "calibre_cable": self.calibre_cable,
+            "fecha_calculo": self.fecha_calculo,
             "valida": self.es_valida(),
             "ubicaciones": [asdict(ubicacion) for ubicacion in self.ubicaciones],
             "procesador": {

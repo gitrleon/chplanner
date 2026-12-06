@@ -71,6 +71,12 @@ def test_no_se_genera_el_listado_de_una_configuracion_no_valida(configuracion, c
     assert not ruta_pdf.exists()
 
 
+def test_la_cabecera_indica_cuando_se_calculo_la_configuracion(configuracion):
+    """Los dos documentos de un mismo cálculo llevan la misma fecha y hora en la cabecera."""
+    datos = dict(datos_comunes.datos_cabecera(configuracion, "vivienda_prueba_configuracion.json"))
+    assert datos["Configuración"].startswith("vivienda_prueba_configuracion.json · calculada el ")
+
+
 # --- Estilo común de los PDF ---------------------------------------------------------
 
 
@@ -92,6 +98,20 @@ def test_filas_de_una_subred_cresnet(configuracion):
         ("Cuadro principal de domótica", "0 m", "M01, M02", "10,8 W"),
         ("Cuadro garaje", "35 m", "M03", "5,4 W"),
     ]
+
+
+def test_limites_de_una_subred_que_comparte_fuente():
+    """Si la fuente alimenta las dos subredes, la distancia máxima se da con el consumo de las dos, y se indica."""
+    subred = {
+        "distancia_maxima_m": 0,
+        "longitud_maxima_m": 120.9,
+        "consumo_w": 0.6,
+        "consumo_calculo_longitud_w": 17.4,
+        "fuente": "F01",
+        "longitud_agregada_m": 0,
+    }
+    linea_distancia = conexionado.limites_subred(subred, "18AWG", 457)[0]
+    assert "120,9 m con 17,4 W de las dos subredes, que comparten la fuente F01, y cable 18AWG" in linea_distancia
 
 
 def test_filas_de_las_fuentes(configuracion):

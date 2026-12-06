@@ -53,7 +53,7 @@ def test_estancia_repetida():
     assert datos_entrada.validar_estancia("Salón", proyecto, id_estancia="E01") == []  # renombrar con su mismo nombre
 
 
-@pytest.mark.parametrize("distancia", [None, 0, -1])
+@pytest.mark.parametrize("distancia", [None, 0, -1, float("nan"), float("inf")])
 def test_distancias_no_validas(distancia):
     assert datos_entrada.validar_ubicacion("Cuadro garaje", distancia, crear_proyecto())
 
@@ -116,6 +116,8 @@ def test_cargas_correctas(catalogo):
         pytest.param({"tipo": "persiana"}, "no es válido", id="tipo-de-otra-funcion"),
         pytest.param({"potencia_w": None}, "falta la potencia", id="luz-sin-potencia"),
         pytest.param({"potencia_w": 0}, "mayor que 0 W", id="potencia-cero"),
+        pytest.param({"potencia_w": float("nan")}, "falta la potencia", id="potencia-nan"),
+        pytest.param({"potencia_w": float("inf")}, "falta la potencia", id="potencia-infinita"),
         pytest.param(
             {"funcion": "motor", "tipo": "persiana", "potencia_w": 60}, "no llevan potencia", id="motor-con-potencia"
         ),
@@ -167,3 +169,19 @@ def test_un_proyecto_con_cargas_no_validas_muestra_sus_errores(catalogo):
     assert len(errores) == 2
     assert "«C001» está repetido" in errores[0]
     assert "mayor que 0 W" in errores[1]
+
+
+def test_un_proyecto_sin_estancias_no_da_errores(catalogo):
+    """Un proyecto recién creado, sin estancias, se puede validar: no hay nada que revisar en las cargas."""
+    proyecto = Proyecto(nombre="Casa")
+    assert datos_entrada.validar_proyecto(proyecto, catalogo) == []
+
+
+def test_se_revisan_las_cargas_de_todas_las_estancias(catalogo):
+    """La carga con error está en la primera estancia: no basta con revisar las cargas de la última."""
+    proyecto = crear_proyecto_con_carga()
+    proyecto.estancias[0].cargas[0].potencia_w = 0  # error en el Salón, la primera estancia
+    proyecto.estancias.append(Estancia(id="E02", nombre="Cocina"))
+    errores = datos_entrada.validar_proyecto(proyecto, catalogo)
+    assert len(errores) == 1
+    assert "mayor que 0 W" in errores[0]

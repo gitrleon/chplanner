@@ -1,0 +1,38 @@
+{
+  "proyecto": {
+    "nombre": "29 LED regulable por debajo del mínimo (40 W)",
+    "version_esquema": "1.0",
+    "calibre_cable": "18AWG"
+  },
+  "ubicaciones": [
+    {
+      "id": "U00",
+      "nombre": "Cuadro principal de domótica",
+      "distancia_m": 0
+    }
+  ],
+  "estancias": [
+    {
+      "id": "E01",
+      "nombre": "Salón",
+      "cargas": [
+        {
+          "id": "C001",
+          "nombre": "Luz regulable 1",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 100,
+          "ubicacion": "U00"
+        },
+        {
+          "id": "C002",
+          "nombre": "Luz regulable 2",
+          "funcion": "iluminacion_regulable",
+          "tipo_luminaria": "led",
+          "potencia_w": 40,
+          "ubicacion": "U00"
+        }
+      ]
+    }
+  ]
+}

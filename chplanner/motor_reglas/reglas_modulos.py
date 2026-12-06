@@ -7,19 +7,27 @@ Reglas a nivel de dispositivo:
 - RD-02 Ubicación del módulo: las cargas de un mismo módulo están en la misma
   ubicación de montaje.
 - RD-03 Asignación a canales: una carga por canal y ningún canal repetido.
-- RD-04 a RD-06: límites eléctricos de cada modelo, por canal y por módulo.
+- RD-04 Potencia máxima por canal.
+- RD-05 Potencia mínima por canal.
+- RD-06 Potencia máxima por módulo.
 
 Los límites no están escritos en el código, sino en el catálogo
 ("limites_canal" y "potencia_maxima_modulo_w"). La misma función sirve para
 el DIN-8SW8-I (solo máximo por canal), para el DIN-1DIMU4 (mínimo y máximo por
 canal y máximo por módulo) y para el DIN-2MC2 (sin límites de potencia).
 
-Algoritmo voraz de primer ajuste (first-fit): las cargas se agrupan por
-ubicación y función (RD-02) y dentro de cada grupo, se recorren en el orden
-en que se introdujeron. Cada carga se coloca en el primer módulo del grupo que
-tenga un canal libre y potencia disponible; si no cabe en ninguno, se añade un
-módulo nuevo. Mantener el orden de introducción hace que las cargas de una
-misma estancia queden en canales consecutivos, lo que facilita el conexionado.
+Algoritmo voraz de primer ajuste decreciente (first-fit decreasing): las
+cargas se agrupan por ubicación y función (RD-02) y, dentro de cada grupo, se
+ordenan de mayor a menor potencia. Cada carga se coloca en el primer módulo del
+grupo que tenga un canal libre y potencia disponible. Si no cabe en ninguno, se
+añade un módulo nuevo. Colocar primero las cargas grandes, que son las difíciles
+de encajar, deja los huecos para las pequeñas y reduce el número de módulos
+cuando la potencia por módulo limita (DIN-1DIMU4).
+
+La ordenación es estable: las cargas con la misma potencia (y los motores, que
+no llevan potencia) mantienen el orden en que se introdujeron, así que en la
+mayoría de los casos las cargas de una misma estancia siguen en canales
+consecutivos.
 
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
@@ -35,7 +43,7 @@ def problema_de_canal(carga, modelo):
     """
     limites = modelo.get("limites_canal")
     if limites is None:
-        return None  # el modelo no tiene límites por canal (motores, RD-06)
+        return None  # el modelo no tiene límites por canal (el DIN-2MC2)
     if carga.tipo not in limites:
         return "RD-01", f"el {modelo['modelo']} no admite cargas de tipo «{carga.tipo}»"
     limite = limites[carga.tipo]
@@ -78,13 +86,20 @@ def asignar_cargas(proyecto, catalogo):
                 if carga.ubicacion == ubicacion.id and carga.funcion == funcion:
                     grupo.append((carga, estancia))
             if grupo:
+                grupo = sorted(grupo, key=_potencia_para_ordenar, reverse=True)
                 _asignar_grupo(grupo, ubicacion, funcion, catalogo, modulos, incidencias)
 
     return modulos, incidencias
 
 
+def _potencia_para_ordenar(par):
+    """Potencia de la carga de un par (carga, estancia) para ordenar el grupo. Los motores cuentan 0."""
+    carga, _ = par
+    return carga.potencia_w or 0
+
+
 def _asignar_grupo(grupo, ubicacion, funcion, catalogo, modulos, incidencias):
-    """Asigna a módulos las cargas de una misma ubicación y función (primer ajuste).
+    """Asigna a módulos las cargas de una misma ubicación y función, ya ordenadas (primer ajuste).
 
     Añade los módulos nuevos a la lista modulos y los errores a incidencias.
     """

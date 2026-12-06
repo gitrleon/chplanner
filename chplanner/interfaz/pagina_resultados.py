@@ -172,7 +172,7 @@ def titulo_modulo(asistente, modulo):
     ubicacion = asistente.servicio.proyecto.buscar_ubicacion(modulo.ubicacion)
     canales = f"{len(modulo.canales)}/{modulo.numero_canales} canales"
     titulo = f"{modulo.id} · {modulo.modelo} · {ubicacion.nombre} · {canales}"
-    # Los módulos de motores no muestran potencia: los motores no la llevan (RD-06)
+    # Los módulos de motores no muestran potencia: los motores no la llevan
     if asistente.servicio.catalogo.requiere_potencia(modulo.funcion):
         titulo += f" · {formatear_potencia(modulo.potencia_total_w())}"
     return f"{titulo} · {modulo.bridge}, subred {modulo.subred}"
@@ -231,9 +231,13 @@ def mostrar_subred(subred, longitud_agregada_maxima, calibre_cable):
 
     linea_subred = f"Subred {subred.numero} · {dispositivos} · {consumo} W · fuente {subred.fuente}"
     linea_distancia = f"Dispositivo más alejado: a {formatear_numero(distancia)} m del bridge{porcentaje_distancia}"
+    # La distancia máxima se calculó con el consumo de las dos subredes si comparten fuente
+    consumo_calculo = f"{formatear_numero(subred.consumo_calculo_longitud_w)} W"
+    if subred.consumo_calculo_longitud_w != subred.consumo_w():
+        consumo_calculo += f" (las dos subredes, que comparten la fuente {subred.fuente})"
     linea_maxima = (
         f"Distancia máxima permitida: {formatear_numero(subred.longitud_maxima_m)} m "
-        f"con un consumo de {consumo} W y cable {calibre_cable}"
+        f"con un consumo de {consumo_calculo} y cable {calibre_cable}"
     )
     linea_agregada = (
         f"Longitud agregada (suma de los tramos): {formatear_numero(agregada)} m "

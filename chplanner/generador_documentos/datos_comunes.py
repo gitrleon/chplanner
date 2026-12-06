@@ -8,7 +8,7 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from chplanner import VERSION
@@ -38,7 +38,7 @@ def datos_cabecera(configuracion, ruta_configuracion):
         ("Proyecto", configuracion["proyecto"]),
         ("Fecha", date.today().strftime("%d/%m/%Y")),
         ("Cable Cresnet", configuracion["calibre_cable"]),
-        ("Configuración", Path(ruta_configuracion).name),
+        ("Configuración", f"{Path(ruta_configuracion).name} · calculada el {_fecha_calculo(configuracion)}"),
         ("Generado con", f"CHPlanner {VERSION}"),
     ]
 
@@ -48,3 +48,8 @@ def titulo_cuadro(ubicacion):
     if ubicacion["id"] == ID_CUADRO_PRINCIPAL:
         return ubicacion["nombre"]
     return f"{ubicacion['nombre']} · a {formatear_numero(ubicacion['distancia_m'])} m del cuadro principal"
+
+
+def _fecha_calculo(configuracion):
+    """Fecha y hora del cálculo para la cabecera, como «06/12/2026 08:15». Es la misma en los dos documentos."""
+    return datetime.fromisoformat(configuracion["fecha_calculo"]).strftime("%d/%m/%Y %H:%M")

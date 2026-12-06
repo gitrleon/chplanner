@@ -124,6 +124,20 @@ class Catalogo:
                 resultado.append(modulo)
         return resultado
 
+    def potencia_minima_canal(self, funcion, tipo):
+        """Potencia mínima que admite un canal para ese tipo de carga (regla RD-05), o 0 si no hay mínimo.
+
+        Si varios módulos controlan la función, se toma el mínimo más bajo: el
+        del módulo que admite cargas más pequeñas.
+        """
+        minimos = []
+        for modulo in self.modulos_para(funcion):
+            limites = modulo.get("limites_canal", {}).get(tipo, {})
+            minimos.append(limites.get("potencia_minima_w", 0))
+        if not minimos:
+            return 0
+        return min(minimos)
+
     def descripcion_equipo(self, modelo):
         """Descripción de cualquier equipo del catálogo a partir de su modelo, para mostrarla junto a él."""
         equipos = self.procesadores() + [self.bridge(), self.fuente()] + self.modulos()

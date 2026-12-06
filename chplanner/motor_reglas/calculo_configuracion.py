@@ -17,6 +17,8 @@ Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
 
+from datetime import datetime
+
 from chplanner.dominio.configuracion import Configuracion
 from chplanner.motor_reglas.reglas_cresnet import distribuir_modulos
 from chplanner.motor_reglas.reglas_modulos import asignar_cargas
@@ -33,6 +35,7 @@ def calcular(proyecto, catalogo):
     return Configuracion(
         proyecto=proyecto.nombre,
         calibre_cable=proyecto.calibre_cable,
+        fecha_calculo=datetime.now().isoformat(timespec="seconds"),
         ubicaciones=proyecto.ubicaciones,
         modulos=modulos,
         bridges=bridges,

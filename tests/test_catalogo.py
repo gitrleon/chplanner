@@ -86,6 +86,19 @@ def test_modulos_para_una_funcion(catalogo):
     assert catalogo.modulos_para("toldo") == []
 
 
+@pytest.mark.parametrize(
+    "funcion, tipo, minima",
+    [
+        pytest.param("iluminacion_regulable", "led", 50, id="led-regulable"),
+        pytest.param("iluminacion_regulable", "incandescente", 15, id="incandescente-regulable"),
+        pytest.param("iluminacion_no_regulable", "led", 0, id="sin-minimo"),
+    ],
+)
+def test_potencia_minima_por_canal(catalogo, funcion, tipo, minima):
+    """RD-05: el DIN-1DIMU4 exige un mínimo por canal; el DIN-8SW8-I no tiene mínimo."""
+    assert catalogo.potencia_minima_canal(funcion, tipo) == minima
+
+
 # ----- Pruebas de Referencias entre secciones ------------------------------------------------
 def test_las_referencias_del_catalogo_son_correctas(catalogo):
     assert catalogo.comprobar_referencias() == []
@@ -114,7 +127,7 @@ def _limite_de_un_tipo_que_no_existe(datos):
     "estropear, causa",
     [
         pytest.param(_categoria_mal_escrita, "persiana_cortina", id="categoria-mal-escrita"),
-        pytest.param(_limite_de_una_categoria_que_no_existe, "MC4-R", id="limite-categoria-no-exsite"),
+        pytest.param(_limite_de_una_categoria_que_no_existe, "MC4-R", id="limite-categoria-no-existe"),
         pytest.param(_modulo_de_una_funcion_que_no_existe, "toldo", id="funcion-que-no-existe"),
         pytest.param(_limite_de_un_tipo_que_no_existe, "halogena", id="tipo-que-no-existe"),
     ],

@@ -12,6 +12,9 @@ genera el PDF si es válida. Las demás funciones trabajan con
 ese diccionario y devuelven las filas de las tablas, con los números ya
 escritos como se leen en español.
 
+La distancia máxima se escribe con el consumo con el que se calculó: si la
+fuente alimenta las dos subredes es el de las dos y se indica.
+
 Proyecto desarrollado como parte del Trabajo Fin de Estudio del Grado en
 Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
 """
@@ -114,10 +117,14 @@ def limites_subred(subred, calibre_cable, longitud_agregada_maxima):
     """
     distancia = subred["distancia_maxima_m"]
     maxima = subred["longitud_maxima_m"]
+    consumo = formatear_numero(subred["consumo_calculo_longitud_w"])
+    if subred["consumo_calculo_longitud_w"] != subred["consumo_w"]:
+        consumo += f" W de las dos subredes, que comparten la fuente {subred['fuente']},"
+    else:
+        consumo += " W"
     linea_distancia = (
         f"Dispositivo más alejado: a {formatear_numero(distancia)} m del bridge. "
-        f"Distancia máxima permitida de {formatear_numero(maxima)} m con {formatear_numero(subred['consumo_w'])} W "
-        f"y cable {calibre_cable}"
+        f"Distancia máxima permitida de {formatear_numero(maxima)} m con {consumo} y cable {calibre_cable}"
     )
     if distancia > 0:
         linea_distancia += f" ({formatear_numero(100 * distancia / maxima, 0)} %)"
